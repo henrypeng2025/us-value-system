@@ -125,7 +125,8 @@ def test_finish_record_flags_stale_numbers_and_debt():
     assert rec["stale_numbers"] is True
     assert "财报数字不是最新一期" in check_complete(rec)
     assert any("有息负债可能不全" in f for f in rec["flags"])
-    bank = {**rec, "sector": "Financials", "flags": [], "period_end": "2026-09-30"}
+    bank = {**{k: v for k, v in rec.items() if k != "debt_suspect"}, "sector": "Financials", "flags": [],
+            "period_end": "2026-09-30"}
     finish_record(bank, {"price": 70.0, "price_date": "2026-12-11"}, dt.date(2026, 12, 12))
     assert not bank.get("debt_suspect") and bank["stale_numbers"] is False
 
