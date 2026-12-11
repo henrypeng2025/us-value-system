@@ -235,3 +235,46 @@ def gaps_markdown(records: list[dict], run_date: dt.date) -> str:
     if n == 0:
         lines.append("无。")
     return "\n".join(lines)
+
+
+HIST_FIELDS = [("revenue_ttm", "收入"), ("op_income_ttm", "经营利润"), ("net_income_ttm", "净利润"),
+               ("cfo_ttm", "经营现金流"), ("capex_ttm", "资本开支"), ("debt", "有息负债"), ("shares", "股数"),
+               ("market_cap", "市值"), ("ev", "企业价值")]
+
+
+def market_cap_jumps(rows: list[dict]) -> list[str]:
+    """相邻两个季度市值变化超过3倍：多半是拆股没调对或股数口径换了，列出来查。"""
+    out = []
+    prev = None
+    for r in rows:
+        m = r.get("market_cap")
+        if m and prev and prev[1] and (m / prev[1] > 3 or m / prev[1] < 1 / 3):
+            out.append(f"{prev[0]}→{r['end']}（{m / prev[1]:.1f}倍）")
+        if m:
+            prev = (r["end"], m)
+    return out
+
+
+def history_markdown(records: list[dict], run_date: dt.date) -> str:
+    """历史数据覆盖情况：每个字段有多少家公司能往回算10年。"""
+    from .history import coverage_years
+
+    lines = [f"# 历史数据覆盖 {run_date.isoformat()}", "",
+             "第二期\"跟自己历史比\"要用每家公司过去约10年、每个季度末的数字。下表是每个字段能往回覆盖多少年。", "",
+             "| 字段 | 10年左右 | 5到10年 | 不到5年 | 没有 |", "| --- | --- | --- | --- | --- |"]
+    for f, cn in HIST_FIELDS:
+        b = [0, 0, 0, 0]
+        for r in records:
+            y = coverage_years(r.get("_history") or [], f)
+            b[0 if y >= 9.5 else 1 if y >= 5 else 2 if y > 0 else 3] += 1
+        lines.append(f"| {cn} | {b[0]} | {b[1]} | {b[2]} | {b[3]} |")
+    jumps = [(r["ticker"], market_cap_jumps(r.get("_history") or [])) for r in records]
+    jumps = [(t, j) for t, j in jumps if j]
+    lines += ["", f"## 历史市值跳变（{len(jumps)} 家，多半是拆股或股数口径的问题，要逐个查）", ""]
+    for t, j in jumps[:80]:
+        lines.append(f"- {t}：{'；'.join(j[:4])}")
+    if not jumps:
+        lines.append("无。")
+    mixed = [r["ticker"] for r in records if any(x.get("mixed_tags") for x in (r.get("_history") or []))]
+    lines += ["", f"## 有季度用了口径可能不同的标签（{len(mixed)} 家）", "", "、".join(mixed[:150]) or "无。", ""]
+    return "\n".join(lines)
