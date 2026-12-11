@@ -1,0 +1,198 @@
+"""第一期：每周的数据底座运行。
+
+顺序：成分股名单 → SEC 财报和申报历史 → 股价 → 10年期利率 → 市值和企业价值 → 数据健康报告。
+结果写进 data/latest/，并按日期存一份到 data/archive/。原始行情和 SEC 原始数据都不写进仓库。
+
+用法：python -m value.run
+环境变量：SEC_CONTACT_EMAIL（必需）、FRED_API_KEY（可选）、RUN_CONTEXT（schedule 时记入第一期计数）
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+from .common import FetchLog, scrub
+from .config import SEC_WORKERS, STALE_FILING_DAYS
+from .facts import extract_company
+from .filings import extract_filings
+from .health import build_health, consecutive_passes, health_markdown, spot_check_markdown
+from .prices import fetch_prices, summarize
+from .rates import fetch_10y
+from .sec import MissingContact, SecClient
+from .universe import fetch_universe
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+
+COLUMNS = [
+    "ticker", "tickers", "name", "sector", "sub_industry", "cik", "entity_name",
+    "period_end", "balance_sheet_date", "last_periodic_form", "last_periodic_filed", "stale",
+    "revenue_ttm", "op_income_ttm", "op_income_method", "net_income_ttm", "cfo_ttm", "capex_ttm", "sbc_ttm",
+    "fcf_ttm", "da_ttm", "interest_ttm", "cash", "st_investments", "debt", "debt_method", "equity", "goodwill",
+    "intangibles", "total_assets", "shares", "shares_source", "shares_date", "diluted_shares", "eps_check",
+    "price_ticker", "price", "price_date", "price_years", "splits", "market_cap", "ev",
+    "history_years", "history_points", "revenue_tag",
+    "nt_filing_12m", "restatement_12m", "auditor_change_12m", "sic", "sic_description", "flags", "error",
+]
+
+
+def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[dict, dict]:
+    rec = dict(company)
+    detail: dict = {}
+    try:
+        cf = client.companyfacts(company["cik"])
+        sub = client.submissions(company["cik"])
+        if cf is None:
+            rec["error"] = "SEC 没有这家公司的财报数据"
+            rec["flags"] = []
+        else:
+            facts_rec, detail = extract_company(cf, as_of, mode="latest")
+            rec.update(facts_rec)
+        rec.update(extract_filings(sub, as_of))
+    except Exception as e:  # noqa: BLE001
+        rec["error"] = scrub(repr(e))[:200]
+        rec.setdefault("flags", [])
+    return rec, detail
+
+
+def finish_record(rec: dict, price_info: dict, as_of: dt.date):
+    rec.update(price_info)
+    last = rec.get("last_periodic_filed") or rec.get("ttm_filed")
+    rec["stale"] = bool(last) and (as_of - dt.date.fromisoformat(last)).days > STALE_FILING_DAYS
+    if not last:
+        rec["stale"] = True
+    pd_ = rec.get("price_date")
+    rec["price_stale"] = bool(pd_) and (as_of - dt.date.fromisoformat(pd_)).days > 7
+    price, shares = rec.get("price"), rec.get("shares")
+    rec["market_cap"] = price * shares if price is not None and shares is not None else None
+    if rec["market_cap"] is not None and rec.get("debt") is not None and rec.get("cash") is not None:
+        rec["ev"] = rec["market_cap"] + rec["debt"] - rec["cash"] - (rec.get("st_investments") or 0.0)
+    else:
+        rec["ev"] = None
+
+
+def write_csv(path: Path, records: list[dict]):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLUMNS, extrasaction="ignore")
+        w.writeheader()
+        for r in records:
+            row = dict(r)
+            row["flags"] = "；".join(r.get("flags") or [])
+            for k, v in list(row.items()):
+                if isinstance(v, float):
+                    row[k] = f"{v:.6g}" if abs(v) < 1e6 else f"{v:.0f}"
+            w.writerow(row)
+
+
+def read_phase_log() -> list[dict]:
+    p = DATA / "phase1_log.csv"
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def append_phase_log(run_date: dt.date, completeness: float, passed: bool):
+    p = DATA / "phase1_log.csv"
+    new = not p.exists()
+    with p.open("a", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(["run_date", "completeness", "pass"])
+        w.writerow([run_date.isoformat(), f"{completeness:.4f}", str(passed)])
+
+
+def write_meta(status: str, reason: str, run_utc: dt.datetime, extra: dict | None = None):
+    meta = {"status": status, "reason": reason, "run_utc": run_utc.isoformat(timespec="seconds"),
+            "run_sydney": run_utc.astimezone(ZoneInfo("Australia/Sydney")).isoformat(timespec="minutes")}
+    meta.update(extra or {})
+    (DATA / "latest").mkdir(parents=True, exist_ok=True)
+    (DATA / "latest" / "run_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main() -> int:
+    run_utc = dt.datetime.now(dt.timezone.utc)
+    as_of = run_utc.date()
+    log = FetchLog()
+    latest = DATA / "latest"
+    latest.mkdir(parents=True, exist_ok=True)
+
+    try:
+        raw, companies = fetch_universe(log)
+    except Exception as e:  # noqa: BLE001
+        write_meta("fail", f"成分股名单下载失败：{scrub(repr(e))}", run_utc)
+        return 2
+    companies.to_csv(latest / "companies.csv", index=False)
+    dual = [f"{r.ticker}：{r.tickers}" for r in companies.itertuples() if " " in r.tickers]
+
+    try:
+        client = SecClient()
+    except MissingContact as e:
+        log.add("SEC 财报", False, str(e))
+        write_meta("fail", "缺少 SEC_CONTACT_EMAIL，没有下载财报", run_utc)
+        (latest / "health.md").write_text(
+            f"# 数据健康报告 {as_of.isoformat()}\n\n没有运行：缺少 SEC_CONTACT_EMAIL（仓库的加密设置里还没放联系邮箱）。\n",
+            encoding="utf-8")
+        return 2
+
+    records: list[dict] = []
+    details: dict = {}
+    rows = companies.to_dict("records")
+    with ThreadPoolExecutor(max_workers=SEC_WORKERS) as pool:
+        futs = {pool.submit(process_company, client, c, as_of): c["ticker"] for c in rows}
+        for i, fut in enumerate(as_completed(futs), 1):
+            rec, detail = fut.result()
+            records.append(rec)
+            details[rec["ticker"]] = detail
+            if i % 50 == 0:
+                print(f"[sec] {i}/{len(rows)}", flush=True)
+    errors = [r["ticker"] for r in records if r.get("error")]
+    log.add("SEC 财报和申报历史", len(errors) <= 0.02 * len(records),
+            f"{len(records) - len(errors)}/{len(records)} 成功" + (f"，出错 {errors[:10]}" if errors else ""))
+
+    price_tickers = sorted({r["price_ticker"] for r in records})
+    prices = fetch_prices(price_tickers, log)
+    for rec in records:
+        finish_record(rec, summarize(prices.get(rec["price_ticker"])), as_of)
+
+    tsy, src = fetch_10y(log)
+    rate_info = {"value": None, "date": None, "source": None, "start": None}
+    if tsy is not None:
+        rate_info = {"value": float(tsy.iloc[-1]), "date": tsy.index[-1].date().isoformat(), "source": src,
+                     "start": tsy.index[0].date().isoformat()}
+    (latest / "rates.json").write_text(json.dumps(rate_info, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    records.sort(key=lambda r: r["ticker"])
+    phase_log = read_phase_log()
+    health = build_health(records, log.entries, rate_info, as_of, dual, phase_log)
+    if os.environ.get("RUN_CONTEXT") == "schedule":
+        # 只有正式的每周定时运行才计入第一期"连续3周"
+        append_phase_log(as_of, health["completeness"], health["pass"])
+        health["phase1_consecutive_passes"] = consecutive_passes(read_phase_log())
+
+    write_csv(latest / "fundamentals.csv", records)
+    (latest / "health.json").write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding="utf-8")
+    (latest / "health.md").write_text(health_markdown(health), encoding="utf-8")
+    (latest / "spot_check.md").write_text(spot_check_markdown(records, details, as_of), encoding="utf-8")
+    archive = DATA / "archive" / as_of.isoformat()
+    write_csv(archive / "fundamentals.csv", records)
+    (archive / "health.json").write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    status = "ok" if health["pass"] else "partial"
+    write_meta(status, f"完整率 {health['completeness']:.1%}", run_utc,
+               {"companies": health["companies"], "complete": health["complete"]})
+    print(f"[done] {status}：完整率 {health['completeness']:.1%}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
