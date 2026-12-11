@@ -1,0 +1,52 @@
+name: weekly
+# 美股价值投资系统 · 每周运行（第一期：数据底座）
+# 周六下午（悉尼时间）正式跑一次；没成功的话，周日上午补跑一次。
+# 只在本仓库运行，不碰美股监控（us-market-monitor）和A股监控（a-share-monitor）。
+on:
+  schedule:
+    - cron: "17 4 * * 6"    # 周六 04:17 UTC = 悉尼夏令时周六 15:17（冬令时 14:17）
+    - cron: "23 22 * * 6"   # 周六 22:23 UTC = 悉尼夏令时周日 09:23（冬令时 08:23），补跑
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - name: Gate
+        id: gate
+        env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+        run: python tools/should_run.py >> "$GITHUB_OUTPUT"
+      - name: Tests
+        if: steps.gate.outputs.run == 'yes'
+        run: python -m pytest -q
+      - name: Run
+        if: steps.gate.outputs.run == 'yes'
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          RUN_CONTEXT: ${{ github.event_name }}
+        run: |
+          mkdir -p data/logs
+          set -o pipefail
+          python -m value.run 2>&1 | tee data/logs/last_run.txt
+      - name: Privacy check and commit
+        if: always() && steps.gate.outputs.run == 'yes'
+        run: |
+          python tools/privacy_check.py data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "weekly data $(date -u +%F)" || echo "nothing to commit"
+          git push
