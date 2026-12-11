@@ -24,7 +24,7 @@ from .config import DEBT_RATE_MAX, PREDECESSOR_CIKS, SEC_WORKERS, STALE_FILING_D
 from .facts import FLOW_TAGS, extract_company, merge_companyfacts, recent_facts_text, tag_gaps
 from .filings import extract_filings
 from .health import build_health, consecutive_passes, gaps_markdown, health_markdown, spot_check_markdown
-from .prices import fetch_prices, summarize
+from .prices import fetch_prices, summarize, yahoo_market_cap
 from .rates import fetch_10y
 from .sec import MissingContact, SecClient
 from .universe import fetch_universe
@@ -190,6 +190,18 @@ def main() -> int:
 
     price_tickers = sorted({r["price_ticker"] for r in records})
     prices = fetch_prices(price_tickers, log)
+    # SEC 里取不到股数的少数公司（多类股票、合并申报）：用 Yahoo 报的总市值÷价格倒推，并标出来
+    no_shares = [r for r in records if r.get("shares") is None and not r.get("error")]
+    if 0 < len(no_shares) <= 60:
+        got = 0
+        for r in no_shares:
+            ym = yahoo_market_cap(r["price_ticker"])
+            if ym is not None:
+                r["shares"] = ym[0] / ym[1]
+                r["shares_source"] = "Yahoo 总市值÷价格（备用）"
+                r.setdefault("flags", []).append("SEC 取不到股数，用 Yahoo 总市值倒推")
+                got += 1
+        log.add("Yahoo 备用股数", got == len(no_shares), f"{got}/{len(no_shares)} 家补上")
     for rec in records:
         finish_record(rec, summarize(prices.get(rec["price_ticker"])), as_of)
 
