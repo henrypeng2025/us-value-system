@@ -243,12 +243,12 @@ HIST_FIELDS = [("revenue_ttm", "收入"), ("op_income_ttm", "经营利润"), ("n
 
 
 def market_cap_jumps(rows: list[dict]) -> list[str]:
-    """相邻两个季度市值变化超过3倍：多半是拆股没调对或股数口径换了，列出来查。"""
+    """相邻两个季度市值变化超过8倍：正常股价很少这样，多半是拆股没调对或股数口径换了，列出来查。"""
     out = []
     prev = None
     for r in rows:
         m = r.get("market_cap")
-        if m and prev and prev[1] and (m / prev[1] > 3 or m / prev[1] < 1 / 3):
+        if m and prev and prev[1] and (m / prev[1] > 8 or m / prev[1] < 1 / 8):
             out.append(f"{prev[0]}→{r['end']}（{m / prev[1]:.1f}倍）")
         if m:
             prev = (r["end"], m)

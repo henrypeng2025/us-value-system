@@ -131,13 +131,13 @@ def history_rows(cf: dict, as_of: dt.date, mode: str = "latest", years: int = HI
         for name in ("cash", "st_investments", "equity", "total_assets"):
             f = instant_at(inst[name], e)
             row[name] = f.val if f is not None else None
+        # 股数：加权股数跟"净利润÷每股收益"倒推值核对，差超过25%（常见是标签单位报错，差1000倍）就用倒推值
         sh = _shares_at(gaap, e, mode, pit)
-        if sh is not None:
+        imp = _implied_at(gaap, e, mode, pit)
+        if sh is not None and (imp is None or 0.75 <= sh.val / imp[0] <= 1.33):
             row["shares_reported"], row["shares_filed"], row["shares_source"] = sh.val, sh.filed.isoformat(), "加权股数"
-        else:
-            imp = _implied_at(gaap, e, mode, pit)
-            if imp is not None:
-                row["shares_reported"], row["shares_filed"], row["shares_source"] = imp[0], imp[1].isoformat(), "净利润÷每股收益"
+        elif imp is not None and imp[0] > 0:
+            row["shares_reported"], row["shares_filed"], row["shares_source"] = imp[0], imp[1].isoformat(), "净利润÷每股收益"
         row["filed"] = max(filed).isoformat() if filed else None
         row["mixed_tags"] = "、".join(mixed)
         rows.append(row)
@@ -163,14 +163,33 @@ def price_on(close: pd.Series, date: dt.date) -> float | None:
     return float(s.iloc[-1])
 
 
+def fix_share_scale(rows: list[dict]) -> None:
+    """股数单位报错（差1000倍、100万倍）的季度：跟这家公司股数的中位数比，差得正好是1000的整数次方就改回来并标出。"""
+    vals = sorted(r["shares"] for r in rows if r.get("shares"))
+    if len(vals) < 4:
+        return
+    med = vals[len(vals) // 2]
+    for r in rows:
+        v = r.get("shares")
+        if not v:
+            continue
+        for k in (1e3, 1e6, 1e-3, 1e-6):
+            if 0.7 <= (v / med) / k <= 1.4:
+                r["shares"] = v / k
+                r["shares_source"] = (r.get("shares_source") or "") + "（单位报错，已改正）"
+                break
+
+
 def add_market_data(rows: list[dict], prices: pd.DataFrame | None, tsy: pd.Series | None) -> list[dict]:
     """补上：按拆股调整后的股数、季度末股价、市值、企业价值、当时的10年期美债利率。"""
     close = prices["Close"] if prices is not None and "Close" in prices.columns else None
     splits = prices["Stock Splits"].fillna(0) if prices is not None and "Stock Splits" in prices.columns else None
     for row in rows:
-        end = dt.date.fromisoformat(row["end"])
         sh, filed = row.get("shares_reported"), row.get("shares_filed")
         row["shares"] = sh * split_factor_after(splits, dt.date.fromisoformat(filed)) if sh and filed else None
+    fix_share_scale(rows)
+    for row in rows:
+        end = dt.date.fromisoformat(row["end"])
         row["price"] = price_on(close, end) if close is not None else None
         row["market_cap"] = row["price"] * row["shares"] if row["price"] is not None and row["shares"] else None
         if row["market_cap"] is not None and row.get("debt") is not None and row.get("cash") is not None:
