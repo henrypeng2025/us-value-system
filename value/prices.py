@@ -88,3 +88,21 @@ def summarize(df: pd.DataFrame | None) -> dict:
         "price_years": round((df.index[-1] - df.index[0]).days / 365.25, 1),
         "splits": int((splits.fillna(0) > 0).sum()),
     }
+
+
+def yahoo_market_cap(ticker: str) -> tuple[float, float] | None:
+    """备用：Yahoo 报的总市值和当时价格（只给 SEC 股数取不到的少数公司用）。"""
+    import yfinance as yf
+
+    for attempt in range(2):
+        try:
+            info = yf.Ticker(ticker).info or {}
+            mcap = info.get("marketCap")
+            price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("previousClose")
+            if mcap and price and mcap > 0 and price > 0:
+                return float(mcap), float(price)
+            return None
+        except Exception as e:  # noqa: BLE001
+            print(f"[fetch] yahoo info {ticker} attempt {attempt} failed: {e!r}", flush=True)
+            time.sleep(3)
+    return None

@@ -33,6 +33,11 @@ jobs:
         run: |
           set -o pipefail
           python -m value.run 2>&1 | tee data/logs/last_run.txt
+      - name: Debug facts (dev only)
+        continue-on-error: true
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        run: python tools/debug_facts.py NEE AEP C CLX ROST PLD V HSY ERIE BRK-B > data/logs/debug_facts.txt 2>&1 || true
       - name: Privacy check and commit to dev
         if: always()
         run: |
