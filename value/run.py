@@ -20,10 +20,11 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from .common import FetchLog, scrub
-from .config import DEBT_RATE_MAX, PREDECESSOR_CIKS, SEC_WORKERS, STALE_FILING_DAYS
+from .config import DEBT_RATE_MAX, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
 from .facts import FLOW_TAGS, extract_company, merge_companyfacts, recent_facts_text, tag_gaps
 from .filings import extract_filings
-from .health import build_health, consecutive_passes, gaps_markdown, health_markdown, spot_check_markdown
+from .health import build_health, consecutive_passes, gaps_markdown, health_markdown, history_markdown, spot_check_markdown
+from .history import add_market_data, history_rows
 from .prices import fetch_prices, summarize, yahoo_market_cap
 from .rates import fetch_10y
 from .sec import MissingContact, SecClient
@@ -68,6 +69,11 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
                 cf = merge_companyfacts(cf, preds)
             facts_rec, detail = extract_company(cf, as_of, mode="latest")
             rec.update(facts_rec)
+            try:
+                rec["_history"] = history_rows(cf, as_of)
+            except Exception as e:  # noqa: BLE001
+                rec["_history"] = []
+                rec["flags"].append(f"历史数据整理出错：{type(e).__name__}")
             if preds:
                 rec["flags"].append("已接上前身申报主体的历史财报")
             if added:
@@ -221,6 +227,15 @@ def main() -> int:
                      "start": tsy.index[0].date().isoformat()}
     (latest / "rates.json").write_text(json.dumps(rate_info, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # 历史数据：按拆股调整股数，算每个季度末的市值和企业价值（全量不写进仓库，只写覆盖情况和抽查公司的样本）
+    for rec in records:
+        rec["_history"] = add_market_data(rec.get("_history") or [], prices.get(rec["price_ticker"]), tsy)
+    sample_dir = latest / "history_sample"
+    sample_dir.mkdir(parents=True, exist_ok=True)
+    for rec in records:
+        if rec["ticker"] in SPOT_CHECK and rec.get("_history"):
+            pd.DataFrame(rec["_history"]).to_csv(sample_dir / f"{rec['ticker']}.csv", index=False, float_format="%.6g")
+
     records.sort(key=lambda r: r["ticker"])
     phase_log = read_phase_log()
     health = build_health(records, log.entries, rate_info, as_of, dual, phase_log)
@@ -234,6 +249,7 @@ def main() -> int:
     (latest / "health.md").write_text(health_markdown(health), encoding="utf-8")
     (latest / "spot_check.md").write_text(spot_check_markdown(records, details, as_of), encoding="utf-8")
     (latest / "tag_gaps.md").write_text(gaps_markdown(records, as_of), encoding="utf-8")
+    (latest / "history_coverage.md").write_text(history_markdown(records, as_of), encoding="utf-8")
     archive = DATA / "archive" / as_of.isoformat()
     write_csv(archive / "fundamentals.csv", records)
     (archive / "health.json").write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding="utf-8")
