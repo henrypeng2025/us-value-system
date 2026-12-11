@@ -11,5 +11,6 @@
 [sec] 500/500
 [fetch] SEC 财报和申报历史: OK  500/500 成功
 [fetch] Yahoo 股价: OK 2026-12-11 500/500 成功
+[fetch] Yahoo 备用股数: OK  26/26 家补上
 [fetch] 10年期美债利率（美国财政部）: OK 2026-12-10 2986 天
-[done] partial：完整率 90.2%
+[done] partial：完整率 91.4%

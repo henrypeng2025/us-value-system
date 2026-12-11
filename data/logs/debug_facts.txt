@@ -1,0 +1,386 @@
+===== NEE CIK 753308
+taxonomies: {'dei': 2, 'us-gaap': 455, 'ffd': 5}
+recent filings (form, filed) -> fact count: [(('10-K', '2026-02-13'), 536), (('10-Q', '2026-04-23'), 305), (('S-4', '2026-07-09'), 5)]
+tags with recent facts: 229
+  NetIncomeLoss [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-23 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-23 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-23 frame=CY2026Q1
+  Revenues [USD]
+  RevenueFromContractWithCustomerExcludingAssessedTax: none
+  EarningsPerShareDiluted [USD/shares]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-23 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-23 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-23 frame=CY2026Q1
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-23 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-23 frame=CY2026Q1
+  recent periodic filings: [('10-Q', '2026-10-21', '2026-09-30'), ('10-Q', '2026-07-24', '2026-06-30'), ('10-Q', '2026-04-23', '2026-03-31'), ('10-K', '2026-02-13', '2025-12-31'), ('10-Q', '2025-10-28', '2025-09-30'), ('10-Q', '2025-07-23', '2025-06-30')]
+  isXBRL flags: [('425', 0, 0), ('425', 0, 0), ('8-K', 1, 1), ('8-K', 1, 1), ('425', 0, 0), ('425', 0, 0), ('425', 0, 0), ('4', 0, 0), ('4', 0, 0), ('425', 0, 0), ('425', 0, 0), ('425', 0, 0), ('425', 0, 0), ('8-K', 1, 1), ('425', 0, 0)]
+===== AEP CIK 4904
+taxonomies: {'dei': 2, 'us-gaap': 633, 'ffd': 5}
+recent filings (form, filed) -> fact count: [(('10-K', '2026-02-12'), 710), (('10-Q', '2026-05-05'), 348), (('S-8', '2026-06-26'), 5)]
+tags with recent facts: 307
+  NetIncomeLoss [USD]
+  Revenues [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-29 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-29 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-12 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-05-05 frame=CY2026Q1
+  RevenueFromContractWithCustomerExcludingAssessedTax [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-29 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-29 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-12 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-05-05 frame=CY2026Q1
+  EarningsPerShareDiluted [USD/shares]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-29 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-29 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-12 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-05-05 frame=CY2026Q1
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-29 frame=
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-12 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-05-05 frame=CY2026Q1
+  recent periodic filings: [('10-Q', '2026-10-28', '2026-09-30'), ('10-Q', '2026-07-30', '2026-06-30'), ('10-Q', '2026-05-05', '2026-03-31'), ('10-K', '2026-02-12', '2025-12-31'), ('10-Q', '2025-10-29', '2025-09-30'), ('10-Q', '2025-07-30', '2025-06-30')]
+  isXBRL flags: [('3', 0, 0), ('8-K', 1, 1), ('4', 0, 0), ('144', 0, 0), ('SCHEDULE 13G', 0, 0), ('10-Q', 1, 1), ('8-K', 1, 1), ('3', 0, 0), ('3', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0)]
+===== C CIK 831001
+taxonomies: {'dei': 2, 'srt': 2, 'us-gaap': 796, 'ffd': 7}
+recent filings (form, filed) -> fact count: [(('424B8', '2026-04-29'), 6), (('424B8', '2026-05-20'), 12), (('424B8', '2026-06-10'), 6), (('424B8', '2026-06-30'), 18), (('424B8', '2026-07-01'), 6), (('424B8', '2026-07-14'), 6), (('424B8', '2026-07-22'), 12), (('424B8', '2026-07-31'), 6), (('424B8', '2026-08-05'), 6), (('424B8', '2026-08-19'), 6), (('424B8', '2026-08-31'), 6), (('S-8', '2026-12-04'), 4)]
+tags with recent facts: 404
+  NetIncomeLoss [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-06 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-06 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-06 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-06 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-20 frame=CY2025
+  Revenues [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-06 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-06 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-06 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-06 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-20 frame=CY2025
+  RevenueFromContractWithCustomerExcludingAssessedTax: none
+  EarningsPerShareDiluted [USD/shares]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-06 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-06 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-06 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-06 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-20 frame=CY2025
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-06 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-06 frame=
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-20 frame=CY2025
+  recent periodic filings: [('10-Q', '2026-11-05', '2026-09-30'), ('10-Q', '2026-08-06', '2026-06-30'), ('10-Q', '2026-05-07', '2026-03-31'), ('10-K', '2026-02-20', '2025-12-31')]
+  isXBRL flags: [('424B2', 0, 0), ('424B2', 0, 0), ('424B2', 0, 0), ('424B2', 0, 0), ('424B2', 0, 0), ('FWP', 0, 0), ('8-K', 1, 1), ('424B2', 0, 0), ('424B2', 1, 1), ('424B2', 1, 1), ('424B2', 1, 1), ('424B2', 0, 0), ('424B2', 1, 1), ('424B2', 0, 0), ('424B2', 0, 0)]
+===== CLX CIK 21076
+taxonomies: {'dei': 2, 'us-gaap': 597, 'ffd': 5, 'ecd': 7}
+recent filings (form, filed) -> fact count: [(('10-Q', '2026-02-03'), 308), (('10-Q', '2026-04-30'), 308), (('10-Q', '2026-11-02'), 221), (('424B2', '2026-05-08'), 5), (('DEF 14A', '2026-10-07'), 40), (('S-3ASR', '2026-05-01'), 5)]
+tags with recent facts: 126
+  NetIncomeLoss [USD]
+     2024-07-01~2025-06-30 10-K fp=FY fy=2025 filed=2025-08-08 frame=
+     2024-07-01~2025-06-30 DEF 14A fp=None fy=None filed=2026-10-07 frame=CY2025
+     2025-07-01~2025-09-30 10-Q fp=Q1 fy=2026 filed=2025-11-03 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q1 fy=2027 filed=2026-11-02 frame=CY2025Q3
+     2025-07-01~2025-12-31 10-Q fp=Q2 fy=2026 filed=2026-02-03 frame=
+     2025-10-01~2025-12-31 10-Q fp=Q2 fy=2026 filed=2026-02-03 frame=CY2025Q4
+     2025-07-01~2026-03-31 10-Q fp=Q3 fy=2026 filed=2026-04-30 frame=
+     2026-01-01~2026-03-31 10-Q fp=Q3 fy=2026 filed=2026-04-30 frame=CY2026Q1
+     2025-07-01~2026-06-30 DEF 14A fp=None fy=None filed=2026-10-07 frame=CY2026
+     2026-07-01~2026-09-30 10-Q fp=Q1 fy=2027 filed=2026-11-02 frame=CY2026Q3
+  Revenues [USD]
+  RevenueFromContractWithCustomerExcludingAssessedTax [USD]
+     2024-07-01~2025-06-30 10-K fp=FY fy=2025 filed=2025-08-08 frame=CY2025
+     2025-07-01~2025-09-30 10-Q fp=Q1 fy=2026 filed=2025-11-03 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q1 fy=2027 filed=2026-11-02 frame=CY2025Q3
+     2025-07-01~2025-12-31 10-Q fp=Q2 fy=2026 filed=2026-02-03 frame=
+     2025-10-01~2025-12-31 10-Q fp=Q2 fy=2026 filed=2026-02-03 frame=CY2025Q4
+     2025-07-01~2026-03-31 10-Q fp=Q3 fy=2026 filed=2026-04-30 frame=
+     2026-01-01~2026-03-31 10-Q fp=Q3 fy=2026 filed=2026-04-30 frame=CY2026Q1
+     2026-07-01~2026-09-30 10-Q fp=Q1 fy=2027 filed=2026-11-02 frame=CY2026Q3
+  EarningsPerShareDiluted [pure]
+  EarningsPerShareDiluted [USD/shares]
+     2024-07-01~2025-06-30 10-K fp=FY fy=2025 filed=2025-08-08 frame=CY2025
+     2025-07-01~2025-09-30 10-Q fp=Q1 fy=2026 filed=2025-11-03 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q1 fy=2027 filed=2026-11-02 frame=CY2025Q3
+     2025-07-01~2025-12-31 10-Q fp=Q2 fy=2026 filed=2026-02-03 frame=
+     2025-10-01~2025-12-31 10-Q fp=Q2 fy=2026 filed=2026-02-03 frame=CY2025Q4
+     2025-07-01~2026-03-31 10-Q fp=Q3 fy=2026 filed=2026-04-30 frame=
+     2026-01-01~2026-03-31 10-Q fp=Q3 fy=2026 filed=2026-04-30 frame=CY2026Q1
+     2026-07-01~2026-09-30 10-Q fp=Q1 fy=2027 filed=2026-11-02 frame=CY2026Q3
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2024-07-01~2025-06-30 10-K fp=FY fy=2025 filed=2025-08-08 frame=CY2025
+     2025-07-01~2025-09-30 10-Q fp=Q1 fy=2026 filed=2025-11-03 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q1 fy=2027 filed=2026-11-02 frame=CY2025Q3
+     2025-07-01~2025-12-31 10-Q fp=Q2 fy=2026 filed=2026-02-03 frame=
+     2025-07-01~2026-03-31 10-Q fp=Q3 fy=2026 filed=2026-04-30 frame=
+     2026-07-01~2026-09-30 10-Q fp=Q1 fy=2027 filed=2026-11-02 frame=CY2026Q3
+  recent periodic filings: [('10-Q', '2026-11-02', '2026-09-30'), ('10-K', '2026-08-07', '2026-06-30'), ('10-Q', '2026-04-30', '2026-03-31'), ('10-Q', '2026-02-03', '2025-12-31'), ('10-Q', '2025-11-03', '2025-09-30'), ('10-K', '2025-08-08', '2025-06-30')]
+  isXBRL flags: [('8-K', 1, 1), ('8-K', 1, 1), ('SCHEDULE 13G', 0, 0), ('4', 0, 0), ('10-Q', 1, 1), ('8-K', 1, 1), ('DEFA14A', 0, 0), ('8-K', 1, 1), ('SCHEDULE 13G/A', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0)]
+===== ROST CIK 745732
+taxonomies: {'dei': 2, 'us-gaap': 342, 'srt': 1, 'ecd': 7, 'ffd': 4}
+recent filings (form, filed) -> fact count: [(('10-K', '2026-03-31'), 405), (('10-Q', '2025-12-10'), 314), (('10-Q', '2026-06-02'), 238), (('10-Q', '2026-09-01'), 298), (('DEF 14A', '2026-04-07'), 40)]
+tags with recent facts: 188
+  NetIncomeLoss [USD]
+     2025-02-02~2025-08-02 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=
+     2025-05-04~2025-08-02 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=CY2025Q2
+     2025-02-02~2025-11-01 10-Q fp=Q3 fy=2025 filed=2025-12-10 frame=
+     2025-08-03~2025-11-01 10-Q fp=Q3 fy=2025 filed=2025-12-10 frame=CY2025Q3
+     2025-02-02~2026-01-31 10-K fp=FY fy=2025 filed=2026-03-31 frame=
+     2025-02-02~2026-01-31 DEF 14A fp=None fy=None filed=2026-04-07 frame=CY2025
+     2026-02-01~2026-05-02 10-Q fp=Q1 fy=2026 filed=2026-06-02 frame=
+     2026-02-01~2026-05-02 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=CY2026Q1
+     2026-02-01~2026-08-01 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=
+     2026-05-03~2026-08-01 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=CY2026Q2
+  Revenues: none
+  RevenueFromContractWithCustomerExcludingAssessedTax [USD]
+     2025-02-02~2025-08-02 10-Q fp=Q2 fy=2025 filed=2025-09-10 frame=
+     2025-05-04~2025-08-02 10-Q fp=Q2 fy=2025 filed=2025-09-10 frame=
+     2025-02-02~2025-08-02 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=
+     2025-05-04~2025-08-02 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=CY2025Q2
+     2025-02-02~2025-11-01 10-Q fp=Q3 fy=2025 filed=2025-12-10 frame=
+     2025-08-03~2025-11-01 10-Q fp=Q3 fy=2025 filed=2025-12-10 frame=CY2025Q3
+     2025-02-02~2026-01-31 10-K fp=FY fy=2025 filed=2026-03-31 frame=CY2025
+     2026-02-01~2026-05-02 10-Q fp=Q1 fy=2026 filed=2026-06-02 frame=CY2026Q1
+     2026-02-01~2026-08-01 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=
+     2026-05-03~2026-08-01 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=CY2026Q2
+  EarningsPerShareDiluted [pure]
+  EarningsPerShareDiluted [USD/shares]
+     2025-02-02~2025-08-02 10-Q fp=Q2 fy=2025 filed=2025-09-10 frame=
+     2025-05-04~2025-08-02 10-Q fp=Q2 fy=2025 filed=2025-09-10 frame=
+     2025-02-02~2025-08-02 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=
+     2025-05-04~2025-08-02 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=CY2025Q2
+     2025-02-02~2025-11-01 10-Q fp=Q3 fy=2025 filed=2025-12-10 frame=
+     2025-08-03~2025-11-01 10-Q fp=Q3 fy=2025 filed=2025-12-10 frame=CY2025Q3
+     2025-02-02~2026-01-31 10-K fp=FY fy=2025 filed=2026-03-31 frame=CY2025
+     2026-02-01~2026-05-02 10-Q fp=Q1 fy=2026 filed=2026-06-02 frame=CY2026Q1
+     2026-02-01~2026-08-01 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=
+     2026-05-03~2026-08-01 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=CY2026Q2
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2025-02-02~2025-08-02 10-Q fp=Q2 fy=2025 filed=2025-09-10 frame=
+     2025-02-02~2025-08-02 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=
+     2025-02-02~2025-11-01 10-Q fp=Q3 fy=2025 filed=2025-12-10 frame=
+     2025-02-02~2026-01-31 10-K fp=FY fy=2025 filed=2026-03-31 frame=CY2025
+     2026-02-01~2026-05-02 10-Q fp=Q1 fy=2026 filed=2026-06-02 frame=CY2026Q1
+     2026-02-01~2026-08-01 10-Q fp=Q2 fy=2026 filed=2026-09-01 frame=
+  recent periodic filings: [('10-Q', '2026-12-07', '2026-10-31'), ('10-Q', '2026-09-01', '2026-08-01'), ('10-Q', '2026-06-02', '2026-05-02'), ('10-K', '2026-03-31', '2026-01-31'), ('10-Q', '2025-12-10', '2025-11-01'), ('10-Q', '2025-09-10', '2025-08-02')]
+  isXBRL flags: [('10-Q', 1, 1), ('4', 0, 0), ('144', 0, 0), ('4', 0, 0), ('144', 0, 0), ('8-K', 1, 1), ('4', 0, 0), ('3', 0, 0), ('4', 0, 0), ('3', 0, 0), ('8-K', 1, 1), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('144', 0, 0)]
+===== PLD CIK 1045609
+taxonomies: {'dei': 2, 'invest': 1, 'srt': 2, 'us-gaap': 586, 'ffd': 6}
+recent filings (form, filed) -> fact count: [(('10-K', '2026-02-13'), 530), (('10-Q', '2026-04-30'), 217), (('424B2', '2026-08-05'), 6), (('424B5', '2026-10-30'), 6)]
+tags with recent facts: 223
+  NetIncomeLoss [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-30 frame=CY2026Q1
+  Revenues [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-04-01~2025-06-30 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-07-01~2025-09-30 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025
+     2025-10-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025Q4
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-30 frame=CY2026Q1
+  RevenueFromContractWithCustomerExcludingAssessedTax: none
+  EarningsPerShareDiluted [USD/shares]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-04-01~2025-06-30 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025Q2
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-07-01~2025-09-30 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025
+     2025-10-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025Q4
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-30 frame=CY2026Q1
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-28 frame=
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-13 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-30 frame=CY2026Q1
+  recent periodic filings: [('10-Q', '2026-10-28', '2026-09-30'), ('10-Q', '2026-07-29', '2026-06-30'), ('10-Q', '2026-04-30', '2026-03-31'), ('10-K', '2026-02-13', '2025-12-31'), ('10-Q', '2025-10-28', '2025-09-30'), ('10-Q', '2025-07-30', '2025-06-30')]
+  isXBRL flags: [('4', 0, 0), ('4', 0, 0), ('8-K', 1, 1), ('424B5', 1, 1), ('10-Q', 1, 1), ('8-K', 1, 1), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0)]
+===== V CIK 1403161
+taxonomies: {'dei': 2, 'invest': 1, 'us-gaap': 640, 'srt': 1, 'ffd': 5, 'ecd': 5}
+recent filings (form, filed) -> fact count: [(('10-K', '2025-11-06'), 532), (('10-K', '2026-11-05'), 535), (('10-Q', '2026-01-30'), 244), (('10-Q', '2026-04-29'), 340), (('10-Q', '2026-07-29'), 345), (('DEF 14A', '2026-12-09'), 30), (('SC TO-I', '2026-04-13'), 5)]
+tags with recent facts: 257
+  NetIncomeLoss [USD]
+     2024-10-01~2025-09-30 10-K fp=FY fy=2025 filed=2025-11-06 frame=
+     2024-10-01~2025-09-30 10-K fp=FY fy=2026 filed=2026-11-05 frame=
+     2024-10-01~2025-09-30 DEF 14A fp=None fy=None filed=2026-12-09 frame=CY2025
+     2025-10-01~2025-12-31 10-Q fp=Q1 fy=2026 filed=2026-01-30 frame=CY2025Q4
+     2025-10-01~2026-03-31 10-Q fp=Q2 fy=2026 filed=2026-04-29 frame=
+     2026-01-01~2026-03-31 10-Q fp=Q2 fy=2026 filed=2026-04-29 frame=CY2026Q1
+     2025-10-01~2026-06-30 10-Q fp=Q3 fy=2026 filed=2026-07-29 frame=
+     2026-04-01~2026-06-30 10-Q fp=Q3 fy=2026 filed=2026-07-29 frame=CY2026Q2
+     2025-10-01~2026-09-30 10-K fp=FY fy=2026 filed=2026-11-05 frame=
+     2025-10-01~2026-09-30 DEF 14A fp=None fy=None filed=2026-12-09 frame=CY2026
+  Revenues [USD]
+  RevenueFromContractWithCustomerExcludingAssessedTax [USD]
+     2024-10-01~2025-06-30 10-Q fp=Q3 fy=2026 filed=2026-07-29 frame=
+     2025-04-01~2025-06-30 10-Q fp=Q3 fy=2026 filed=2026-07-29 frame=CY2025Q2
+     2024-10-01~2025-09-30 10-K fp=FY fy=2025 filed=2025-11-06 frame=
+     2024-10-01~2025-09-30 10-K fp=FY fy=2026 filed=2026-11-05 frame=CY2025
+     2025-10-01~2025-12-31 10-Q fp=Q1 fy=2026 filed=2026-01-30 frame=CY2025Q4
+     2025-10-01~2026-03-31 10-Q fp=Q2 fy=2026 filed=2026-04-29 frame=
+     2026-01-01~2026-03-31 10-Q fp=Q2 fy=2026 filed=2026-04-29 frame=CY2026Q1
+     2025-10-01~2026-06-30 10-Q fp=Q3 fy=2026 filed=2026-07-29 frame=
+     2026-04-01~2026-06-30 10-Q fp=Q3 fy=2026 filed=2026-07-29 frame=CY2026Q2
+     2025-10-01~2026-09-30 10-K fp=FY fy=2026 filed=2026-11-05 frame=CY2026
+  EarningsPerShareDiluted: none
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2024-10-01~2025-06-30 10-Q fp=Q3 fy=2025 filed=2025-07-30 frame=
+     2024-10-01~2025-06-30 10-Q fp=Q3 fy=2026 filed=2026-07-29 frame=
+     2024-10-01~2025-09-30 10-K fp=FY fy=2025 filed=2025-11-06 frame=
+     2024-10-01~2025-09-30 10-K fp=FY fy=2026 filed=2026-11-05 frame=CY2025
+     2025-10-01~2025-12-31 10-Q fp=Q1 fy=2026 filed=2026-01-30 frame=CY2025Q4
+     2025-10-01~2026-03-31 10-Q fp=Q2 fy=2026 filed=2026-04-29 frame=
+     2025-10-01~2026-06-30 10-Q fp=Q3 fy=2026 filed=2026-07-29 frame=
+     2025-10-01~2026-09-30 10-K fp=FY fy=2026 filed=2026-11-05 frame=CY2026
+  recent periodic filings: [('10-K', '2026-11-05', '2026-09-30'), ('10-Q', '2026-07-29', '2026-06-30'), ('10-Q', '2026-04-29', '2026-03-31'), ('10-Q', '2026-01-30', '2025-12-31'), ('10-K', '2025-11-06', '2025-09-30'), ('10-Q', '2025-07-30', '2025-06-30')]
+  isXBRL flags: [('ARS', 0, 0), ('DEFA14A', 0, 0), ('DEF 14A', 1, 1), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('144', 0, 0), ('144', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('144', 0, 0)]
+===== HSY CIK 47111
+taxonomies: {'dei': 3, 'invest': 3, 'us-gaap': 694}
+recent filings (form, filed) -> fact count: [(('10-K', '2026-02-17'), 668), (('10-Q', '2026-04-30'), 334), (('10-Q', '2026-07-30'), 446), (('10-Q', '2026-10-29'), 453)]
+tags with recent facts: 330
+  NetIncomeLoss [USD]
+     2025-01-01~2025-09-28 10-Q fp=Q3 fy=2025 filed=2025-10-30 frame=
+     2025-06-30~2025-09-28 10-Q fp=Q3 fy=2025 filed=2025-10-30 frame=
+     2025-01-01~2025-09-28 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2025-06-30~2025-09-28 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-17 frame=CY2025
+     2026-01-01~2026-03-29 10-Q fp=Q1 fy=2026 filed=2026-04-30 frame=CY2026Q1
+     2026-01-01~2026-06-28 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2026-03-30~2026-06-28 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=CY2026Q2
+     2026-01-01~2026-09-27 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2026-06-29~2026-09-27 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2026Q3
+  Revenues [USD]
+  RevenueFromContractWithCustomerExcludingAssessedTax [USD]
+     2025-01-01~2025-09-28 10-Q fp=Q3 fy=2025 filed=2025-10-30 frame=
+     2025-06-30~2025-09-28 10-Q fp=Q3 fy=2025 filed=2025-10-30 frame=
+     2025-01-01~2025-09-28 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2025-06-30~2025-09-28 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-17 frame=CY2025
+     2026-01-01~2026-03-29 10-Q fp=Q1 fy=2026 filed=2026-04-30 frame=CY2026Q1
+     2026-01-01~2026-06-28 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2026-03-30~2026-06-28 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=CY2026Q2
+     2026-01-01~2026-09-27 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2026-06-29~2026-09-27 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2026Q3
+  EarningsPerShareDiluted [USD/shares]
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2025-01-01~2025-06-29 10-Q fp=Q2 fy=2025 filed=2025-07-30 frame=
+     2025-01-01~2025-06-29 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2025-01-01~2025-09-28 10-Q fp=Q3 fy=2025 filed=2025-10-30 frame=
+     2025-01-01~2025-09-28 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-17 frame=CY2025
+     2026-01-01~2026-03-29 10-Q fp=Q1 fy=2026 filed=2026-04-30 frame=CY2026Q1
+     2026-01-01~2026-06-28 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2026-01-01~2026-09-27 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+  recent periodic filings: [('10-Q', '2026-10-29', '2026-09-27'), ('10-Q', '2026-07-30', '2026-06-28'), ('10-Q', '2026-04-30', '2026-03-29'), ('10-K', '2026-02-17', '2025-12-31'), ('10-Q', '2025-10-30', '2025-09-28'), ('10-Q', '2025-07-30', '2025-06-29')]
+  isXBRL flags: [('4', 0, 0), ('4', 0, 0), ('8-K', 1, 1), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('144', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0)]
+===== ERIE CIK 922621
+taxonomies: {'dei': 1, 'us-gaap': 492}
+recent filings (form, filed) -> fact count: [(('10-K', '2026-02-23'), 451), (('10-Q', '2026-04-23'), 221), (('10-Q', '2026-07-30'), 301), (('10-Q', '2026-10-29'), 309)]
+tags with recent facts: 189
+  NetIncomeLoss [USD]
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-23 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-23 frame=
+     2026-01-01~2026-03-31 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2026-01-01~2026-03-31 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2026Q1
+     2026-01-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2026-04-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2026-04-01~2026-06-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2026Q2
+     2026-01-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2026-07-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2026Q3
+  Revenues [USD]
+  RevenueFromContractWithCustomerExcludingAssessedTax [USD]
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-30 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-30 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-23 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-23 frame=CY2026Q1
+     2026-01-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2026-04-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=CY2026Q2
+     2026-01-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2026-07-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=CY2026Q3
+  EarningsPerShareDiluted [USD/shares]
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-07 frame=
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-10-30 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-02-23 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-04-23 frame=CY2026Q1
+     2026-01-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-07-30 frame=
+     2026-01-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-10-29 frame=
+  recent periodic filings: [('10-Q', '2026-10-29', '2026-09-30'), ('10-Q', '2026-07-30', '2026-06-30'), ('10-Q', '2026-04-23', '2026-03-31'), ('10-K', '2026-02-23', '2025-12-31'), ('10-Q', '2025-10-30', '2025-09-30'), ('10-Q', '2025-08-07', '2025-06-30')]
+  isXBRL flags: [('8-K', 1, 1), ('4', 0, 0), ('8-K', 1, 1), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0), ('4', 0, 0)]
+===== BRK-B CIK 1067983
+taxonomies: {'dei': 2, 'us-gaap': 439, 'ffd': 6, 'rxp': 2}
+recent filings (form, filed) -> fact count: [(('10-K', '2026-03-02'), 465), (('10-Q', '2026-05-04'), 232), (('10-Q', '2026-08-10'), 316), (('10-Q', '2026-11-09'), 327), (('2.01 SD', '2026-09-25'), 2), (('424B5', '2026-04-14'), 6), (('424B5', '2026-11-17'), 6)]
+tags with recent facts: 210
+  NetIncomeLoss [USD]
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-03 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-03 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-03-02 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-05-04 frame=CY2026Q1
+     2026-01-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-08-10 frame=
+     2026-04-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-08-10 frame=CY2026Q2
+     2026-01-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=
+     2026-07-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=CY2026Q3
+  Revenues [USD]
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-03 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-03 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-03-02 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-05-04 frame=CY2026Q1
+     2026-01-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-08-10 frame=
+     2026-04-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-08-10 frame=CY2026Q2
+     2026-01-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=
+     2026-07-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=CY2026Q3
+  RevenueFromContractWithCustomerExcludingAssessedTax [USD]
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-03 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-03 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=
+     2025-07-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=CY2025Q3
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-03-02 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-05-04 frame=CY2026Q1
+     2026-01-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-08-10 frame=
+     2026-04-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-08-10 frame=CY2026Q2
+     2026-01-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=
+     2026-07-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=CY2026Q3
+  EarningsPerShareDiluted: none
+  NetCashProvidedByUsedInOperatingActivities [USD]
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2025 filed=2025-08-04 frame=
+     2025-01-01~2025-06-30 10-Q fp=Q2 fy=2026 filed=2026-08-10 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2025 filed=2025-11-03 frame=
+     2025-01-01~2025-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=
+     2025-01-01~2025-12-31 10-K fp=FY fy=2025 filed=2026-03-02 frame=CY2025
+     2026-01-01~2026-03-31 10-Q fp=Q1 fy=2026 filed=2026-05-04 frame=CY2026Q1
+     2026-01-01~2026-06-30 10-Q fp=Q2 fy=2026 filed=2026-08-10 frame=
+     2026-01-01~2026-09-30 10-Q fp=Q3 fy=2026 filed=2026-11-09 frame=
+  recent periodic filings: [('10-Q', '2026-11-09', '2026-09-30'), ('10-Q', '2026-08-10', '2026-06-30'), ('10-Q', '2026-05-04', '2026-03-31'), ('10-K', '2026-03-02', '2025-12-31'), ('10-Q', '2025-11-03', '2025-09-30'), ('10-Q', '2025-08-04', '2025-06-30')]
+  isXBRL flags: [('4', 0, 0), ('8-K', 1, 1), ('SCHEDULE 13D/A', 0, 0), ('4', 0, 0), ('424B5', 1, 1), ('SCHEDULE 13G/A', 0, 0), ('SCHEDULE 13G', 0, 0), ('SCHEDULE 13G/A', 0, 0), ('SCHEDULE 13G/A', 0, 0), ('SCHEDULE 13G/A', 0, 0), ('4', 0, 0), ('4', 0, 0), ('13F-HR', 0, 0), ('FWP', 0, 0), ('424B5', 0, 0)]
