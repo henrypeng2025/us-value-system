@@ -10,10 +10,6 @@
 [sec] 450/500
 [sec] 500/500
 [fetch] SEC 财报和申报历史: OK  500/500 成功
-
-1 Failed download:
-['ARE']: OperationalError('database is locked')
-[fetch] Yahoo 批量缺 1 个，逐个重试: ['ARE']
 [fetch] Yahoo 股价: OK 2026-12-11 500/500 成功
 [fetch] 10年期美债利率（美国财政部）: OK 2026-12-10 2986 天
-[done] ok：完整率 98.2%
+[done] partial：完整率 90.2%
