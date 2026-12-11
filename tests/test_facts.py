@@ -264,3 +264,15 @@ def test_tag_gaps_lists_recent_candidates():
     }}}
     gaps = tag_gaps(cf, ["capex"], D("2025-03-01"))
     assert gaps["capex"] == ["PaymentsToAcquireOtherProductiveAssets"]
+
+
+def test_debt_falls_back_to_recent_annual_value():
+    cf = _company()
+    g = cf["facts"]["us-gaap"]
+    g["LongTermDebt"]["units"]["USD"] = [fact(None, "2024-09-30", 180.0, "2024-11-01", "10-K")]  # 只有年报里有
+    rec, _ = extract_company(cf, D("2025-02-10"))
+    assert rec["debt"] == 180.0 and "2024-09-30" in rec["debt_method"]
+    assert any("有息负债用的是2024-09-30的数" in f for f in rec["flags"])
+    del g["LongTermDebt"]
+    rec2, _ = extract_company(cf, D("2025-02-10"))
+    assert rec2["debt"] == 0.0 and any("有息负债未取到" in f for f in rec2["flags"])
