@@ -76,8 +76,8 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
             fin = company.get("sector") == "Financials"
             missing = [f for f in ("revenue", "net_income", "cfo", "capex", "sbc")
                        if rec.get(f"{f}_ttm") is None and not (fin and f in ("revenue", "capex"))]
-            if not fin and rec.get("debt_method") in ("未报告负债，按0", "只有短期借款", "只有流动债务",
-                                                     "按票据类标签合计（可能不全）"):
+            if not fin and (rec.get("debt_method") or "").startswith(("未报告负债", "只有短期借款", "只有流动债务",
+                                                                       "按票据类标签合计")):
                 missing.append("debt")
             if missing:
                 rec["tag_gaps"] = tag_gaps(cf, missing, as_of)

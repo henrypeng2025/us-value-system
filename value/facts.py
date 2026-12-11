@@ -63,14 +63,16 @@ INSTANT_TAGS: dict[str, list[str]] = {
     "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
     "goodwill": ["Goodwill"],
     "intangibles": ["IntangibleAssetsNetExcludingGoodwill", "FiniteLivedIntangibleAssetsNet"],
-    "ltd_total": ["LongTermDebt", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+    "ltd_total": ["DebtLongtermAndShorttermCombinedAmount", "LongTermDebt",
+                  "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
                   "DebtAndCapitalLeaseObligations", "DebtInstrumentCarryingAmount"],
     "ltd_noncurrent": ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations"],
     "ltd_current": ["LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent"],
     "debt_current": ["DebtCurrent"],
     "st_borrowings": ["ShortTermBorrowings", "CommercialPaper"],
     # 以上都没有时的退路（REIT、部分公司只按票据类型报）：可能不全，单独标出来
-    "notes": ["SeniorNotes", "UnsecuredDebt", "NotesPayable", "LongTermNotesPayable"],
+    "notes": ["SeniorNotes", "SeniorLongTermNotes", "UnsecuredDebt", "NotesPayable", "LongTermNotesPayable",
+              "ConvertibleLongTermNotesPayable", "ConvertibleNotesPayable"],
     "secured": ["SecuredDebt"],
 }
 DEBT_PARTS = ("ltd_total", "ltd_noncurrent", "ltd_current", "debt_current", "st_borrowings", "notes", "secured")
@@ -411,7 +413,7 @@ GAP_PATTERNS = {
     "cfo": r"NetCashProvidedBy.*Operating",
     "capex": r"^Payments(To|For).*(Property|Plant|Equipment|Capital|Productive|Software|Construction|Facilit)",
     "sbc": r"ShareBased|StockBased|StockCompensation|StockOption|RestrictedStock",
-    "debt": r"Debt|Notes(Payable)?$|Borrowing|Loans?Payable|CreditFacilit|LineOfCredit",
+    "debt": r"^(?!.*(AvailableForSale|Securities|Investment|Receivable|Proceeds|Repayments|Payments|Maturities|Gain|Loss|Amortization|Interest)).*(Debt|NotesPayable|SeniorNotes|Borrowing|LoansPayable|LineOfCredit)",
 }
 
 
@@ -518,9 +520,24 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
             detail[name] = {"value": f.val, "end": f.end.isoformat(), "tags": [f.tag],
                             "filed": f.filed.isoformat(), "accn": f.accn}
     if bs_date is not None:
-        debt, method = compute_debt({k: inst.get(k) for k in DEBT_PARTS})
+        parts = {k: inst.get(k) for k in DEBT_PARTS}
+        debt, method = compute_debt(parts)
+        used_old = None
+        if method == "未报告负债，按0":
+            # 最新一期的负债只在带维度的附注里（取不到）：退一步用一年内最近一期报的数，并标出日期
+            old_parts = {}
+            for k in DEBT_PARTS:
+                cands = [f for e, f in inst_periods[k].items() if 0 <= (bs_date - e).days <= 400]
+                old_parts[k] = max(cands, key=lambda f: f.end) if cands else None
+            if any(old_parts.values()):
+                debt, method = compute_debt(old_parts)
+                used_old = max(f.end for f in old_parts.values() if f is not None)
+                method += f"（用{used_old.isoformat()}的数）"
+                flags.append(f"有息负债用的是{used_old.isoformat()}的数")
+            else:
+                flags.append("有息负债未取到（按0）")
         rec["debt"], rec["debt_method"] = debt, method
-        detail["debt"] = {"value": debt, "end": bs_date.isoformat(), "method": method}
+        detail["debt"] = {"value": debt, "end": (used_old or bs_date).isoformat(), "method": method}
     else:
         rec["debt"], rec["debt_method"] = None, None
     if bs_date is not None and period_end is not None and abs((bs_date - period_end).days) > 5:
