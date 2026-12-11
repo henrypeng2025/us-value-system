@@ -276,3 +276,15 @@ def test_debt_falls_back_to_recent_annual_value():
     del g["LongTermDebt"]
     rec2, _ = extract_company(cf, D("2025-02-10"))
     assert rec2["debt"] == 0.0 and any("有息负债未取到" in f for f in rec2["flags"])
+
+
+def test_finance_lease_added_to_debt_once():
+    cf = _company()
+    g = cf["facts"]["us-gaap"]
+    g["FinanceLeaseLiability"] = {"units": {"USD": [fact(None, "2024-12-31", 30.0, "2025-02-01")]}}
+    rec, _ = extract_company(cf, D("2025-02-10"))
+    assert rec["debt"] == 230.0 and rec["debt_method"].endswith("+融资租赁")
+    # 负债标签本身已经含租赁：不再加
+    g["LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities"] = g.pop("LongTermDebt")
+    rec2, _ = extract_company(cf, D("2025-02-10"))
+    assert rec2["debt"] == 200.0 and "融资租赁" not in rec2["debt_method"]

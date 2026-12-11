@@ -74,6 +74,10 @@ INSTANT_TAGS: dict[str, list[str]] = {
     "notes": ["SeniorNotes", "SeniorLongTermNotes", "UnsecuredDebt", "NotesPayable", "LongTermNotesPayable",
               "ConvertibleLongTermNotesPayable", "ConvertibleNotesPayable"],
     "secured": ["SecuredDebt"],
+    # 融资租赁负债：利息在经营利润之下，属于负债性质，算进有息负债；经营租赁不算（费用已经扣在经营利润里）
+    "fin_lease_total": ["FinanceLeaseLiability"],
+    "fin_lease_noncurrent": ["FinanceLeaseLiabilityNoncurrent"],
+    "fin_lease_current": ["FinanceLeaseLiabilityCurrent"],
 }
 DEBT_PARTS = ("ltd_total", "ltd_noncurrent", "ltd_current", "debt_current", "st_borrowings", "notes", "secured")
 
@@ -523,6 +527,7 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
         parts = {k: inst.get(k) for k in DEBT_PARTS}
         debt, method = compute_debt(parts)
         used_old = None
+        old_parts: dict = {}
         if method == "未报告负债，按0":
             # 最新一期的负债只在带维度的附注里（取不到）：退一步用一年内最近一期报的数，并标出日期
             old_parts = {}
@@ -536,6 +541,25 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
                 flags.append(f"有息负债用的是{used_old.isoformat()}的数")
             else:
                 flags.append("有息负债未取到（按0）")
+        # 加上融资租赁负债（用的负债标签本身已经含租赁的就不加，避免重复）
+        used_tags = {f.tag for f in (old_parts if used_old else parts).values() if f is not None} if (
+            used_old or any(parts.values())) else set()
+        if not any("CapitalLease" in t for t in used_tags):
+            ref_date = used_old or bs_date
+
+            def near(k):
+                f = instant_at(inst_periods[k], ref_date)
+                return f
+            fl_total = near("fin_lease_total")
+            fl = fl_total.val if fl_total is not None else None
+            if fl is None:
+                n, c = near("fin_lease_noncurrent"), near("fin_lease_current")
+                if n is not None or c is not None:
+                    fl = (n.val if n is not None else 0.0) + (c.val if c is not None else 0.0)
+            if fl:
+                debt += fl
+                method += "+融资租赁"
+                rec["finance_lease"] = fl
         rec["debt"], rec["debt_method"] = debt, method
         detail["debt"] = {"value": debt, "end": (used_old or bs_date).isoformat(), "method": method}
     else:
