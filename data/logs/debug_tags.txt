@@ -1,0 +1,415 @@
+===== NEE CIK 753308 /Revenue|Capital|PaymentsTo|Lease/
+  [gaap] AdditionalPaidInCapitalCommonStock: ~2026-03-31 19,251,000,000 10-Q 2026-04-23
+  [gaap] CapitalExpendituresIncurredButNotYetPaid: 2026-01-01~2026-03-31 6,131,000,000 10-Q 2026-04-23
+  [gaap] FinanceLeaseLiability: ~2025-12-31 1,143,000,000 10-K 2026-02-13
+  [gaap] FinanceLeaseRightOfUseAsset: ~2025-12-31 1,108,000,000 10-K 2026-02-13
+  [gaap] OperatingLeaseLeaseIncomeLeasePayments: 2026-01-01~2026-03-31 103,000,000 10-Q 2026-04-23
+  [gaap] OperatingLeaseLiability: ~2025-12-31 458,000,000 10-K 2026-02-13
+  [gaap] OperatingLeaseRightOfUseAsset: ~2025-12-31 442,000,000 10-K 2026-02-13
+  [gaap] PaymentsToInvestInDecommissioningFund: 2026-01-01~2026-03-31 1,650,000,000 10-Q 2026-04-23
+  [gaap] PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity: 2026-01-01~2026-03-31 52,000,000 10-Q 2026-04-23
+  [gaap] RegulatedAndUnregulatedOperatingRevenue: 2026-01-01~2026-03-31 6,701,000,000 10-Q 2026-04-23
+  [gaap] RevenueFromContractWithCustomerIncludingAssessedTax: 2026-01-01~2026-03-31 6,100,000,000 10-Q 2026-04-23
+  [gaap] RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability: 2025-01-01~2025-12-31 344,000,000 10-K 2026-02-13
+  latest 10-Q 2026-10-21 instance=nee-20260930_htm.xml
+  [us-gaap] AdditionalPaidInCapitalCommonStock: 2026-09-30 20,293,000,000
+  [us-gaap] CapitalExpendituresIncurredButNotYetPaid: 2026-01-01~2026-09-30 7,338,000,000
+  [us-gaap] OperatingLeaseLeaseIncomeLeasePayments: 2026-07-01~2026-09-30 113,000,000
+  [us-gaap] PaymentsToInvestInDecommissioningFund: 2026-01-01~2026-09-30 4,784,000,000
+  [us-gaap] PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity: 2026-07-01~2026-09-30 65,000,000
+  [us-gaap] RegulatedAndUnregulatedOperatingRevenue: 2026-07-01~2026-09-30 8,090,000,000
+  [us-gaap] RevenueFromContractWithCustomerIncludingAssessedTax: 2026-07-01~2026-09-30 8,100,000,000
+  [us-gaap] RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability: 2026-01-01~2026-09-30 502,000,000
+  [custom] CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases: 2026-01-01~2026-09-30 27,554,000,000
+  [custom] CapitalExpendituresOfFPL: 2026-01-01~2026-09-30 8,160,000,000
+  [custom] PaymentsToDifferentialMembershipInvestors: 2026-01-01~2026-09-30 597,000,000
+  [custom] ProceedsPaymentsFromOtherCapitalExpenditures: 2026-01-01~2026-09-30 9,000,000
+===== CAT CIK 18230 /Debt|Borrowing|NotesPayable|Lease/
+  [gaap] AvailableForSaleDebtSecuritiesAmortizedCostBasis: ~2026-09-30 4,102,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterFiveThroughTenYearsAmortizedCost: ~2026-09-30 475,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterFiveThroughTenYearsFairValue: ~2026-09-30 454,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterOneThroughFiveYearsAmortizedCost: ~2026-09-30 1,717,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterOneThroughFiveYearsFairValue: ~2026-09-30 1,690,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterTenYearsAmortizedCost: ~2026-09-30 199,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterTenYearsFairValue: ~2026-09-30 197,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesWithinOneYearAmortizedCost: ~2026-09-30 918,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesWithinOneYearFairValue: ~2026-09-30 916,000,000 10-Q 2026-11-04
+  [gaap] AvailableForSaleSecuritiesDebtSecurities: ~2026-09-30 3,994,000,000 10-Q 2026-11-04
+  [gaap] DebtAndEquitySecuritiesGainLoss: 2026-01-01~2026-09-30 33,000,000 10-Q 2026-11-04
+  [gaap] DebtSecuritiesAvailableForSaleAccumulatedGrossUnrealizedGainLossBeforeTax: ~2026-09-30 -108,000,000 10-Q 2026-11-04
+  [gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLonger: ~2026-09-30 825,000,000 10-Q 2026-11-04
+  [gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLongerAccumulatedLoss: ~2026-09-30 52,000,000 10-Q 2026-11-04
+  [gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12Months: ~2026-09-30 2,715,000,000 10-Q 2026-11-04
+  [gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12MonthsAccumulatedLoss: ~2026-09-30 60,000,000 10-Q 2026-11-04
+  [gaap] DebtSecuritiesAvailableForSaleUnrealizedLossPosition: ~2026-09-30 3,540,000,000 10-Q 2026-11-04
+  [gaap] DebtSecuritiesAvailableForSaleUnrealizedLossPositionAccumulatedLoss: ~2026-09-30 112,000,000 10-Q 2026-11-04
+  [gaap] LeaseIncome: 2026-01-01~2026-09-30 1,306,000,000 10-Q 2026-11-04
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDue: ~2025-12-31 842,000,000 10-K 2026-02-13
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive: ~2025-12-31 223,000,000 10-K 2026-02-13
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths: ~2025-12-31 183,000,000 10-K 2026-02-13
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFive: ~2025-12-31 74,000,000 10-K 2026-02-13
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFour: ~2025-12-31 98,000,000 10-K 2026-02-13
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearThree: ~2025-12-31 115,000,000 10-K 2026-02-13
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearTwo: ~2025-12-31 149,000,000 10-K 2026-02-13
+  [gaap] LesseeOperatingLeaseLiabilityUndiscountedExcessAmount: ~2025-12-31 114,000,000 10-K 2026-02-13
+  [gaap] LessorOperatingLeasePaymentsToBeReceived: ~2025-12-31 2,275,000,000 10-K 2026-02-13
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedFiveYears: ~2025-12-31 104,000,000 10-K 2026-02-13
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedFourYears: ~2025-12-31 200,000,000 10-K 2026-02-13
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: ~2025-12-31 896,000,000 10-K 2026-02-13
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedThereafter: ~2025-12-31 80,000,000 10-K 2026-02-13
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedThreeYears: ~2025-12-31 397,000,000 10-K 2026-02-13
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedTwoYears: ~2025-12-31 598,000,000 10-K 2026-02-13
+  [gaap] LineOfCreditFacilityMaximumBorrowingCapacity: ~2025-12-31 15,837,000,000 10-K 2026-02-13
+  [gaap] LineOfCreditFacilityRemainingBorrowingCapacity: ~2025-12-31 9,658,000,000 10-K 2026-02-13
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths: ~2025-12-31 7,120,000,000 10-K 2026-02-13
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFive: ~2025-12-31 1,261,000,000 10-K 2026-02-13
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFour: ~2025-12-31 3,112,000,000 10-K 2026-02-13
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree: ~2025-12-31 7,747,000,000 10-K 2026-02-13
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo: ~2025-12-31 8,920,000,000 10-K 2026-02-13
+  [gaap] LongTermDebtNoncurrent: ~2025-12-31 30,696,000,000 10-K 2026-02-13
+  [gaap] OperatingLeaseCost: 2025-01-01~2025-12-31 192,000,000 10-K 2026-02-13
+  [gaap] OperatingLeaseLeaseIncome: 2026-01-01~2026-09-30 948,000,000 10-Q 2026-11-04
+  [gaap] OperatingLeaseLiability: ~2025-12-31 728,000,000 10-K 2026-02-13
+  [gaap] OperatingLeaseLiabilityCurrent: ~2025-12-31 158,000,000 10-K 2026-02-13
+  [gaap] OperatingLeaseLiabilityNoncurrent: ~2025-12-31 570,000,000 10-K 2026-02-13
+  [gaap] OperatingLeasePayments: 2025-01-01~2025-12-31 185,000,000 10-K 2026-02-13
+  [gaap] OperatingLeaseRightOfUseAsset: ~2025-12-31 708,000,000 10-K 2026-02-13
+  [gaap] OperatingLeaseWeightedAverageDiscountRatePercent: ~2025-12-31 0 10-K 2026-02-13
+  [gaap] PaymentsToAcquireEquipmentOnLease: 2026-01-01~2026-09-30 1,214,000,000 10-Q 2026-11-04
+  [gaap] ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess: 2026-01-01~2026-09-30 -748,000,000 10-Q 2026-11-04
+  [gaap] ProceedsFromSaleOfAvailableForSaleSecuritiesDebt: 2026-01-01~2026-09-30 1,019,000,000 10-Q 2026-11-04
+  [gaap] RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability: 2025-01-01~2025-12-31 259,000,000 10-K 2026-02-13
+  [gaap] SalesTypeLeaseRevenue: 2026-01-01~2026-09-30 358,000,000 10-Q 2026-11-04
+  [gaap] ShortTermBorrowings: ~2025-12-31 5,514,000,000 10-K 2026-02-13
+  [gaap] ShortTermLeaseCost: 2025-01-01~2025-12-31 67,000,000 10-K 2026-02-13
+  latest 10-Q 2026-11-04 instance=cat-20260930_htm.xml
+  [us-gaap] AvailableForSaleDebtSecuritiesAmortizedCostBasis: 2026-09-30 4,102,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterFiveThroughTenYearsAmortizedCost: 2026-09-30 475,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterFiveThroughTenYearsFairValue: 2026-09-30 454,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterOneThroughFiveYearsAmortizedCost: 2026-09-30 1,717,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterOneThroughFiveYearsFairValue: 2026-09-30 1,690,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterTenYearsAmortizedCost: 2026-09-30 199,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesAfterTenYearsFairValue: 2026-09-30 197,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesWithinOneYearAmortizedCost: 2026-09-30 918,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesWithinOneYearFairValue: 2026-09-30 916,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtSecurities: 2026-09-30 3,994,000,000
+  [us-gaap] DebtAndEquitySecuritiesGainLoss: 2026-07-01~2026-09-30 -5,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleAccumulatedGrossUnrealizedGainLossBeforeTax: 2026-09-30 -108,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLonger: 2026-09-30 825,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLongerAccumulatedLoss: 2026-09-30 52,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12Months: 2026-09-30 2,715,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12MonthsAccumulatedLoss: 2026-09-30 60,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleUnrealizedLossPosition: 2026-09-30 3,540,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleUnrealizedLossPositionAccumulatedLoss: 2026-09-30 112,000,000
+  [us-gaap] LeaseIncome: 2026-07-01~2026-09-30 434,000,000
+  [us-gaap] OperatingLeaseLeaseIncome: 2026-07-01~2026-09-30 315,000,000
+  [us-gaap] PaymentsToAcquireEquipmentOnLease: 2026-01-01~2026-09-30 1,214,000,000
+  [us-gaap] ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess: 2026-01-01~2026-09-30 -748,000,000
+  [us-gaap] ProceedsFromSaleOfAvailableForSaleSecuritiesDebt: 2026-07-01~2026-09-30 351,000,000
+  [us-gaap] SalesTypeLeaseRevenue: 2026-07-01~2026-09-30 119,000,000
+===== BRK-B CIK 1067983 /Debt|Borrowing|NotesPayable|Lease/
+  [gaap] AvailableForSaleDebtSecuritiesAccumulatedGrossUnrealizedGainBeforeTax: ~2026-09-30 172,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleDebtSecuritiesAccumulatedGrossUnrealizedLossBeforeTax: ~2026-09-30 75,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleDebtSecuritiesAmortizedCostBasis: ~2026-09-30 16,985,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsAmortizedCostBasis: ~2026-09-30 13,089,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsFairValue: ~2026-09-30 13,057,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingAfterYearTenAmortizedCostBasis: ~2026-09-30 91,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingAfterYearTenFairValue: ~2026-09-30 98,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearSixThroughTenAmortizedCostBasis: ~2026-09-30 226,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearSixThroughTenFairValue: ~2026-09-30 269,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveAmortizedCostBasis: ~2026-09-30 3,490,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveFairValue: ~2026-09-30 3,562,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesWithoutSingleMaturityDateAmortizedCost: ~2026-09-30 89,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesWithoutSingleMaturityDateFairValue: ~2026-09-30 96,000,000 10-Q 2026-11-09
+  [gaap] AvailableForSaleSecuritiesDebtSecurities: ~2026-09-30 17,082,000,000 10-Q 2026-11-09
+  [gaap] DebtSecuritiesAvailableForSaleRealizedGain: 2026-01-01~2026-09-30 79,000,000 10-Q 2026-11-09
+  [gaap] DebtSecuritiesAvailableForSaleRealizedLoss: 2026-01-01~2026-09-30 10,000,000 10-Q 2026-11-09
+  [gaap] DepreciationExcludingLessorAssetUnderOperatingLease: 2026-01-01~2026-09-30 8,217,000,000 10-Q 2026-11-09
+  [gaap] LeaseCost: 2025-01-01~2025-12-31 2,026,000,000 10-K 2026-03-02
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDue: ~2025-12-31 7,744,000,000 10-K 2026-03-02
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive: ~2025-12-31 2,546,000,000 10-K 2026-03-02
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths: ~2025-12-31 1,437,000,000 10-K 2026-03-02
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFive: ~2025-12-31 643,000,000 10-K 2026-03-02
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFour: ~2025-12-31 827,000,000 10-K 2026-03-02
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearThree: ~2025-12-31 1,022,000,000 10-K 2026-03-02
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearTwo: ~2025-12-31 1,269,000,000 10-K 2026-03-02
+  [gaap] LesseeOperatingLeaseLiabilityUndiscountedExcessAmount: ~2025-12-31 1,454,000,000 10-K 2026-03-02
+  [gaap] LessorOperatingLeasePaymentsToBeReceived: ~2025-12-31 14,168,000,000 10-K 2026-03-02
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedFiveYears: ~2025-12-31 904,000,000 10-K 2026-03-02
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedFourYears: ~2025-12-31 1,816,000,000 10-K 2026-03-02
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: ~2025-12-31 4,703,000,000 10-K 2026-03-02
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedThereafter: ~2025-12-31 230,000,000 10-K 2026-03-02
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedThreeYears: ~2025-12-31 2,802,000,000 10-K 2026-03-02
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedTwoYears: ~2025-12-31 3,713,000,000 10-K 2026-03-02
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFive: ~2025-12-31 5,793,000,000 10-K 2026-03-02
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFour: ~2025-12-31 6,336,000,000 10-K 2026-03-02
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree: ~2025-12-31 5,193,000,000 10-K 2026-03-02
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo: ~2025-12-31 6,631,000,000 10-K 2026-03-02
+  [gaap] OperatingLeaseCost: 2025-01-01~2025-12-31 1,647,000,000 10-K 2026-03-02
+  [gaap] OperatingLeaseLeaseIncome: 2026-01-01~2026-09-30 8,400,000,000 10-Q 2026-11-09
+  [gaap] OperatingLeaseLeaseIncomeLeasePayments: 2026-01-01~2026-09-30 5,588,000,000 10-Q 2026-11-09
+  [gaap] OperatingLeaseLiability: ~2025-12-31 6,290,000,000 10-K 2026-03-02
+  [gaap] OperatingLeaseRightOfUseAsset: ~2025-12-31 6,020,000,000 10-K 2026-03-02
+  [gaap] OperatingLeaseVariableLeaseIncome: 2026-01-01~2026-09-30 2,812,000,000 10-Q 2026-11-09
+  [gaap] OperatingLeaseWeightedAverageDiscountRatePercent: ~2025-12-31 0 10-K 2026-03-02
+  [gaap] OperatingLeasesIncomeStatementDepreciationExpenseOnPropertySubjectToOrHeldForLease: 2026-01-01~2026-09-30 1,125,000,000 10-Q 2026-11-09
+  [gaap] ProceedsFromRepaymentsOfShortTermDebt: 2026-01-01~2026-09-30 -974,000,000 10-Q 2026-11-09
+  [gaap] PropertySubjectToOrAvailableForOperatingLeaseAccumulatedDepreciation: ~2026-09-30 13,944,000,000 10-Q 2026-11-09
+  [gaap] PropertySubjectToOrAvailableForOperatingLeaseGross: ~2026-09-30 33,007,000,000 10-Q 2026-11-09
+  [gaap] PropertySubjectToOrAvailableForOperatingLeaseNet: ~2026-09-30 19,063,000,000 10-Q 2026-11-09
+  [gaap] RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability: 2025-01-01~2025-12-31 1,640,000,000 10-K 2026-03-02
+  [gaap] ShortTermLeaseCost: 2025-01-01~2025-12-31 170,000,000 10-K 2026-03-02
+  [gaap] VariableLeaseCost: 2025-01-01~2025-12-31 209,000,000 10-K 2026-03-02
+  latest 10-Q 2026-11-09 instance=brka-20260930_htm.xml
+  [us-gaap] AvailableForSaleDebtSecuritiesAccumulatedGrossUnrealizedGainBeforeTax: 2026-09-30 172,000,000
+  [us-gaap] AvailableForSaleDebtSecuritiesAccumulatedGrossUnrealizedLossBeforeTax: 2026-09-30 75,000,000
+  [us-gaap] AvailableForSaleDebtSecuritiesAmortizedCostBasis: 2026-09-30 16,985,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsAmortizedCostBasis: 2026-09-30 13,089,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsFairValue: 2026-09-30 13,057,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingAfterYearTenAmortizedCostBasis: 2026-09-30 91,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingAfterYearTenFairValue: 2026-09-30 98,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearSixThroughTenAmortizedCostBasis: 2026-09-30 226,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearSixThroughTenFairValue: 2026-09-30 269,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveAmortizedCostBasis: 2026-09-30 3,490,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveFairValue: 2026-09-30 3,562,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesWithoutSingleMaturityDateAmortizedCost: 2026-09-30 89,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesWithoutSingleMaturityDateFairValue: 2026-09-30 96,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtSecurities: 2026-09-30 17,082,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleRealizedGain: 2026-07-01~2026-09-30 3,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleRealizedLoss: 2026-07-01~2026-09-30 4,000,000
+  [us-gaap] DepreciationExcludingLessorAssetUnderOperatingLease: 2026-01-01~2026-09-30 8,217,000,000
+  [us-gaap] OperatingLeaseLeaseIncome: 2026-07-01~2026-09-30 2,842,000,000
+  [us-gaap] OperatingLeaseLeaseIncomeLeasePayments: 2026-07-01~2026-09-30 1,897,000,000
+  [us-gaap] OperatingLeaseVariableLeaseIncome: 2026-07-01~2026-09-30 945,000,000
+  [us-gaap] OperatingLeasesIncomeStatementDepreciationExpenseOnPropertySubjectToOrHeldForLease: 2026-01-01~2026-09-30 1,125,000,000
+  [us-gaap] ProceedsFromRepaymentsOfShortTermDebt: 2026-01-01~2026-09-30 -974,000,000
+  [us-gaap] PropertySubjectToOrAvailableForOperatingLeaseAccumulatedDepreciation: 2026-09-30 13,944,000,000
+  [us-gaap] PropertySubjectToOrAvailableForOperatingLeaseGross: 2026-09-30 33,007,000,000
+  [us-gaap] PropertySubjectToOrAvailableForOperatingLeaseNet: 2026-09-30 19,063,000,000
+  [custom] PaymentsToAcquireUSTreasuryBillsAndAvailableForSaleSecuritiesDebt: 2026-01-01~2026-09-30 527,197,000,000
+  [custom] ProceedsFromRedemptionsAndMaturitiesOfUSTreasuryBillsAndAvailableForSaleSecuritiesDebt: 2026-01-01~2026-09-30 462,315,000,000
+  [custom] ProceedsFromSaleOfUSTreasuryBillsAndAvailableForSaleSecuritiesDebt: 2026-01-01~2026-09-30 76,917,000,000
+===== O CIK 726728 /Debt|Borrowing|NotesPayable|Lease|Mortgage/
+  [gaap] AmortizationOfAboveAndBelowMarketLeases: 2026-01-01~2026-09-30 48,505,000 10-Q 2026-11-03
+  [gaap] AmortizationOfDebtDiscountPremium: 2026-01-01~2026-09-30 54,731,000 10-Q 2026-11-03
+  [gaap] BelowMarketLeaseAccumulatedAmortization: ~2026-09-30 733,455,000 10-Q 2026-11-03
+  [gaap] BelowMarketLeaseGross: ~2026-09-30 2,197,384,000 10-Q 2026-11-03
+  [gaap] BelowMarketLeaseNet: ~2026-09-30 1,463,929,000 10-Q 2026-11-03
+  [gaap] DebtIssuanceCostsLineOfCreditArrangementsNet: ~2026-09-30 32,365,000 10-Q 2026-11-03
+  [gaap] DirectCostsOfLeasedAndRentedPropertyOrEquipment: 2026-01-01~2026-09-30 351,675,000 10-Q 2026-11-03
+  [gaap] FinanceLeaseLiability: ~2026-09-30 165,371,000 10-Q 2026-11-03
+  [gaap] FinanceLeaseLiabilityPaymentsDue: ~2025-12-31 362,700,000 10-K 2026-02-25
+  [gaap] FinanceLeaseLiabilityPaymentsDueAfterYearFive: ~2025-12-31 327,400,000 10-K 2026-02-25
+  [gaap] FinanceLeaseLiabilityPaymentsDueNextTwelveMonths: ~2025-12-31 12,600,000 10-K 2026-02-25
+  [gaap] FinanceLeaseLiabilityPaymentsDueYearFive: ~2025-12-31 6,500,000 10-K 2026-02-25
+  [gaap] FinanceLeaseLiabilityPaymentsDueYearFour: ~2025-12-31 6,300,000 10-K 2026-02-25
+  [gaap] FinanceLeaseLiabilityPaymentsDueYearThree: ~2025-12-31 5,000,000 10-K 2026-02-25
+  [gaap] FinanceLeaseLiabilityPaymentsDueYearTwo: ~2025-12-31 4,900,000 10-K 2026-02-25
+  [gaap] FinanceLeaseLiabilityUndiscountedExcessAmount: ~2025-12-31 241,300,000 10-K 2026-02-25
+  [gaap] FinanceLeaseRightOfUseAsset: ~2026-09-30 826,195,000 10-Q 2026-11-03
+  [gaap] FinanceLeaseWeightedAverageDiscountRatePercent: ~2025-12-31 0 10-K 2026-02-25
+  [gaap] InterestAndFeeIncomeLoansAndLeases: 2026-01-01~2026-09-30 96,402,000 10-Q 2026-11-03
+  [gaap] LeaseIncome: 2026-01-01~2026-09-30 4,351,083,000 10-Q 2026-11-03
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDue: ~2025-12-31 728,400,000 10-K 2026-02-25
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive: ~2025-12-31 554,300,000 10-K 2026-02-25
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths: ~2025-12-31 39,500,000 10-K 2026-02-25
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFive: ~2025-12-31 30,200,000 10-K 2026-02-25
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFour: ~2025-12-31 31,500,000 10-K 2026-02-25
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearThree: ~2025-12-31 33,900,000 10-K 2026-02-25
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearTwo: ~2025-12-31 39,000,000 10-K 2026-02-25
+  [gaap] LesseeOperatingLeaseLiabilityUndiscountedExcessAmount: ~2025-12-31 298,700,000 10-K 2026-02-25
+  [gaap] LessorOperatingLeasePaymentsToBeReceived: ~2025-12-31 50,084,700,000 10-K 2026-02-25
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedFiveYears: ~2025-12-31 3,841,500,000 10-K 2026-02-25
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedFourYears: ~2025-12-31 4,231,200,000 10-K 2026-02-25
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: ~2025-12-31 5,178,200,000 10-K 2026-02-25
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedThereafter: ~2025-12-31 27,244,600,000 10-K 2026-02-25
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedThreeYears: ~2025-12-31 4,617,500,000 10-K 2026-02-25
+  [gaap] LessorOperatingLeasePaymentsToBeReceivedTwoYears: ~2025-12-31 4,971,700,000 10-K 2026-02-25
+  [gaap] NetInvestmentInLeaseAfterAllowanceForCreditLoss: ~2026-09-30 14,300,000 10-Q 2026-11-03
+  [gaap] NotesPayable: ~2026-09-30 26,451,863,000 10-Q 2026-11-03
+  [gaap] OperatingLeaseLiability: ~2026-09-30 409,910,000 10-Q 2026-11-03
+  [gaap] OperatingLeaseRightOfUseAsset: ~2026-09-30 569,989,000 10-Q 2026-11-03
+  [gaap] OperatingLeaseVariableLeaseIncome: 2025-01-01~2025-12-31 18,200,000 10-K 2026-02-25
+  [gaap] OperatingLeaseWeightedAverageDiscountRatePercent: ~2025-12-31 0 10-K 2026-02-25
+  [gaap] PaymentsOfDebtIssuanceCosts: 2026-01-01~2026-09-30 88,380,000 10-Q 2026-11-03
+  [gaap] ProceedsFromIssuanceOfSeniorLongTermDebt: 2025-01-01~2025-12-31 406,999,000 10-K 2026-02-25
+  [gaap] ProceedsFromIssuanceOfUnsecuredDebt: 2026-01-01~2026-09-30 1,073,900,000 10-Q 2026-11-03
+  [gaap] ProceedsFromNotesPayable: 2026-01-01~2026-09-30 3,348,246,000 10-Q 2026-11-03
+  [gaap] RepaymentsOfNotesPayable: 2026-01-01~2026-09-30 1,724,965,000 10-Q 2026-11-03
+  [gaap] RepaymentsOfSecuredDebt: 2026-01-01~2026-09-30 1,292,000 10-Q 2026-11-03
+  [gaap] RepaymentsOfUnsecuredDebt: 2026-01-01~2026-09-30 0 10-Q 2026-11-03
+  [gaap] SalesTypeAndDirectFinancingLeasesLeaseReceivablePaymentsToBeReceived: ~2025-12-31 28,200,000 10-K 2026-02-25
+  [gaap] SalesTypeAndDirectFinancingLeasesLeaseReceivablePaymentsToBeReceivedFiveYears: ~2025-12-31 800,000 10-K 2026-02-25
+  [gaap] SalesTypeAndDirectFinancingLeasesLeaseReceivablePaymentsToBeReceivedFourYears: ~2025-12-31 700,000 10-K 2026-02-25
+  [gaap] SalesTypeAndDirectFinancingLeasesLeaseReceivablePaymentsToBeReceivedNextTwelveMonths: ~2025-12-31 1,400,000 10-K 2026-02-25
+  [gaap] SalesTypeAndDirectFinancingLeasesLeaseReceivablePaymentsToBeReceivedThereafter: ~2025-12-31 23,600,000 10-K 2026-02-25
+  [gaap] SalesTypeAndDirectFinancingLeasesLeaseReceivablePaymentsToBeReceivedThreeYears: ~2025-12-31 700,000 10-K 2026-02-25
+  [gaap] SalesTypeAndDirectFinancingLeasesLeaseReceivablePaymentsToBeReceivedTwoYears: ~2025-12-31 1,000,000 10-K 2026-02-25
+  [gaap] SalesTypeLeaseNetInvestmentInLeaseAfterAllowanceForCreditLoss: ~2026-03-31 6,224,000 10-Q 2026-05-07
+  [gaap] SecuredDebt: ~2026-09-30 36,745,000 10-Q 2026-11-03
+  latest 10-Q 2026-11-03 instance=o-20260930_htm.xml
+  [us-gaap] AmortizationOfAboveAndBelowMarketLeases: 2026-07-01~2026-09-30 17,742,000
+  [us-gaap] AmortizationOfDebtDiscountPremium: 2026-01-01~2026-09-30 54,731,000
+  [us-gaap] BelowMarketLeaseAccumulatedAmortization: 2026-09-30 733,455,000
+  [us-gaap] BelowMarketLeaseGross: 2026-09-30 2,197,384,000
+  [us-gaap] BelowMarketLeaseNet: 2026-09-30 1,463,929,000
+  [us-gaap] DebtIssuanceCostsLineOfCreditArrangementsNet: 2026-09-30 32,365,000
+  [us-gaap] DirectCostsOfLeasedAndRentedPropertyOrEquipment: 2026-07-01~2026-09-30 122,393,000
+  [us-gaap] FinanceLeaseLiability: 2026-09-30 165,371,000
+  [us-gaap] FinanceLeaseRightOfUseAsset: 2026-09-30 826,195,000
+  [us-gaap] InterestAndFeeIncomeLoansAndLeases: 2026-07-01~2026-09-30 32,248,000
+  [us-gaap] LeaseIncome: 2026-07-01~2026-09-30 1,483,799,000
+  [us-gaap] NetInvestmentInLeaseAfterAllowanceForCreditLoss: 2026-09-30 14,300,000
+  [us-gaap] NotesPayable: 2026-09-30 26,451,863,000
+  [us-gaap] OperatingLeaseLiability: 2026-09-30 409,910,000
+  [us-gaap] OperatingLeaseRightOfUseAsset: 2026-09-30 569,989,000
+  [us-gaap] PaymentsOfDebtIssuanceCosts: 2026-01-01~2026-09-30 88,380,000
+  [us-gaap] ProceedsFromIssuanceOfUnsecuredDebt: 2026-01-01~2026-09-30 1,073,900,000
+  [us-gaap] ProceedsFromNotesPayable: 2026-01-01~2026-09-30 3,348,246,000
+  [us-gaap] RepaymentsOfNotesPayable: 2026-01-01~2026-09-30 1,724,965,000
+  [us-gaap] RepaymentsOfSecuredDebt: 2026-01-01~2026-09-30 1,292,000
+  [us-gaap] RepaymentsOfUnsecuredDebt: 2026-01-01~2026-09-30 0
+  [us-gaap] SecuredDebt: 2026-09-30 36,745,000
+  [custom] DebtInstrumentCallFeatureCapPrice: 2026-08-31 84
+  [custom] FinancingReceivableSaleLeasebackTransaction: 2026-09-30 1,551,200,000
+  [custom] FinancingReceivableSaleLeasebackTransactionAndNetInvestmentInLease: 2026-09-30 1,565,500,000
+  [custom] LeaseTerminationIncome: 2026-07-01~2026-09-30 4,116,000
+  [custom] LessorLeaseProvisionForDoubtfulAccounts: 2026-07-01~2026-09-30 1,698,000
+  [custom] RealEstatePropertiesAcquiredLeaseIntangibleLiabilities: 2026-09-30 95,200,000
+  [custom] RealEstatePropertiesAcquiredOtherAssetsFinanceLeaseRightOfUseAssets: 2026-09-30 15,600,000
+  [custom] RealEstatePropertiesAcquiredOtherAssetsGroundLeasesRightOfUseAssets: 2026-09-30 5,100,000
+  [custom] RealEstatePropertiesAcquiredOtherLiabilitiesDeferredRentOnBelowMarketLeases: 2026-09-30 10,600,000
+  [custom] RealEstatePropertiesAcquiredOtherLiabilitiesFinanceLeaseLiabilities: 2026-09-30 20,800,000
+  [custom] RealEstatePropertiesAcquiredOtherLiabilitiesOperatingLeaseLiabilitiesGroundLeases: 2026-09-30 5,700,000
+===== MSFT CIK 789019 /Lease|Debt/
+  [gaap] AvailableForSaleDebtSecuritiesAmortizedCostBasis: ~2026-09-30 60,687,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsAmortizedCostBasis: ~2026-09-30 18,544,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsFairValue: ~2026-09-30 18,474,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingAfterYearTenAmortizedCostBasis: ~2026-09-30 1,217,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingAfterYearTenFairValue: ~2026-09-30 1,095,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearSixThroughTenAmortizedCostBasis: ~2026-09-30 4,044,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearSixThroughTenFairValue: ~2026-09-30 4,051,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveAmortizedCostBasis: ~2026-09-30 36,882,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveFairValue: ~2026-09-30 35,274,000,000 10-Q 2026-10-28
+  [gaap] AvailableForSaleSecuritiesDebtSecurities: ~2026-09-30 58,894,000,000 10-Q 2026-10-28
+  [gaap] DebtInstrumentCarryingAmount: ~2026-09-30 41,269,000,000 10-Q 2026-10-28
+  [gaap] DebtInstrumentUnamortizedDiscountPremiumAndDebtIssuanceCostsNet: ~2026-09-30 1,064,000,000 10-Q 2026-10-28
+  [gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLonger: ~2026-09-30 20,933,000,000 10-Q 2026-10-28
+  [gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLongerAccumulatedLoss: ~2026-09-30 1,324,000,000 10-Q 2026-10-28
+  [gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12Months: ~2026-09-30 26,233,000,000 10-Q 2026-10-28
+  [gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12MonthsAccumulatedLoss: ~2026-09-30 610,000,000 10-Q 2026-10-28
+  [gaap] DebtSecuritiesAvailableForSaleRealizedGain: 2026-07-01~2026-09-30 12,000,000 10-Q 2026-10-28
+  [gaap] DebtSecuritiesAvailableForSaleRealizedLoss: 2026-07-01~2026-09-30 18,000,000 10-Q 2026-10-28
+  [gaap] DebtSecuritiesAvailableForSaleUnrealizedLossPosition: ~2026-09-30 47,166,000,000 10-Q 2026-10-28
+  [gaap] DebtSecuritiesAvailableForSaleUnrealizedLossPositionAccumulatedLoss: ~2026-09-30 1,934,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseInterestExpense: 2026-07-01~2026-09-30 769,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseInterestPaymentOnLiability: 2026-07-01~2026-09-30 769,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseLiability: ~2026-09-30 70,973,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseLiabilityPaymentsDue: ~2026-09-30 95,246,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseLiabilityPaymentsDueAfterYearFive: ~2026-06-30 55,490,000,000 10-K 2026-07-29
+  [gaap] FinanceLeaseLiabilityPaymentsDueNextTwelveMonths: ~2026-09-30 8,163,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseLiabilityPaymentsDueYearFive: ~2026-06-30 6,543,000,000 10-K 2026-07-29
+  [gaap] FinanceLeaseLiabilityPaymentsDueYearFour: ~2026-09-30 7,300,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseLiabilityPaymentsDueYearThree: ~2026-09-30 7,323,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseLiabilityPaymentsDueYearTwo: ~2026-09-30 7,433,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseLiabilityPaymentsRemainderOfFiscalYear: ~2026-09-30 6,006,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseLiabilityUndiscountedExcessAmount: ~2026-09-30 24,273,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeasePrincipalPayments: 2026-07-01~2026-09-30 1,000,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseRightOfUseAssetAmortization: 2026-07-01~2026-09-30 1,702,000,000 10-Q 2026-10-28
+  [gaap] FinanceLeaseWeightedAverageDiscountRatePercent: ~2026-09-30 0 10-Q 2026-10-28
+  [gaap] LeaseholdImprovementsGross: ~2026-09-30 17,647,000,000 10-Q 2026-10-28
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDue: ~2026-09-30 33,012,000,000 10-Q 2026-10-28
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive: ~2026-06-30 6,216,000,000 10-K 2026-07-29
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths: ~2026-09-30 5,191,000,000 10-Q 2026-10-28
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFive: ~2026-06-30 2,316,000,000 10-K 2026-07-29
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFour: ~2026-09-30 3,081,000,000 10-Q 2026-10-28
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearThree: ~2026-09-30 3,472,000,000 10-Q 2026-10-28
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearTwo: ~2026-09-30 4,010,000,000 10-Q 2026-10-28
+  [gaap] LesseeOperatingLeaseLiabilityPaymentsRemainderOfFiscalYear: ~2026-09-30 5,088,000,000 10-Q 2026-10-28
+  [gaap] LesseeOperatingLeaseLiabilityUndiscountedExcessAmount: ~2026-09-30 5,535,000,000 10-Q 2026-10-28
+  [gaap] LongTermDebt: ~2026-09-30 35,481,000,000 10-Q 2026-10-28
+  [gaap] LongTermDebtCurrent: ~2026-09-30 4,391,000,000 10-Q 2026-10-28
+  [gaap] LongTermDebtFairValue: ~2026-09-30 29,300,000,000 10-Q 2026-10-28
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive: ~2026-06-30 34,385,000,000 10-K 2026-07-29
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths: ~2026-09-30 0 10-Q 2026-10-28
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFive: ~2026-06-30 500,000,000 10-K 2026-07-29
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFour: ~2026-09-30 500,000,000 10-Q 2026-10-28
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree: ~2026-09-30 0 10-Q 2026-10-28
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo: ~2026-09-30 1,988,000,000 10-Q 2026-10-28
+  [gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalRemainderOfFiscalYear: ~2026-09-30 4,400,000,000 10-Q 2026-10-28
+  [gaap] LongTermDebtNoncurrent: ~2026-09-30 31,090,000,000 10-Q 2026-10-28
+  [gaap] OperatingLeaseCost: 2026-07-01~2026-09-30 1,894,000,000 10-Q 2026-10-28
+  [gaap] OperatingLeaseLiability: ~2026-09-30 27,477,000,000 10-Q 2026-10-28
+  [gaap] OperatingLeaseLiabilityNoncurrent: ~2026-09-30 21,719,000,000 10-Q 2026-10-28
+  [gaap] OperatingLeasePayments: 2026-07-01~2026-09-30 1,547,000,000 10-Q 2026-10-28
+  [gaap] OperatingLeaseRightOfUseAsset: ~2026-09-30 30,178,000,000 10-Q 2026-10-28
+  [gaap] OperatingLeaseWeightedAverageDiscountRatePercent: ~2026-09-30 0 10-Q 2026-10-28
+  [gaap] ProceedsFromDebtMaturingInMoreThanThreeMonths: 2025-07-01~2026-06-30 0 10-K 2026-07-29
+  [gaap] ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess: 2025-07-01~2026-06-30 0 10-K 2026-07-29
+  [gaap] RepaymentsOfDebtMaturingInMoreThanThreeMonths: 2026-07-01~2026-09-30 4,850,000,000 10-Q 2026-10-28
+  [gaap] RepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess: 2025-07-01~2026-03-31 0 10-Q 2026-04-29
+  [gaap] RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability: 2026-07-01~2026-09-30 5,192,000,000 10-Q 2026-10-28
+  [gaap] RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability: 2026-07-01~2026-09-30 6,523,000,000 10-Q 2026-10-28
+  latest 10-Q 2026-10-28 instance=msft-20260930_htm.xml
+  [us-gaap] AvailableForSaleDebtSecuritiesAmortizedCostBasis: 2026-09-30 60,687,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsAmortizedCostBasis: 2026-09-30 18,544,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsFairValue: 2026-09-30 18,474,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingAfterYearTenAmortizedCostBasis: 2026-09-30 1,217,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingAfterYearTenFairValue: 2026-09-30 1,095,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearSixThroughTenAmortizedCostBasis: 2026-09-30 4,044,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearSixThroughTenFairValue: 2026-09-30 4,051,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveAmortizedCostBasis: 2026-09-30 36,882,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveFairValue: 2026-09-30 35,274,000,000
+  [us-gaap] AvailableForSaleSecuritiesDebtSecurities: 2026-09-30 58,894,000,000
+  [us-gaap] DebtInstrumentCarryingAmount: 2026-09-30 41,269,000,000
+  [us-gaap] DebtInstrumentUnamortizedDiscountPremiumAndDebtIssuanceCostsNet: 2026-09-30 1,064,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLonger: 2026-09-30 20,933,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLongerAccumulatedLoss: 2026-09-30 1,324,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12Months: 2026-09-30 26,233,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12MonthsAccumulatedLoss: 2026-09-30 610,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleRealizedGain: 2026-07-01~2026-09-30 12,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleRealizedLoss: 2026-07-01~2026-09-30 18,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleUnrealizedLossPosition: 2026-09-30 47,166,000,000
+  [us-gaap] DebtSecuritiesAvailableForSaleUnrealizedLossPositionAccumulatedLoss: 2026-09-30 1,934,000,000
+  [us-gaap] FinanceLeaseInterestExpense: 2026-07-01~2026-09-30 769,000,000
+  [us-gaap] FinanceLeaseInterestPaymentOnLiability: 2026-07-01~2026-09-30 769,000,000
+  [us-gaap] FinanceLeaseLiability: 2026-09-30 70,973,000,000
+  [us-gaap] FinanceLeaseLiabilityPaymentsDue: 2026-09-30 95,246,000,000
+  [us-gaap] FinanceLeaseLiabilityPaymentsDueNextTwelveMonths: 2026-09-30 8,163,000,000
+  [us-gaap] FinanceLeaseLiabilityPaymentsDueYearFour: 2026-09-30 7,300,000,000
+  [us-gaap] FinanceLeaseLiabilityPaymentsDueYearThree: 2026-09-30 7,323,000,000
+  [us-gaap] FinanceLeaseLiabilityPaymentsDueYearTwo: 2026-09-30 7,433,000,000
+  [us-gaap] FinanceLeaseLiabilityPaymentsRemainderOfFiscalYear: 2026-09-30 6,006,000,000
+  [us-gaap] FinanceLeaseLiabilityUndiscountedExcessAmount: 2026-09-30 24,273,000,000
+  [us-gaap] FinanceLeasePrincipalPayments: 2026-07-01~2026-09-30 1,000,000,000
+  [us-gaap] FinanceLeaseRightOfUseAssetAmortization: 2026-07-01~2026-09-30 1,702,000,000
+  [us-gaap] LeaseholdImprovementsGross: 2026-09-30 17,647,000,000
+  [us-gaap] LesseeOperatingLeaseLiabilityPaymentsDue: 2026-09-30 33,012,000,000
+  [us-gaap] LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths: 2026-09-30 5,191,000,000
+  [us-gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearFour: 2026-09-30 3,081,000,000
+  [us-gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearThree: 2026-09-30 3,472,000,000
+  [us-gaap] LesseeOperatingLeaseLiabilityPaymentsDueYearTwo: 2026-09-30 4,010,000,000
+  [us-gaap] LesseeOperatingLeaseLiabilityPaymentsRemainderOfFiscalYear: 2026-09-30 5,088,000,000
+  [us-gaap] LesseeOperatingLeaseLiabilityUndiscountedExcessAmount: 2026-09-30 5,535,000,000
+  [us-gaap] LongTermDebt: 2026-09-30 35,481,000,000
+  [us-gaap] LongTermDebtCurrent: 2026-09-30 4,391,000,000
+  [us-gaap] LongTermDebtFairValue: 2026-09-30 29,300,000,000
+  [us-gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths: 2026-09-30 0
+  [us-gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFour: 2026-09-30 500,000,000
+  [us-gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree: 2026-09-30 0
+  [us-gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo: 2026-09-30 1,988,000,000
+  [us-gaap] LongTermDebtMaturitiesRepaymentsOfPrincipalRemainderOfFiscalYear: 2026-09-30 4,400,000,000
+  [us-gaap] LongTermDebtNoncurrent: 2026-09-30 31,090,000,000
+  [us-gaap] OperatingLeaseCost: 2026-07-01~2026-09-30 1,894,000,000
+  [us-gaap] OperatingLeaseLiability: 2026-09-30 27,477,000,000
+  [us-gaap] OperatingLeaseLiabilityNoncurrent: 2026-09-30 21,719,000,000
+  [us-gaap] OperatingLeasePayments: 2026-07-01~2026-09-30 1,547,000,000
+  [us-gaap] OperatingLeaseRightOfUseAsset: 2026-09-30 30,178,000,000
+  [us-gaap] RepaymentsOfDebtMaturingInMoreThanThreeMonths: 2026-07-01~2026-09-30 4,850,000,000
+  [us-gaap] RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability: 2026-07-01~2026-09-30 5,192,000,000
+  [us-gaap] RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability: 2026-07-01~2026-09-30 6,523,000,000
+  [custom] FinanceLeaseCost: 2026-07-01~2026-09-30 2,471,000,000
+  [custom] FinanceLeaseLiabilityPaymentsDueAfterYearFour: 2026-09-30 59,021,000,000
+  [custom] LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFour: 2026-09-30 12,170,000,000
+  [custom] LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFour: 2026-09-30 34,381,000,000
+  [custom] PremiumOnDebtExchange1: 2026-09-30 4,720,000,000
