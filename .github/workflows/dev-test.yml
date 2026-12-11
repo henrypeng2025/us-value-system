@@ -37,7 +37,8 @@ jobs:
         continue-on-error: true
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
-        run: python tools/debug_facts.py GD GEHC T CMI APA VTRS > data/logs/debug_facts.txt 2>&1 || true
+        run: |
+          python tools/debug_tags.py "NEE:Revenue|Capital|PaymentsTo|Lease" "CAT:Debt|Borrowing|NotesPayable|Lease" "BRK-B:Debt|Borrowing|NotesPayable|Lease" "O:Debt|Borrowing|NotesPayable|Lease|Mortgage" "MSFT:Lease|Debt" > data/logs/debug_tags.txt 2>&1 || true
       - name: Privacy check and commit to dev
         if: always()
         run: |

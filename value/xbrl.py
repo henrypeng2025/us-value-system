@@ -77,7 +77,7 @@ def _unit_name(u: ET.Element) -> str | None:
     return None
 
 
-def parse_instance(data: bytes, form: str, filed: str, accn: str) -> dict:
+def parse_instance(data: bytes, form: str, filed: str, accn: str, keep_all: bool = False) -> dict:
     """把一份 XBRL 原文变成跟 companyfacts 一样的结构，只留不带维度的数字。"""
     root = ET.fromstring(data)
     contexts: dict[str, tuple[str | None, str]] = {}
@@ -108,6 +108,8 @@ def parse_instance(data: bytes, form: str, filed: str, accn: str) -> dict:
             taxo = "us-gaap"
         elif ns.startswith("http://xbrl.sec.gov/dei/"):
             taxo = "dei"
+        elif keep_all:
+            taxo = "custom"   # 公司自定义标签：只在调试时看，正式计算不用
         else:
             continue
         cref = el.get("contextRef")
