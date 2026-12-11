@@ -63,12 +63,17 @@ INSTANT_TAGS: dict[str, list[str]] = {
     "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
     "goodwill": ["Goodwill"],
     "intangibles": ["IntangibleAssetsNetExcludingGoodwill", "FiniteLivedIntangibleAssetsNet"],
-    "ltd_total": ["LongTermDebt", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities"],
+    "ltd_total": ["LongTermDebt", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+                  "DebtAndCapitalLeaseObligations", "DebtInstrumentCarryingAmount"],
     "ltd_noncurrent": ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations"],
     "ltd_current": ["LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent"],
     "debt_current": ["DebtCurrent"],
     "st_borrowings": ["ShortTermBorrowings", "CommercialPaper"],
+    # 以上都没有时的退路（REIT、部分公司只按票据类型报）：可能不全，单独标出来
+    "notes": ["SeniorNotes", "UnsecuredDebt", "NotesPayable", "LongTermNotesPayable"],
+    "secured": ["SecuredDebt"],
 }
+DEBT_PARTS = ("ltd_total", "ltd_noncurrent", "ltd_current", "debt_current", "st_borrowings", "notes", "secured")
 
 # 主要的期间型字段：它们的最新一期必须跟公司最新一期对齐，否则不用
 ALIGNED_FLOWS = ["revenue", "op_income", "pretax_income", "net_income", "cfo", "capex", "sbc", "da", "interest"]
@@ -253,11 +258,18 @@ def compute_debt(inst: dict[str, Fact | None]) -> tuple[float, str]:
         if v.get("debt_current") is not None:
             return v["ltd_noncurrent"] + v["debt_current"], "非流动长期债务+流动债务合计"
         return v["ltd_noncurrent"] + (v.get("ltd_current") or 0.0) + stb, "非流动+一年内到期长期债务+短期借款"
+    if v.get("notes") is not None or v.get("secured") is not None:
+        total = (v.get("notes") or 0.0) + (v.get("secured") or 0.0) + (v.get("debt_current") or 0.0) + stb
+        return total, "按票据类标签合计（可能不全）"
     if v.get("debt_current") is not None:
         return v["debt_current"], "只有流动债务"
     if v.get("st_borrowings") is not None:
         return stb, "只有短期借款"
     return 0.0, "未报告负债，按0"
+
+
+def _fresh(f: Fact | None, as_of: dt.date, max_days: int = 200) -> bool:
+    return f is not None and f.val > 0 and (as_of - f.end).days <= max_days
 
 
 def _latest_fact(facts: list[Fact], prefer_quarter: bool = False) -> Fact | None:
@@ -266,6 +278,131 @@ def _latest_fact(facts: list[Fact], prefer_quarter: bool = False) -> Fact | None
     if prefer_quarter:
         return max(facts, key=lambda f: (f.end, -(f.days if f.start else 0)))
     return max(facts, key=lambda f: (f.end, f.filed))
+
+
+def best_ttm(gaap: dict, tags: list[str], mode: str, as_of: dt.date | None) -> TTM | None:
+    """每个标签单独算最近12个月（同一个12个月里不混用不同标签），取期末最新的；期末一样取优先级高的。"""
+    best: TTM | None = None
+    for tag in tags:
+        p = choose(parse_tag(gaap, tag, "USD"), mode, as_of)
+        if not p:
+            continue
+        t = latest_ttm(p)
+        if t is not None and (best is None or t.end > best.end):
+            best = t
+    return best
+
+
+def ttm_series_tags(gaap: dict, tags: list[str], mode: str, as_of: dt.date | None,
+                    since: dt.date | None = None) -> list[TTM]:
+    """历史上每个期末的最近12个月：每个期末按优先级用第一个算得出来的标签（标签换过名也能接上）。"""
+    per_tag = [choose(parse_tag(gaap, t, "USD"), mode, as_of) for t in tags]
+    ends = sorted({e for p in per_tag for (s, e) in p if s is not None and (since is None or e >= since)})
+    out = []
+    for e in ends:
+        for p in per_tag:
+            t = ttm_at(p, e)
+            if t is not None:
+                out.append(t)
+                break
+    return out
+
+
+def implied_shares(gaap: dict, mode: str, as_of: dt.date | None) -> tuple[float, dt.date] | None:
+    """用 净利润 ÷ 每股收益 倒推股数（不受股数标签口径错误、多类股票的影响）。取最近一个能算的期间，优先单季。"""
+    ni = choose(parse_tag(gaap, "NetIncomeLoss", "USD"), mode, as_of)
+    best = None
+    for eps_tag in ("EarningsPerShareDiluted", "EarningsPerShareBasic"):
+        eps = choose(parse_tag(gaap, eps_tag, "USD/shares"), mode, as_of)
+        for key, e in eps.items():
+            n = ni.get(key)
+            if n is None or e.start is None or abs(e.val) < 0.10 or n.val == 0 or (n.val > 0) != (e.val > 0):
+                continue
+            rank = (e.end, -e.days)
+            if best is None or rank > best[0]:
+                best = (rank, n.val / e.val, e.end)
+        if best is not None:
+            break
+    return (best[1], best[2]) if best else None
+
+
+def pick_shares(cover: Fact | None, bs_shares: Fact | None, diluted: Fact | None, basic: Fact | None,
+                implied: tuple[float, dt.date] | None, as_of: dt.date, flags: list[str]):
+    """选股数。优先封面流通股数；有"净利润÷每股收益"倒推值时，用它核对口径（差超过25%的不用）。"""
+    cands = [(f, label) for f, label in ((cover, "封面流通股数"), (bs_shares, "资产负债表流通股数"),
+                                         (diluted, "稀释加权股数"), (basic, "基本加权股数")) if _fresh(f, as_of)]
+    if implied is not None and implied[1] is not None and (as_of - implied[1]).days <= 200 and implied[0] > 0:
+        ref = implied[0]
+        for f, label in cands:
+            if 0.75 <= f.val / ref <= 1.25:
+                return f.val, label, f.end
+        if cands:
+            flags.append(f"股数标签跟净利润÷每股收益对不上，改用倒推股数")
+        return ref, "净利润÷每股收益倒推", implied[1]
+    if cands:
+        f, label = cands[0]
+        if diluted is not None and _fresh(diluted, as_of) and label != "稀释加权股数":
+            ratio = f.val / diluted.val
+            if not (0.85 <= ratio <= 1.15):
+                flags.append(f"{label}与稀释股数相差{ratio:.2f}倍，股数口径可疑")
+        return f.val, label, f.end
+    return None, None, None
+
+
+def merge_companyfacts(primary: dict, others: list[dict]) -> dict:
+    """公司换了申报主体（例如迁册成立新控股公司）：把前身主体的历史财报接上。同一期间以后来的申报为准。"""
+    if not others:
+        return primary
+    out = {"entityName": primary.get("entityName", ""), "facts": {}}
+    for src in [primary] + others:
+        for taxo, tags in (src or {}).get("facts", {}).items():
+            t_out = out["facts"].setdefault(taxo, {})
+            for tag, node in tags.items():
+                n_out = t_out.setdefault(tag, {"units": {}})
+                for unit, items in node.get("units", {}).items():
+                    n_out["units"].setdefault(unit, []).extend(items)
+    return out
+
+
+GAP_PATTERNS = {
+    "revenue": r"Revenue|Sales",
+    "net_income": r"NetIncome|ProfitLoss",
+    "cfo": r"NetCashProvidedBy.*Operating",
+    "capex": r"^Payments(To|For).*(Property|Plant|Equipment|Capital|Productive|Software|Construction|Facilit)",
+    "sbc": r"ShareBased|StockBased|StockCompensation|StockOption|RestrictedStock",
+    "debt": r"Debt|Notes(Payable)?$|Borrowing|Loans?Payable|CreditFacilit|LineOfCredit",
+}
+
+
+def tag_gaps(cf: dict, fields: list[str], as_of: dt.date) -> dict[str, list[str]]:
+    """缺数据的字段：列出这家公司近一年真的在用、名字像这个字段的标签，用来补充候选标签。"""
+    import re
+
+    gaap = (cf or {}).get("facts", {}).get("us-gaap", {})
+    recent = as_of - dt.timedelta(days=400)
+    out: dict[str, list[str]] = {}
+    for field_name in fields:
+        rx = re.compile(GAP_PATTERNS[field_name])
+        hits = []
+        for tag, node in gaap.items():
+            if not rx.search(tag):
+                continue
+            items = node.get("units", {}).get("USD", [])
+            if any(it.get("form") in FORMS and it.get("filed", "") >= recent.isoformat() for it in items):
+                hits.append(tag)
+        out[field_name] = sorted(hits)[:15]
+    return out
+
+
+def recent_facts_text(cf: dict, tags: list[str], n: int = 6) -> str:
+    """调试用：某个字段最近几条原始记录（期间、表格、申报日）。"""
+    gaap = (cf or {}).get("facts", {}).get("us-gaap", {})
+    rows = []
+    for tag in tags:
+        for f in parse_tag(gaap, tag, "USD"):
+            rows.append(f)
+    rows.sort(key=lambda f: (f.end, f.filed), reverse=True)
+    return "；".join(f"{f.tag} {f.start}~{f.end} {f.form} {f.filed}" for f in rows[:n])
 
 
 def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dict, dict]:
@@ -278,14 +415,8 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
     detail: dict = {}
     flags: list[str] = []
 
-    # 期间型
-    ttms: dict[str, TTM | None] = {}
-    periods_by_field: dict[str, dict] = {}
-    for name, tags in FLOW_TAGS.items():
-        p = merged_periods(gaap, tags, "USD", mode, pit_as_of)
-        periods_by_field[name] = p
-        ttms[name] = latest_ttm(p)
-
+    # 期间型：每个字段单独找最新的12个月
+    ttms: dict[str, TTM | None] = {name: best_ttm(gaap, tags, mode, pit_as_of) for name, tags in FLOW_TAGS.items()}
     anchor_candidates = [t.end for k in ("net_income", "revenue") if (t := ttms.get(k)) is not None]
     period_end = max(anchor_candidates) if anchor_candidates else None
     rec["period_end"] = period_end.isoformat() if period_end else None
@@ -294,7 +425,7 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
         t = ttms.get(name)
         if t is not None and period_end is not None and t.end != period_end:
             # 只有旧期间的数据：不拿来冒充最新一期
-            if name in FIELD_CN:
+            if name in FIELD_CN and name != "op_income":
                 flags.append(f"{FIELD_CN[name]}只到{t.end.isoformat()}，不用旧数据")
             t = None
             ttms[name] = None
@@ -323,25 +454,20 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
     rec["revenue_tag"] = detail.get("revenue", {}).get("tags", [""])[0] if "revenue" in detail else ""
     rec["ttm_filed"] = max((d["filed"] for d in detail.values()), default=None)
 
-    # 历史深度：收入（没有就用净利润）的 TTM 能往回算多少年
-    base = "revenue" if periods_by_field["revenue"] else "net_income"
+    # 历史深度：收入（没有就用净利润）的12个月数据能往回算多少年
     since = as_of - dt.timedelta(days=int(365.25 * 11))
-    series = ttm_series(periods_by_field[base], since)
-    if series:
-        rec["history_years"] = round((series[-1].end - series[0].end).days / 365.25, 1)
-        rec["history_points"] = len(series)
-    else:
-        rec["history_years"] = 0.0
-        rec["history_points"] = 0
+    series = ttm_series_tags(gaap, FLOW_TAGS["revenue"], mode, pit_as_of, since) or \
+        ttm_series_tags(gaap, FLOW_TAGS["net_income"], mode, pit_as_of, since)
+    rec["history_years"] = round((series[-1].end - series[0].end).days / 365.25, 1) if series else 0.0
+    rec["history_points"] = len(series)
 
     # 时点型：都取最新一期资产负债表那一天的值
     inst_periods = {name: instant_periods(gaap, tags, "USD", mode, pit_as_of) for name, tags in INSTANT_TAGS.items()}
     bs_dates = sorted(inst_periods["total_assets"], reverse=True)
     bs_date = bs_dates[0] if bs_dates else None
     rec["balance_sheet_date"] = bs_date.isoformat() if bs_date else None
-    inst: dict[str, Fact | None] = {}
-    for name, p in inst_periods.items():
-        inst[name] = instant_at(p, bs_date) if bs_date else None
+    inst: dict[str, Fact | None] = {name: (instant_at(p, bs_date) if bs_date else None)
+                                    for name, p in inst_periods.items()}
     for name in ("total_assets", "cash", "st_investments", "equity", "goodwill", "intangibles"):
         f = inst.get(name)
         rec[name] = f.val if f is not None else None
@@ -349,53 +475,36 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
             detail[name] = {"value": f.val, "end": f.end.isoformat(), "tags": [f.tag],
                             "filed": f.filed.isoformat(), "accn": f.accn}
     if bs_date is not None:
-        debt, method = compute_debt({k: inst.get(k) for k in ("ltd_total", "ltd_noncurrent", "ltd_current",
-                                                               "debt_current", "st_borrowings")})
+        debt, method = compute_debt({k: inst.get(k) for k in DEBT_PARTS})
         rec["debt"], rec["debt_method"] = debt, method
         detail["debt"] = {"value": debt, "end": bs_date.isoformat(), "method": method}
     else:
         rec["debt"], rec["debt_method"] = None, None
     if bs_date is not None and period_end is not None and abs((bs_date - period_end).days) > 5:
-        flags.append(f"资产负债表日{bs_date.isoformat()}与利润表期末不一致")
+        flags.append(f"资产负债表日{bs_date.isoformat()}与利润表期末{period_end.isoformat()}不一致")
 
-    # 股数：封面流通股数（单一股类公司）→ 资产负债表流通股数 → 稀释加权股数
-    diluted = _latest_fact(list(choose(parse_tag(gaap, "WeightedAverageNumberOfDilutedSharesOutstanding", "shares"),
-                                       mode, pit_as_of).values()), prefer_quarter=True)
-    if diluted is None:
-        diluted = _latest_fact(list(choose(parse_tag(gaap, "WeightedAverageNumberOfSharesOutstandingBasic", "shares"),
-                                           mode, pit_as_of).values()), prefer_quarter=True)
-    cover = _latest_fact(list(choose(parse_tag(dei, "EntityCommonStockSharesOutstanding", "shares"),
-                                     mode, pit_as_of).values()))
-    bs_shares = _latest_fact(list(choose(parse_tag(gaap, "CommonStockSharesOutstanding", "shares"),
-                                         mode, pit_as_of).values()))
-    shares, source, shares_date = None, None, None
-    for f, label in ((cover, "封面流通股数"), (bs_shares, "资产负债表流通股数")):
-        if f is None or f.val <= 0 or (as_of - f.end).days > 200:
-            continue
-        if diluted is not None and diluted.val > 0:
-            ratio = f.val / diluted.val
-            if not (0.85 <= ratio <= 1.15):
-                flags.append(f"{label}与稀释股数相差过大（{ratio:.2f}倍），改用稀释股数")
-                continue
-        shares, source, shares_date = f.val, label, f.end
-        break
-    if shares is None and diluted is not None and diluted.val > 0:
-        shares, source, shares_date = diluted.val, "稀释加权股数", diluted.end
+    # 股数
+    def latest(taxo, tag, prefer_quarter=False):
+        return _latest_fact(list(choose(parse_tag(taxo, tag, "shares"), mode, pit_as_of).values()), prefer_quarter)
+
+    diluted = latest(gaap, "WeightedAverageNumberOfDilutedSharesOutstanding", True)
+    basic = latest(gaap, "WeightedAverageNumberOfSharesOutstandingBasic", True)
+    cover = latest(dei, "EntityCommonStockSharesOutstanding")
+    bs_shares = latest(gaap, "CommonStockSharesOutstanding")
+    imp = implied_shares(gaap, mode, pit_as_of)
+    shares, source, shares_date = pick_shares(cover, bs_shares, diluted, basic, imp, as_of, flags)
     rec["shares"], rec["shares_source"] = shares, source
     rec["shares_date"] = shares_date.isoformat() if shares_date else None
     rec["diluted_shares"] = diluted.val if diluted is not None else None
+    rec["implied_shares"] = imp[0] if imp else None
 
-    # 股数口径核对：最近一个财年 净利润÷稀释股数 跟报告的稀释每股收益比
     rec["eps_check"] = eps_consistency(gaap, mode, pit_as_of)
-    if rec["eps_check"] is not None and rec["eps_check"] > 0.15:
-        flags.append(f"每股收益对不上（差{rec['eps_check']:.0%}），股数口径可疑")
-
     rec["flags"] = flags
     return rec, detail
 
 
 def eps_consistency(gaap: dict, mode: str = "latest", as_of: dt.date | None = None) -> float | None:
-    """最近一个财年：|净利润÷稀释股数 − 报告的稀释每股收益| ÷ |报告值|。算不了返回 None。"""
+    """最近一个财年：|净利润÷稀释股数 − 报告的稀释每股收益| ÷ |报告值|。只做记录，算不了返回 None。"""
     ni = {k: f for k, f in merged_periods(gaap, ["NetIncomeLoss"], "USD", mode, as_of).items() if _is_annual(f)}
     sh = {k: f for k, f in merged_periods(gaap, ["WeightedAverageNumberOfDilutedSharesOutstanding",
                                                  "WeightedAverageNumberOfSharesOutstandingBasic"],
