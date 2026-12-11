@@ -101,6 +101,7 @@ class TTM:
     end: dt.date
     method: str
     parts: tuple[Fact, ...] = field(default_factory=tuple)
+    note: str = ""   # "" 单一标签；"一致" 几个标签在重叠期间数值相同；"混用" 口径没法核对
 
     @property
     def available(self) -> dt.date:
@@ -280,15 +281,55 @@ def _latest_fact(facts: list[Fact], prefer_quarter: bool = False) -> Fact | None
     return max(facts, key=lambda f: (f.end, f.filed))
 
 
+def _agree(a: dict, b: dict) -> bool:
+    overlap = set(a) & set(b)
+    if not overlap:
+        return False
+    return all(abs(a[k].val - b[k].val) <= 0.005 * max(abs(a[k].val), 1.0) for k in overlap)
+
+
 def best_ttm(gaap: dict, tags: list[str], mode: str, as_of: dt.date | None) -> TTM | None:
-    """每个标签单独算最近12个月（同一个12个月里不混用不同标签），取期末最新的；期末一样取优先级高的。"""
+    """最近12个月。
+
+    1) 每个标签单独算（同一个12个月里不混用标签），取期末最新的；期末一样取优先级高的。
+    2) 单个标签都算不到最新一期（常见原因：公司今年换了标签，去年的数只在旧标签下）：
+       把在重叠期间数值完全一致的标签接起来再算（口径一致，记"一致"）。
+    3) 还不行：按优先级直接接起来算，记"混用"，由调用方标出来。
+    """
+    per = [(tag, choose(parse_tag(gaap, tag, "USD"), mode, as_of)) for tag in tags]
+    per = [(t, p) for t, p in per if p]
+    if not per:
+        return None
     best: TTM | None = None
-    for tag in tags:
-        p = choose(parse_tag(gaap, tag, "USD"), mode, as_of)
-        if not p:
-            continue
+    for _, p in per:
         t = latest_ttm(p)
         if t is not None and (best is None or t.end > best.end):
+            best = t
+    latest_end = max(e for _, p in per for (s, e) in p if s is not None) if any(
+        s is not None for _, p in per for (s, e) in p) else None
+    if latest_end is None or (best is not None and best.end >= latest_end):
+        return best
+    for i, (_, base) in enumerate(per):
+        if not any(e == latest_end for (s, e) in base if s is not None):
+            continue
+        merged = dict(base)
+        for j, (_, other) in enumerate(per):
+            if j != i and _agree(merged, other):
+                for k, f in other.items():
+                    merged.setdefault(k, f)
+        t = latest_ttm(merged)
+        if t is not None and (best is None or t.end > best.end):
+            t.note = "一致" if len({x.tag for x in t.parts}) > 1 else ""
+            best = t
+        break
+    if best is None or best.end < latest_end:
+        merged = {}
+        for _, p in per:
+            for k, f in p.items():
+                merged.setdefault(k, f)
+        t = latest_ttm(merged)
+        if t is not None and (best is None or t.end > best.end):
+            t.note = "混用" if len({x.tag for x in t.parts}) > 1 else ""
             best = t
     return best
 
@@ -430,8 +471,10 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
             t = None
             ttms[name] = None
         rec[f"{name}_ttm"] = t.value if t is not None else None
+        if t is not None and t.note == "混用" and name in FIELD_CN:
+            flags.append(f"{FIELD_CN[name]}由几个口径可能不同的标签接起来算（{'、'.join(sorted({x.tag for x in t.parts}))}）")
         if t is not None:
-            detail[name] = {"value": t.value, "end": t.end.isoformat(), "method": t.method,
+            detail[name] = {"value": t.value, "end": t.end.isoformat(), "method": t.method + (f"（{t.note}）" if t.note else ""),
                             "tags": sorted({p.tag for p in t.parts}),
                             "filed": t.available.isoformat(), "accn": t.parts[0].accn}
 

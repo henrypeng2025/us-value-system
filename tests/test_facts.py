@@ -221,9 +221,21 @@ def test_ttm_does_not_mix_tags():
         SalesRevenueNet=("USD", [fact("2023-10-01", "2024-09-30", 999.0, "2024-11-01", "10-K"),
                                  fact("2023-10-01", "2023-12-31", 1.0, "2024-02-01")]),
     )
-    # 混用会得到 30+999-1；单个标签都算不出最新一期，只能退回 SalesRevenueNet 的全年
+    # 单个标签都算不出最新一期；两个标签没有重叠期间可以核对口径 → 允许接起来，但记为"混用"
     t = best_ttm(gaap, ["Revenues", "SalesRevenueNet"], "latest", None)
-    assert t.value == 999.0 and t.end == D("2024-09-30")
+    assert t.value == 30.0 + 999.0 - 1.0 and t.note == "混用"
+
+
+def test_ttm_joins_tags_that_agree():
+    gaap = tax(
+        RevenueFromContractWithCustomerExcludingAssessedTax=("USD", [
+            fact("2024-10-01", "2024-12-31", 30.0, "2025-02-01"),
+            fact("2023-10-01", "2023-12-31", 25.0, "2025-02-01")]),       # 今年换的新标签，带着去年同期对比数
+        Revenues=("USD", [fact("2023-10-01", "2024-09-30", 100.0, "2024-11-01", "10-K"),
+                          fact("2023-10-01", "2023-12-31", 25.0, "2024-02-01")]),   # 旧标签：同一期间也是25，口径一致
+    )
+    t = best_ttm(gaap, ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"], "latest", None)
+    assert t.value == 30.0 + 100.0 - 25.0 and t.note == "一致"
 
 
 def test_merge_predecessor_facts():

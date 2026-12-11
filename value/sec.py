@@ -71,6 +71,24 @@ class SecClient:
                 time.sleep(3 * (attempt + 1))
         raise RuntimeError(f"SEC 请求失败：{last!r}")
 
+    def get_bytes(self, url: str, retries: int = 4) -> bytes | None:
+        """原始文件（XBRL 原文）；404 返回 None。"""
+        last: Exception | None = None
+        for attempt in range(retries):
+            self.limiter.wait()
+            try:
+                r = self._session().get(url, timeout=120)
+                if r.status_code == 200:
+                    return r.content
+                if r.status_code == 404:
+                    return None
+                last = RuntimeError(f"HTTP {r.status_code}")
+                time.sleep((10 if r.status_code in (403, 429) else 3) * (attempt + 1))
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(3 * (attempt + 1))
+        raise RuntimeError(f"SEC 请求失败：{last!r}")
+
     def companyfacts(self, cik: int) -> dict | None:
         return self.get_json(SEC_FACTS_URL.format(cik=cik))
 

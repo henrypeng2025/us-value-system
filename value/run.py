@@ -28,6 +28,7 @@ from .prices import fetch_prices, summarize, yahoo_market_cap
 from .rates import fetch_10y
 from .sec import MissingContact, SecClient
 from .universe import fetch_universe
+from .xbrl import fetch_missing
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -41,7 +42,7 @@ COLUMNS = [
     "price_ticker", "price", "price_date", "price_years", "splits", "market_cap", "ev",
     "history_years", "history_points", "revenue_tag",
     "nt_filing_12m", "restatement_12m", "auditor_change_12m", "sic", "sic_description",
-    "last_periodic_report_date", "stale_numbers", "implied_shares", "flags", "error",
+    "last_periodic_report_date", "stale_numbers", "implied_shares", "xbrl_added", "flags", "error",
 ]
 
 
@@ -51,6 +52,12 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
     try:
         cf = client.companyfacts(company["cik"])
         sub = client.submissions(company["cik"])
+        added: list[str] = []
+        if cf is not None:
+            # 整理数据缺了近期季报/年报：直接读那几份申报的 XBRL 原文补上
+            extra, added = fetch_missing(client, company["cik"], sub, cf, as_of)
+            if extra:
+                cf = merge_companyfacts(cf, extra)
         if cf is None:
             rec["error"] = "SEC 没有这家公司的财报数据"
             rec["flags"] = []
@@ -63,6 +70,8 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
             rec.update(facts_rec)
             if preds:
                 rec["flags"].append("已接上前身申报主体的历史财报")
+            if added:
+                rec["xbrl_added"] = "；".join(added)
             # 缺数据的字段：记下这家公司近一年在用的相近标签，方便补充候选标签
             fin = company.get("sector") == "Financials"
             missing = [f for f in ("revenue", "net_income", "cfo", "capex", "sbc")
