@@ -65,5 +65,12 @@ def test_ttm_history_marks_mixed():
 
 def test_market_cap_jumps():
     rows = [{"end": "2020-03-31", "market_cap": 100.0}, {"end": "2020-06-30", "market_cap": 110.0},
-            {"end": "2020-09-30", "market_cap": 500.0}]
-    assert market_cap_jumps(rows) == ["2020-06-30→2020-09-30（4.5倍）"]
+            {"end": "2020-09-30", "market_cap": 300.0}, {"end": "2020-12-31", "market_cap": 3000.0}]
+    assert market_cap_jumps(rows) == ["2020-09-30→2020-12-31（10.0倍）"]
+
+
+def test_share_scale_error_fixed():
+    from value.history import fix_share_scale
+    rows = [{"shares": 700e6}, {"shares": 710e6}, {"shares": 0.72e6}, {"shares": 705e6}, {"shares": 698e6}]
+    fix_share_scale(rows)
+    assert abs(rows[2]["shares"] - 720e6) < 1 and "单位报错" in rows[2]["shares_source"]
