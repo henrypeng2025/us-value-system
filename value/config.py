@@ -21,6 +21,10 @@ PRICE_PERIOD = "11y"
 # 伯克希尔的股数按 A 股当量报告，所以市值要用 A 股价格；B 股照样在名单里。
 PRICE_TICKER_OVERRIDE = {"BRK-B": "BRK-A"}
 
+# 换了申报主体的公司：新主体（成分股表里的 CIK）→ 前身主体。历史财报从前身接上。
+# ExxonMobil：2026-07-01 迁册到得州，ExxonMobil Holdings Corporation 成为 Exxon Mobil Corporation 的继任申报主体（见其 2026-07-01 的 8-K）。
+PREDECESSOR_CIKS = {2115436: [34088]}
+
 # 10年期美债利率：财政部官网（官方、免费）；取不到再用 FRED（需要密钥）或 Yahoo ^TNX。
 TREASURY_CSV_URL = (
     "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
@@ -33,7 +37,8 @@ STALE_FILING_DAYS = 135      # 最近一份 10-K/10-Q 距今超过这么多天�
 DEI_SHARES_MAX_AGE_DAYS = 200
 SHARES_RATIO_RANGE = (0.85, 1.15)  # 封面股数 ÷ 稀释股数，超出这个范围说明股数口径可疑
 EPS_TOLERANCE = 0.15         # 净利润÷股数 跟报告的每股收益差超过 15%，说明股数口径可疑
-PE_SANE_RANGE = (1.0, 1000.0)
+PE_MIN = 1.0                 # 市盈率低于1倍，几乎一定是市值或股数算错了（高市盈率可能是真的，不报）
+DEBT_RATE_MAX = 0.15         # 利息支出÷有息负债超过15%，说明负债没取全
 COMPLETENESS_PASS = 0.98     # 第一期过关：每周至少 98% 的成分股数据完整
 
 # 抽查名单：覆盖普通公司、金融、伯克希尔、REIT、公用事业、周期股

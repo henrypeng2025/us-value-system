@@ -20,10 +20,10 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from .common import FetchLog, scrub
-from .config import SEC_WORKERS, STALE_FILING_DAYS
-from .facts import extract_company
+from .config import DEBT_RATE_MAX, PREDECESSOR_CIKS, SEC_WORKERS, STALE_FILING_DAYS
+from .facts import FLOW_TAGS, extract_company, merge_companyfacts, recent_facts_text, tag_gaps
 from .filings import extract_filings
-from .health import build_health, consecutive_passes, health_markdown, spot_check_markdown
+from .health import build_health, consecutive_passes, gaps_markdown, health_markdown, spot_check_markdown
 from .prices import fetch_prices, summarize
 from .rates import fetch_10y
 from .sec import MissingContact, SecClient
@@ -40,7 +40,8 @@ COLUMNS = [
     "intangibles", "total_assets", "shares", "shares_source", "shares_date", "diluted_shares", "eps_check",
     "price_ticker", "price", "price_date", "price_years", "splits", "market_cap", "ev",
     "history_years", "history_points", "revenue_tag",
-    "nt_filing_12m", "restatement_12m", "auditor_change_12m", "sic", "sic_description", "flags", "error",
+    "nt_filing_12m", "restatement_12m", "auditor_change_12m", "sic", "sic_description",
+    "last_periodic_report_date", "stale_numbers", "implied_shares", "flags", "error",
 ]
 
 
@@ -54,8 +55,25 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
             rec["error"] = "SEC 没有这家公司的财报数据"
             rec["flags"] = []
         else:
+            preds = [client.companyfacts(c) for c in PREDECESSOR_CIKS.get(int(company["cik"]), [])]
+            preds = [p for p in preds if p]
+            if preds:
+                cf = merge_companyfacts(cf, preds)
             facts_rec, detail = extract_company(cf, as_of, mode="latest")
             rec.update(facts_rec)
+            if preds:
+                rec["flags"].append("已接上前身申报主体的历史财报")
+            # 缺数据的字段：记下这家公司近一年在用的相近标签，方便补充候选标签
+            fin = company.get("sector") == "Financials"
+            missing = [f for f in ("revenue", "net_income", "cfo", "capex", "sbc")
+                       if rec.get(f"{f}_ttm") is None and not (fin and f in ("revenue", "capex"))]
+            if not fin and rec.get("debt_method") in ("未报告负债，按0", "只有短期借款", "只有流动债务",
+                                                     "按票据类标签合计（可能不全）"):
+                missing.append("debt")
+            if missing:
+                rec["tag_gaps"] = tag_gaps(cf, missing, as_of)
+            if rec.get("net_income_ttm") is None or rec.get("revenue_ttm") is None:
+                rec["ni_recent"] = recent_facts_text(cf, FLOW_TAGS["net_income"][:1] + FLOW_TAGS["revenue"][:2])
         rec.update(extract_filings(sub, as_of))
     except Exception as e:  # noqa: BLE001
         rec["error"] = scrub(repr(e))[:200]
@@ -65,10 +83,15 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
 
 def finish_record(rec: dict, price_info: dict, as_of: dt.date):
     rec.update(price_info)
+    rec.setdefault("flags", [])
     last = rec.get("last_periodic_filed") or rec.get("ttm_filed")
-    rec["stale"] = bool(last) and (as_of - dt.date.fromisoformat(last)).days > STALE_FILING_DAYS
-    if not last:
-        rec["stale"] = True
+    rec["stale"] = (not last) or (as_of - dt.date.fromisoformat(last)).days > STALE_FILING_DAYS
+    # 财报数字停在旧期间，而公司已经交了更新的报告：不能拿旧数字冒充最新
+    report, pend = rec.get("last_periodic_report_date"), rec.get("period_end")
+    rec["stale_numbers"] = False
+    if report and pend and dt.date.fromisoformat(pend) < dt.date.fromisoformat(report) - dt.timedelta(days=10):
+        rec["stale_numbers"] = True
+        rec["flags"].append(f"财报数字停在{pend}，最新报告期是{report}")
     pd_ = rec.get("price_date")
     rec["price_stale"] = bool(pd_) and (as_of - dt.date.fromisoformat(pd_)).days > 7
     price, shares = rec.get("price"), rec.get("shares")
@@ -77,6 +100,12 @@ def finish_record(rec: dict, price_info: dict, as_of: dt.date):
         rec["ev"] = rec["market_cap"] + rec["debt"] - rec["cash"] - (rec.get("st_investments") or 0.0)
     else:
         rec["ev"] = None
+    # 负债核对（非金融公司）：利息支出跟负债对不上，说明负债没取全
+    if rec.get("sector") != "Financials":
+        interest, debt = rec.get("interest_ttm"), rec.get("debt")
+        if interest is not None and interest > 0 and debt is not None and (debt <= 0 or interest / debt > DEBT_RATE_MAX):
+            rec["flags"].append("有息负债可能不全（利息支出对不上）")
+            rec["debt_suspect"] = True
 
 
 def write_csv(path: Path, records: list[dict]):
@@ -183,6 +212,7 @@ def main() -> int:
     (latest / "health.json").write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding="utf-8")
     (latest / "health.md").write_text(health_markdown(health), encoding="utf-8")
     (latest / "spot_check.md").write_text(spot_check_markdown(records, details, as_of), encoding="utf-8")
+    (latest / "tag_gaps.md").write_text(gaps_markdown(records, as_of), encoding="utf-8")
     archive = DATA / "archive" / as_of.isoformat()
     write_csv(archive / "fundamentals.csv", records)
     (archive / "health.json").write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding="utf-8")

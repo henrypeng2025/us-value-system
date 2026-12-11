@@ -113,3 +113,25 @@ def test_privacy_rules_catch_samples():
 def test_repository_passes_privacy_check():
     r = subprocess.run([sys.executable, "tools/privacy_check.py"], cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout
+
+
+def test_finish_record_flags_stale_numbers_and_debt():
+    from value.run import finish_record
+    rec = {"ticker": "N", "sector": "Utilities", "period_end": "2026-03-31", "last_periodic_report_date": "2026-09-30",
+           "last_periodic_filed": "2026-10-21", "shares": 2e9, "cash": 1e9, "debt": 1e9, "interest_ttm": 5e8,
+           "net_income_ttm": 8e9, "revenue_ttm": 2.5e10, "cfo_ttm": 1e10, "flags": []}
+    finish_record(rec, {"price": 70.0, "price_date": "2026-12-11", "price_years": 11.0, "splits": 1},
+                  dt.date(2026, 12, 12))
+    assert rec["stale_numbers"] is True
+    assert "财报数字不是最新一期" in check_complete(rec)
+    assert any("有息负债可能不全" in f for f in rec["flags"])
+    bank = {**rec, "sector": "Financials", "flags": [], "period_end": "2026-09-30"}
+    finish_record(bank, {"price": 70.0, "price_date": "2026-12-11"}, dt.date(2026, 12, 12))
+    assert not bank.get("debt_suspect") and bank["stale_numbers"] is False
+
+
+def test_gaps_markdown_lists_tags():
+    from value.health import gaps_markdown
+    md = gaps_markdown([{"ticker": "X", "name": "X Co", "tag_gaps": {"capex": ["PaymentsToAcquireOtherProductiveAssets"]}}],
+                       dt.date(2026, 12, 12))
+    assert "资本开支" in md and "PaymentsToAcquireOtherProductiveAssets" in md

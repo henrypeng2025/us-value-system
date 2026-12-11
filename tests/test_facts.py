@@ -1,8 +1,8 @@
 """TTM 计算、标签合并、重述取值、负债组合、股数口径。全部用模拟的 SEC 数据，不联网。"""
 import datetime as dt
 
-from value.facts import (choose, compute_debt, eps_consistency, extract_company, merged_periods, parse_tag,
-                         ttm_at, ttm_series)
+from value.facts import (best_ttm, choose, compute_debt, eps_consistency, extract_company, merge_companyfacts,
+                         merged_periods, parse_tag, tag_gaps, ttm_at, ttm_series)
 
 D = dt.date.fromisoformat
 
@@ -169,8 +169,8 @@ def test_extract_company_basic():
 
 def test_cover_shares_mismatch_falls_back_to_diluted():
     rec, _ = extract_company(_company(dei_shares=400.0, diluted=1000.0), D("2025-02-10"))
+    # 封面股数跟"净利润÷每股收益"倒推的股数对不上，改用对得上的稀释股数
     assert rec["shares"] == 1000.0 and rec["shares_source"] == "稀释加权股数"
-    assert any("相差过大" in f for f in rec["flags"])
 
 
 def test_eps_consistency_flags_unit_problem():
@@ -198,3 +198,57 @@ def test_choose_ignores_future_filings_in_pit():
 
 def test_eps_consistency_none_without_data():
     assert eps_consistency({}) is None
+
+
+def test_scale_error_in_diluted_shares_uses_cover():
+    # 稀释股数标签单位报错（小了100万倍），封面股数是对的：按"净利润÷每股收益"核对后用封面股数
+    rec, _ = extract_company(_company(dei_shares=1000.0, diluted=0.001), D("2025-02-10"))
+    assert rec["shares"] == 1000.0 and rec["shares_source"] == "封面流通股数"
+
+
+def test_stale_share_tags_fall_back_to_implied():
+    cf = _company()
+    del cf["facts"]["dei"]["EntityCommonStockSharesOutstanding"]
+    cf["facts"]["us-gaap"]["WeightedAverageNumberOfDilutedSharesOutstanding"]["units"]["shares"] = [
+        fact("2014-01-01", "2014-12-31", 1600.0, "2015-02-01", "10-K")]  # 十年前的
+    rec, _ = extract_company(cf, D("2025-02-10"))
+    assert rec["shares_source"] == "净利润÷每股收益倒推" and abs(rec["shares"] - 1000.0) < 1e-6
+
+
+def test_ttm_does_not_mix_tags():
+    gaap = tax(
+        Revenues=("USD", [fact("2024-10-01", "2024-12-31", 30.0, "2025-02-01")]),   # 只有本季
+        SalesRevenueNet=("USD", [fact("2023-10-01", "2024-09-30", 999.0, "2024-11-01", "10-K"),
+                                 fact("2023-10-01", "2023-12-31", 1.0, "2024-02-01")]),
+    )
+    # 混用会得到 30+999-1；单个标签都算不出最新一期，只能退回 SalesRevenueNet 的全年
+    t = best_ttm(gaap, ["Revenues", "SalesRevenueNet"], "latest", None)
+    assert t.value == 999.0 and t.end == D("2024-09-30")
+
+
+def test_merge_predecessor_facts():
+    new = {"entityName": "New Holdco", "facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+        fact("2025-10-01", "2025-12-31", 30.0, "2026-02-01")]}}}}}
+    old = {"entityName": "Old Co", "facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+        fact("2024-10-01", "2025-09-30", 100.0, "2025-11-01", "10-K"),
+        fact("2024-10-01", "2024-12-31", 25.0, "2025-02-01")]}}}}}
+    merged = merge_companyfacts(new, [old])
+    t = best_ttm(merged["facts"]["us-gaap"], ["Revenues"], "latest", None)
+    assert merged["entityName"] == "New Holdco" and t.value == 30.0 + 100.0 - 25.0
+
+
+def test_compute_debt_notes_fallback():
+    class F:
+        def __init__(self, v):
+            self.val = v
+    debt, method = compute_debt({"notes": F(250), "secured": F(50), "st_borrowings": F(10)})
+    assert debt == 310 and "可能不全" in method
+
+
+def test_tag_gaps_lists_recent_candidates():
+    cf = {"facts": {"us-gaap": {
+        "PaymentsToAcquireOtherProductiveAssets": {"units": {"USD": [fact("2024-01-01", "2024-12-31", 5.0, "2025-02-01", "10-K")]}},
+        "PaymentsToAcquireBusinessesNetOfCashAcquired": {"units": {"USD": [fact("2024-01-01", "2024-12-31", 5.0, "2025-02-01", "10-K")]}},
+    }}}
+    gaps = tag_gaps(cf, ["capex"], D("2025-03-01"))
+    assert gaps["capex"] == ["PaymentsToAcquireOtherProductiveAssets"]

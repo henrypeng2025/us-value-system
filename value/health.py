@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from .config import COMPLETENESS_PASS, PE_SANE_RANGE, SPOT_CHECK
+from .config import COMPLETENESS_PASS, PE_MIN, SPOT_CHECK
 
 REQUIRED_ALL = {"net_income_ttm": "净利润", "shares": "股数", "price": "股价", "market_cap": "市值"}
 REQUIRED_NONFIN = {"revenue_ttm": "收入", "cfo_ttm": "经营现金流"}
@@ -30,6 +30,8 @@ def check_complete(rec: dict) -> list[str]:
         missing += [cn for k, cn in REQUIRED_NONFIN.items() if rec.get(k) is None]
     if rec.get("stale"):
         missing.append("最新财报过期")
+    if rec.get("stale_numbers"):
+        missing.append("财报数字不是最新一期")
     if rec.get("error"):
         missing.append("下载出错")
     return missing
@@ -40,7 +42,7 @@ def anomalies(rec: dict) -> list[str]:
     mcap, ni = rec.get("market_cap"), rec.get("net_income_ttm")
     if mcap is not None and ni is not None and ni > 0:
         pe = mcap / ni
-        if not (PE_SANE_RANGE[0] <= pe <= PE_SANE_RANGE[1]):
+        if pe < PE_MIN:
             out.append(f"市盈率{pe:.1f}倍，市值或股数口径可疑")
     if mcap is not None and not (1e9 <= mcap <= 2e13):
         out.append("市值不在10亿到20万亿美元之间")
@@ -85,6 +87,7 @@ def build_health(records: list[dict], fetch_log: list[dict], rate_info: dict, ru
             "fin": sum(r.get(k) is not None for r in fin), "fin_total": len(fin),
         })
 
+    short = [r["ticker"] for r in records if (r.get("history_years") or 0) < 1]
     depth = {"10年以上": 0, "5到10年": 0, "不足5年": 0}
     for r in records:
         y = r.get("history_years") or 0
@@ -104,6 +107,7 @@ def build_health(records: list[dict], fetch_log: list[dict], rate_info: dict, ru
         "incomplete": incomplete,
         "flagged": flagged,
         "dual_class": dual_class,
+        "short_history": short,
         "phase1_consecutive_passes": consecutive_passes(phase_log),
     }
 
@@ -138,6 +142,8 @@ def health_markdown(h: dict) -> str:
               "## 历史深度（能往回算多少年的12个月数据）", ""]
     for k, v in h["history_depth"].items():
         lines.append(f"- {k}：{v} 家")
+    if h.get("short_history"):
+        lines += ["", "不到1年历史的（新上市、分拆，或换了申报主体还没接上前身）：" + "、".join(h["short_history"])]
     lines += ["", f"## 数据不完整的公司（{len(h['incomplete'])} 家）", ""]
     if h["incomplete"]:
         for x in h["incomplete"][:80]:
@@ -203,4 +209,29 @@ def spot_check_markdown(records: list[dict], details: dict, run_date: dt.date) -
             lines.append("")
             lines.append("留意：" + "；".join(r["flags"]))
         lines.append("")
+    return "\n".join(lines)
+
+
+GAP_CN = {"revenue": "收入", "net_income": "净利润", "cfo": "经营现金流", "capex": "资本开支", "sbc": "股权激励",
+          "debt": "有息负债"}
+
+
+def gaps_markdown(records: list[dict], run_date: dt.date) -> str:
+    """缺数据的公司在用哪些相近标签：用来补充候选标签。只列标签名，不含数值。"""
+    lines = [f"# 标签缺口 {run_date.isoformat()}", "",
+             "下面这些公司缺某个字段。右边是它们近一年在用、名字相近的 SEC 标签，用来判断要不要加进候选标签。", ""]
+    n = 0
+    for r in records:
+        gaps = r.get("tag_gaps") or {}
+        if not gaps and not r.get("ni_recent"):
+            continue
+        n += 1
+        lines.append(f"## {r['ticker']} {r.get('name', '')}")
+        for f, tags in gaps.items():
+            lines.append(f"- {GAP_CN.get(f, f)}：{'、'.join(tags) if tags else '没有相近标签'}")
+        if r.get("ni_recent"):
+            lines.append(f"- 最近的原始记录：{r['ni_recent']}")
+        lines.append("")
+    if n == 0:
+        lines.append("无。")
     return "\n".join(lines)
