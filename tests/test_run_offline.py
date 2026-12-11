@@ -62,7 +62,8 @@ class FakeClient:
     def submissions(self, cik):
         _, filed, report = fake_facts(self.today)
         return {"sic": "1000", "sicDescription": "Test",
-                "filings": {"recent": {"form": ["10-Q"], "filingDate": [filed], "items": [""], "reportDate": [report]}}}
+                "filings": {"recent": {"form": ["10-Q"], "filingDate": [filed], "items": [""], "reportDate": [report],
+                                       "accessionNumber": ["a-q1"], "isXBRL": [1]}}}
 
 
 def _setup(monkeypatch, tmp_path, client_factory):
