@@ -1,0 +1,20 @@
+[fetch] 标普500成分股名单: OK  503 只股票，合并后 500 家公司
+[sec] 50/500
+[sec] 100/500
+[sec] 150/500
+[sec] 200/500
+[sec] 250/500
+[sec] 300/500
+[sec] 350/500
+[sec] 400/500
+[sec] 450/500
+[sec] 500/500
+[fetch] SEC 财报和申报历史: OK  500/500 成功
+
+1 Failed download:
+['AJG']: OperationalError('database is locked')
+[fetch] Yahoo 批量缺 1 个，逐个重试: ['AJG']
+[fetch] Yahoo 股价: OK 2026-12-11 500/500 成功
+[fetch] Yahoo 备用股数: OK  6/6 家补上
+[fetch] 10年期美债利率（美国财政部）: OK 2026-12-11 2987 天
+[done] ok：完整率 98.8%
