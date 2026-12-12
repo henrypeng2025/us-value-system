@@ -1,0 +1,1086 @@
+{
+  "run_date": "2026-12-12",
+  "companies": 500,
+  "complete": 494,
+  "completeness": 0.988,
+  "pass": true,
+  "threshold": 0.98,
+  "sources": [
+    {
+      "source": "标普500成分股名单",
+      "ok": true,
+      "detail": "503 只股票，合并后 500 家公司",
+      "last_date": null
+    },
+    {
+      "source": "SEC 财报和申报历史",
+      "ok": true,
+      "detail": "500/500 成功",
+      "last_date": null
+    },
+    {
+      "source": "Yahoo 股价",
+      "ok": true,
+      "detail": "500/500 成功",
+      "last_date": "2026-12-11"
+    },
+    {
+      "source": "Yahoo 备用股数",
+      "ok": true,
+      "detail": "6/6 家补上",
+      "last_date": null
+    },
+    {
+      "source": "10年期美债利率（美国财政部）",
+      "ok": true,
+      "detail": "2987 天",
+      "last_date": "2026-12-11"
+    }
+  ],
+  "rate": {
+    "value": 4.88,
+    "date": "2026-12-11",
+    "source": "美国财政部",
+    "start": "2015-01-02"
+  },
+  "coverage": [
+    {
+      "field": "收入（12个月）",
+      "nonfin": 418,
+      "nonfin_total": 423,
+      "fin": 72,
+      "fin_total": 77
+    },
+    {
+      "field": "经营利润（12个月）",
+      "nonfin": 411,
+      "nonfin_total": 423,
+      "fin": 72,
+      "fin_total": 77
+    },
+    {
+      "field": "净利润（12个月）",
+      "nonfin": 420,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    },
+    {
+      "field": "经营现金流（12个月）",
+      "nonfin": 420,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    },
+    {
+      "field": "资本开支（12个月）",
+      "nonfin": 378,
+      "nonfin_total": 423,
+      "fin": 50,
+      "fin_total": 77
+    },
+    {
+      "field": "股权激励（12个月）",
+      "nonfin": 357,
+      "nonfin_total": 423,
+      "fin": 54,
+      "fin_total": 77
+    },
+    {
+      "field": "自由现金流（12个月）",
+      "nonfin": 378,
+      "nonfin_total": 423,
+      "fin": 50,
+      "fin_total": 77
+    },
+    {
+      "field": "现金",
+      "nonfin": 421,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    },
+    {
+      "field": "有息负债",
+      "nonfin": 423,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    },
+    {
+      "field": "股东权益",
+      "nonfin": 423,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    },
+    {
+      "field": "股数",
+      "nonfin": 423,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    },
+    {
+      "field": "股价",
+      "nonfin": 423,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    },
+    {
+      "field": "市值",
+      "nonfin": 423,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    },
+    {
+      "field": "企业价值",
+      "nonfin": 421,
+      "nonfin_total": 423,
+      "fin": 77,
+      "fin_total": 77
+    }
+  ],
+  "history_depth": {
+    "10年以上": 451,
+    "5到10年": 30,
+    "不足5年": 19
+  },
+  "incomplete": [
+    {
+      "ticker": "APA",
+      "missing": [
+        "收入"
+      ]
+    },
+    {
+      "ticker": "FERG",
+      "missing": [
+        "经营现金流",
+        "财报数字不是最新一期"
+      ]
+    },
+    {
+      "ticker": "HONA",
+      "missing": [
+        "净利润",
+        "收入",
+        "经营现金流"
+      ]
+    },
+    {
+      "ticker": "SKYD",
+      "missing": [
+        "净利润",
+        "收入"
+      ]
+    },
+    {
+      "ticker": "VMRK",
+      "missing": [
+        "收入"
+      ]
+    },
+    {
+      "ticker": "VYLR",
+      "missing": [
+        "净利润",
+        "收入",
+        "经营现金流"
+      ]
+    }
+  ],
+  "flagged": [
+    {
+      "ticker": "ABNB",
+      "notes": [
+        "资本开支只到2023-09-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "AEP",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "AIG",
+      "notes": [
+        "资本开支只到2023-12-31，不用旧数据",
+        "有息负债用的是2025-12-31的数"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "ALL",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "AMP",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "ANET",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "APA",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "APP",
+      "notes": [
+        "资本开支只到2024-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "ARES",
+      "notes": [
+        "资本开支只到2018-12-31，不用旧数据",
+        "有息负债未取到（按0）",
+        "SEC 取不到股数，用 Yahoo 总市值倒推"
+      ]
+    },
+    {
+      "ticker": "AWK",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "notes": [
+        "股数标签跟净利润÷每股收益对不上，改用倒推股数"
+      ]
+    },
+    {
+      "ticker": "BALL",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "BAX",
+      "notes": [
+        "资本开支只到2025-12-31，不用旧数据",
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "BE",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "BNY",
+      "notes": [
+        "收入只到2025-12-31，不用旧数据",
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "BRK-B",
+      "notes": [
+        "股权激励未报告，按0",
+        "有息负债未取到（按0）",
+        "SEC 取不到股数，用 Yahoo 总市值倒推"
+      ]
+    },
+    {
+      "ticker": "C",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "notes": [
+        "有息负债用的是2025-12-31的数"
+      ]
+    },
+    {
+      "ticker": "CEG",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "CFG",
+      "notes": [
+        "资本开支只到2019-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "CI",
+      "notes": [
+        "资本开支只到2019-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "CINF",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "CME",
+      "notes": [
+        "有息负债用的是2025-12-31的数"
+      ]
+    },
+    {
+      "ticker": "CMG",
+      "notes": [
+        "有息负债用的是2025-12-31的数"
+      ]
+    },
+    {
+      "ticker": "CMI",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "CMS",
+      "notes": [
+        "资本开支只到2014-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "CNP",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "COIN",
+      "notes": [
+        "资本开支只到2023-09-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "COP",
+      "notes": [
+        "资本开支只到2022-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "CPRT",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "D",
+      "notes": [
+        "资本开支只到2020-03-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "DAL",
+      "notes": [
+        "资本开支只到2026-03-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "DECK",
+      "notes": [
+        "有息负债未取到（按0）",
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "DOC",
+      "notes": [
+        "资本开支只到2025-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "DOW",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "DUK",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "ED",
+      "notes": [
+        "资本开支只到2022-12-31，不用旧数据",
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "EIX",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "EME",
+      "notes": [
+        "股权激励未报告，按0",
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "EQIX",
+      "notes": [
+        "资本开支只到2026-03-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "ERIE",
+      "notes": [
+        "股权激励未报告，按0",
+        "有息负债未取到（按0）",
+        "SEC 取不到股数，用 Yahoo 总市值倒推"
+      ]
+    },
+    {
+      "ticker": "ES",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "ESS",
+      "notes": [
+        "资本开支只到2015-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "ETN",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "ETR",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "EXC",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "EXPD",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "F",
+      "notes": [
+        "有息负债未取到（按0）",
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "FANG",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "FCX",
+      "notes": [
+        "资本开支只到2026-03-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "FE",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "FERG",
+      "notes": [
+        "经营现金流只到2025-07-31，不用旧数据",
+        "资产负债表日2026-09-30与利润表期末2025-12-31不一致",
+        "财报数字停在2025-12-31，最新报告期是2026-09-30"
+      ]
+    },
+    {
+      "ticker": "FFIV",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "FITB",
+      "notes": [
+        "收入只到2024-09-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "FIX",
+      "notes": [
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "FRT",
+      "notes": [
+        "资本开支只到2019-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "FSLR",
+      "notes": [
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "GD",
+      "notes": [
+        "经营现金流由几个口径可能不同的标签接起来算（NetCashProvidedByUsedInOperatingActivities、NetCashProvidedByUsedInOperatingActivitiesContinuingOperations）"
+      ]
+    },
+    {
+      "ticker": "GE",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "GEV",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "GM",
+      "notes": [
+        "股权激励未报告，按0",
+        "有息负债用的是2025-12-31的数"
+      ]
+    },
+    {
+      "ticker": "GRMN",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "HAL",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "HIG",
+      "notes": [
+        "资本开支只到2026-06-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "HOOD",
+      "notes": [
+        "资本开支只到2023-09-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "HSY",
+      "notes": [
+        "SEC 取不到股数，用 Yahoo 总市值倒推"
+      ]
+    },
+    {
+      "ticker": "HWM",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "IBKR",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "INCY",
+      "notes": [
+        "资本开支只到2022-12-31，不用旧数据",
+        "有息负债未取到（按0）",
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "INVH",
+      "notes": [
+        "资本开支只到2025-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "IP",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "ISRG",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "KKR",
+      "notes": [
+        "资本开支只到2022-12-31，不用旧数据",
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "KMI",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "L",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "LEN",
+      "notes": [
+        "有息负债用的是2025-11-30的数",
+        "资产负债表日2026-05-31与利润表期末2026-08-31不一致"
+      ]
+    },
+    {
+      "ticker": "LUV",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "MAR",
+      "notes": [
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "MAS",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "MCK",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "MNST",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "MO",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "MPC",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "MPWR",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "MTB",
+      "notes": [
+        "资本开支只到2023-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "NEM",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "NI",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "NVR",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "NWSA",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "ODFL",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "OKE",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "OKTA",
+      "notes": [
+        "有息负债未取到（按0）",
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "ORCL",
+      "notes": [
+        "有息负债用的是2026-05-31的数"
+      ]
+    },
+    {
+      "ticker": "OXY",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "P",
+      "notes": [
+        "有息负债用的是2026-02-01的数",
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "PANW",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "PCAR",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "PCG",
+      "notes": [
+        "股权激励未报告，按0",
+        "封面流通股数与稀释股数相差1.17倍，股数口径可疑"
+      ]
+    },
+    {
+      "ticker": "PEG",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "PGR",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "PLD",
+      "notes": [
+        "资本开支只到2019-06-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "PLTR",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "PM",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "PSA",
+      "notes": [
+        "资本开支只到2020-03-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "RDDT",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "RF",
+      "notes": [
+        "收入只到2021-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "RL",
+      "notes": [
+        "资本开支只到2025-12-27，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "ROP",
+      "notes": [
+        "资本开支只到2019-09-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "RSG",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "SNDK",
+      "notes": [
+        "有息负债用的是2026-07-03的数",
+        "有息负债可能不全（利息支出对不上）",
+        "市盈率0.6倍，市值或股数口径可疑"
+      ]
+    },
+    {
+      "ticker": "SO",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "SPG",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "SPGI",
+      "notes": [
+        "经营现金流由几个口径可能不同的标签接起来算（NetCashProvidedByUsedInOperatingActivities、NetCashProvidedByUsedInOperatingActivitiesContinuingOperations）"
+      ]
+    },
+    {
+      "ticker": "STT",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "STZ",
+      "notes": [
+        "SEC 取不到股数，用 Yahoo 总市值倒推"
+      ]
+    },
+    {
+      "ticker": "T",
+      "notes": [
+        "经营现金流由几个口径可能不同的标签接起来算（NetCashProvidedByUsedInOperatingActivities、NetCashProvidedByUsedInOperatingActivitiesContinuingOperations）",
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "TDY",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "TER",
+      "notes": [
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "TFC",
+      "notes": [
+        "资本开支只到2022-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "TPL",
+      "notes": [
+        "资本开支只到2023-09-30，不用旧数据",
+        "有息负债未取到（按0）",
+        "有息负债可能不全（利息支出对不上）"
+      ]
+    },
+    {
+      "ticker": "TROW",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "TWLO",
+      "notes": [
+        "资本开支只到2022-09-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "TXT",
+      "notes": [
+        "股权激励未报告，按0",
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "UAL",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "ULTA",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "URI",
+      "notes": [
+        "资本开支只到2024-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "V",
+      "notes": [
+        "SEC 取不到股数，用 Yahoo 总市值倒推"
+      ]
+    },
+    {
+      "ticker": "VEEV",
+      "notes": [
+        "资本开支只到2020-04-30，不用旧数据",
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "VICI",
+      "notes": [
+        "资本开支只到2019-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "VLO",
+      "notes": [
+        "资本开支只到2025-09-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "VMRK",
+      "notes": [
+        "收入只到2020-03-31，不用旧数据",
+        "资本开支只到2019-06-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "VTR",
+      "notes": [
+        "资本开支只到2025-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "VTRS",
+      "notes": [
+        "净利润由几个口径可能不同的标签接起来算（NetIncomeLossAvailableToCommonStockholdersBasic、ProfitLoss）"
+      ]
+    },
+    {
+      "ticker": "VZ",
+      "notes": [
+        "资本开支只到2019-09-30，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "WEC",
+      "notes": [
+        "资本开支只到2019-12-31，不用旧数据"
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "notes": [
+        "股权激励未报告，按0"
+      ]
+    },
+    {
+      "ticker": "WRB",
+      "notes": [
+        "资本开支只到2019-12-31，不用旧数据",
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "WSM",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "notes": [
+        "股权激励未报告，按0",
+        "已接上前身申报主体的历史财报"
+      ]
+    }
+  ],
+  "dual_class": [
+    "FOXA：FOX FOXA",
+    "GOOGL：GOOG GOOGL",
+    "NWSA：NWS NWSA"
+  ],
+  "short_history": [
+    "HONA",
+    "VYLR"
+  ],
+  "phase1_consecutive_passes": 1
+}
