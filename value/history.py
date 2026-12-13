@@ -89,13 +89,15 @@ def _implied_at(gaap: dict, end: dt.date, mode: str, as_of: dt.date | None) -> t
     return None
 
 
-def history_rows(cf: dict, as_of: dt.date, mode: str = "latest", years: int = HIST_YEARS) -> list[dict]:
+def history_rows(cf: dict, as_of: dt.date, mode: str = "latest", years: int = HIST_YEARS,
+                 extra_tags: dict[str, list[str]] | None = None) -> list[dict]:
     """只用 SEC 数据的部分。每行一个季度末。金额单位美元，股数为申报时的口径（还没按拆股调整）。"""
     facts = (cf or {}).get("facts", {})
     gaap = facts.get("us-gaap", {})
     pit = as_of if mode == "pit" else None
     since = as_of - dt.timedelta(days=int(365.25 * years))
-    flows = {name: ttm_history(gaap, FLOW_TAGS[name], mode, pit, since) for name in HIST_FLOWS}
+    extra_tags = extra_tags or {}
+    flows = {name: ttm_history(gaap, FLOW_TAGS[name] + extra_tags.get(name, []), mode, pit, since) for name in HIST_FLOWS}
     ends = sorted(set(flows["net_income"]) | set(flows["revenue"]))
     inst = {name: instant_periods(gaap, tags, "USD", mode, pit) for name, tags in INSTANT_TAGS.items()}
     rows = []

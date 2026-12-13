@@ -288,3 +288,48 @@ def test_finance_lease_added_to_debt_once():
     g["LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities"] = g.pop("LongTermDebt")
     rec2, _ = extract_company(cf, D("2025-02-10"))
     assert rec2["debt"] == 200.0 and "融资租赁" not in rec2["debt_method"]
+
+
+def test_sbc_falls_back_to_last_12_months_when_quarter_not_disclosed():
+    cf = _company()
+    # 股权激励只在年报里披露：用上个财年的全年数并写明日期，不再按0
+    cf["facts"]["us-gaap"]["ShareBasedCompensation"]["units"]["USD"] = [
+        fact("2023-10-01", "2024-09-30", 10.0, "2024-11-01", "10-K")]
+    rec, _ = extract_company(cf, D("2025-02-10"))
+    assert rec["sbc_ttm"] == 10.0
+    assert rec["fcf_ttm"] == 160.0 - 21.0 - 10.0
+    assert any("股权激励用的是截至2024-09-30" in f for f in rec["flags"])
+    assert not any("按0" in f for f in rec["flags"])
+
+
+def test_sbc_too_old_is_not_used():
+    cf = _company()
+    cf["facts"]["us-gaap"]["ShareBasedCompensation"]["units"]["USD"] = [
+        fact("2021-10-01", "2022-09-30", 10.0, "2022-11-01", "10-K")]
+    rec, _ = extract_company(cf, D("2025-02-10"))
+    assert rec["sbc_ttm"] is None and any("股权激励未报告，按0" in f for f in rec["flags"])
+
+
+def test_split_reference_date_cover_vs_weighted():
+    rec, _ = extract_company(_company(), D("2025-02-10"))
+    # 封面流通股数：按封面日期算（之后拆股要补乘）
+    assert rec["shares_source"] == "封面流通股数" and rec["shares_split_ref"] == "2025-01-20"
+    rec2, _ = extract_company(_company(dei_shares=400.0, diluted=1000.0), D("2025-02-10"))
+    # 加权股数：财报发出前已拆股的话公司会重报，所以按申报日算
+    assert rec2["shares_source"] == "稀释加权股数" and rec2["shares_split_ref"] == "2025-02-01"
+
+
+def test_extra_tags_only_for_listed_company():
+    cf = _company()
+    g = cf["facts"]["us-gaap"]
+    # 这家公司年报用常规标签、季报换了另一个标签：常规标签算不到最新一期
+    g["PaymentsToAcquirePropertyPlantAndEquipment"]["units"]["USD"] = [
+        fact("2023-10-01", "2024-09-30", 20.0, "2024-11-01", "10-K")]
+    g["PaymentsToAcquireOtherPropertyPlantAndEquipment"] = {"units": {"USD": [
+        fact("2023-10-01", "2023-12-31", 5.0, "2025-02-01"),
+        fact("2024-10-01", "2024-12-31", 6.0, "2025-02-01")]}}
+    rec, _ = extract_company(cf, D("2025-02-10"))
+    assert rec["capex_ttm"] is None          # 不在名单里：不用备用标签
+    rec, detail = extract_company(cf, D("2025-02-10"), extra_tags={"capex": ["PaymentsToAcquireOtherPropertyPlantAndEquipment"]})
+    assert rec["capex_ttm"] == 6.0 + 20.0 - 5.0
+    assert any("资本开支由几个口径可能不同的标签接起来算" in f for f in rec["flags"])

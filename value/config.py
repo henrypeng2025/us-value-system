@@ -42,4 +42,20 @@ DEBT_RATE_MAX = 0.15         # 利息支出÷有息负债超过15%，说明负�
 COMPLETENESS_PASS = 0.98     # 第一期过关：每周至少 98% 的成分股数据完整
 
 # 抽查名单：覆盖普通公司、金融、伯克希尔、REIT、公用事业、周期股
+# 个别公司用的标签跟大多数公司不一样：只给这几家加备用标签（逐家看过它们最近一份申报后才加，2026-12-13）。
+# 不给所有公司统一加，是因为"Other"这类标签在有的公司是主要的资本开支，在有的公司只是很小的一行。
+EXTRA_TAGS: dict[str, dict[str, list[str]]] = {
+    "ADP": {"capex": ["PaymentsToAcquireOtherPropertyPlantAndEquipment"]},
+    "LLY": {"capex": ["PaymentsToAcquireOtherPropertyPlantAndEquipment"]},
+    "WEC": {"capex": ["PaymentsToAcquireOtherPropertyPlantAndEquipment"]},   # 年报用这个，季报用常规标签
+    "LNT": {"capex": ["PaymentsToAcquireOtherPropertyPlantAndEquipment"]},   # 同上
+    "VZ": {"capex": ["PaymentsToAcquireOtherProductiveAssets"]},
+    "INCY": {"capex": ["PaymentsToAcquireOtherProductiveAssets"]},
+    "BAX": {"capex": ["PaymentsToAcquireOtherProductiveAssets"]},            # 季报用这个，年报用常规标签
+    "RL": {"capex": ["PaymentsToAcquireMachineryAndEquipment"]},             # 年报用这个，季报用常规标签
+    "ED": {"capex": ["PaymentsForConstructionInProcess"]},
+    "NVR": {"pretax_income": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic"]},   # 只在美国经营
+    "PHM": {"pretax_income": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic"]},   # 只在美国经营
+}
+
 SPOT_CHECK = ["AAPL", "MSFT", "NVDA", "JPM", "XOM", "KO", "BRK-B", "O", "NEE", "CAT"]

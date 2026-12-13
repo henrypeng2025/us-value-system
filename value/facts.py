@@ -58,7 +58,9 @@ FLOW_TAGS: dict[str, list[str]] = {
 INSTANT_TAGS: dict[str, list[str]] = {
     "total_assets": ["Assets"],
     "cash": ["CashAndCashEquivalentsAtCarryingValue",
-             "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash"],
+             "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash",
+             # 有终止经营业务的公司季报里只报这个（含少量受限现金）
+             "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations"],
     "st_investments": ["ShortTermInvestments", "MarketableSecuritiesCurrent",
                        "AvailableForSaleSecuritiesDebtSecuritiesCurrent"],
     "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
@@ -87,6 +89,7 @@ INSTANT_TAGS: dict[str, list[str]] = {
 DEBT_PARTS = ("ltd_total", "ltd_noncurrent", "ltd_current", "debt_current", "st_borrowings", "notes", "secured")
 
 # 主要的期间型字段：它们的最新一期必须跟公司最新一期对齐，否则不用
+SBC_OLD_MAX_DAYS = 400   # 股权激励只有旧期间的数时，最多往回用多久的
 ALIGNED_FLOWS = ["revenue", "op_income", "pretax_income", "net_income", "cfo", "capex", "sbc", "da", "interest"]
 FIELD_CN = {"revenue": "收入", "op_income": "经营利润", "net_income": "净利润", "cfo": "经营现金流", "capex": "资本开支"}
 
@@ -360,7 +363,7 @@ def ttm_series_tags(gaap: dict, tags: list[str], mode: str, as_of: dt.date | Non
     return out
 
 
-def implied_shares(gaap: dict, mode: str, as_of: dt.date | None) -> tuple[float, dt.date] | None:
+def implied_shares(gaap: dict, mode: str, as_of: dt.date | None) -> tuple | None:
     """用 净利润 ÷ 每股收益 倒推股数（不受股数标签口径错误、多类股票的影响）。取最近一个能算的期间，优先单季。"""
     ni = choose(parse_tag(gaap, "NetIncomeLoss", "USD"), mode, as_of)
     best = None
@@ -372,33 +375,45 @@ def implied_shares(gaap: dict, mode: str, as_of: dt.date | None) -> tuple[float,
                 continue
             rank = (e.end, -e.days)
             if best is None or rank > best[0]:
-                best = (rank, n.val / e.val, e.end)
+                best = (rank, n.val / e.val, e.end, max(e.filed, n.filed))
         if best is not None:
             break
-    return (best[1], best[2]) if best else None
+    return (best[1], best[2], best[3]) if best else None
+
+
+def _split_ref(f: Fact, label: str) -> dt.date:
+    """这个股数是哪一天的口径：之后发生的拆股要补乘上去。
+
+    封面流通股数是封面日期那天的实际股数；其它（加权股数、资产负债表股数）在财报发出前如果已拆股，
+    公司会按拆股后口径重报，所以按申报日算。
+    """
+    return f.end if label == "封面流通股数" else max(f.end, f.filed)
 
 
 def pick_shares(cover: Fact | None, bs_shares: Fact | None, diluted: Fact | None, basic: Fact | None,
-                implied: tuple[float, dt.date] | None, as_of: dt.date, flags: list[str]):
-    """选股数。优先封面流通股数；有"净利润÷每股收益"倒推值时，用它核对口径（差超过25%的不用）。"""
+                implied: tuple | None, as_of: dt.date, flags: list[str]):
+    """选股数。优先封面流通股数；有"净利润÷每股收益"倒推值时，用它核对口径（差超过25%的不用）。
+
+    返回 (股数, 来源, 股数日期, 拆股参照日)。
+    """
     cands = [(f, label) for f, label in ((cover, "封面流通股数"), (bs_shares, "资产负债表流通股数"),
                                          (diluted, "稀释加权股数"), (basic, "基本加权股数")) if _fresh(f, as_of)]
     if implied is not None and implied[1] is not None and (as_of - implied[1]).days <= 200 and implied[0] > 0:
         ref = implied[0]
         for f, label in cands:
             if 0.75 <= f.val / ref <= 1.25:
-                return f.val, label, f.end
+                return f.val, label, f.end, _split_ref(f, label)
         if cands:
-            flags.append(f"股数标签跟净利润÷每股收益对不上，改用倒推股数")
-        return ref, "净利润÷每股收益倒推", implied[1]
+            flags.append("股数标签跟净利润÷每股收益对不上，改用倒推股数")
+        return ref, "净利润÷每股收益倒推", implied[1], (implied[2] if len(implied) > 2 and implied[2] else implied[1])
     if cands:
         f, label = cands[0]
         if diluted is not None and _fresh(diluted, as_of) and label != "稀释加权股数":
             ratio = f.val / diluted.val
             if not (0.85 <= ratio <= 1.15):
                 flags.append(f"{label}与稀释股数相差{ratio:.2f}倍，股数口径可疑")
-        return f.val, label, f.end
-    return None, None, None
+        return f.val, label, f.end, _split_ref(f, label)
+    return None, None, None, None
 
 
 def merge_companyfacts(primary: dict, others: list[dict]) -> dict:
@@ -457,7 +472,8 @@ def recent_facts_text(cf: dict, tags: list[str], n: int = 6) -> str:
     return "；".join(f"{f.tag} {f.start}~{f.end} {f.form} {f.filed}" for f in rows[:n])
 
 
-def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dict, dict]:
+def extract_company(cf: dict, as_of: dt.date, mode: str = "latest",
+                    extra_tags: dict[str, list[str]] | None = None) -> tuple[dict, dict]:
     """返回 (一行记录, 核对明细)。记录里的金额单位都是美元，股数是股。"""
     facts = (cf or {}).get("facts", {})
     gaap = facts.get("us-gaap", {})
@@ -468,13 +484,18 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
     flags: list[str] = []
 
     # 期间型：每个字段单独找最新的12个月
-    ttms: dict[str, TTM | None] = {name: best_ttm(gaap, tags, mode, pit_as_of) for name, tags in FLOW_TAGS.items()}
+    extra_tags = extra_tags or {}
+    ttms: dict[str, TTM | None] = {name: best_ttm(gaap, tags + extra_tags.get(name, []), mode, pit_as_of)
+                                   for name, tags in FLOW_TAGS.items()}
     anchor_candidates = [t.end for k in ("net_income", "revenue") if (t := ttms.get(k)) is not None]
     period_end = max(anchor_candidates) if anchor_candidates else None
     rec["period_end"] = period_end.isoformat() if period_end else None
 
+    sbc_old = None
     for name in ALIGNED_FLOWS:
         t = ttms.get(name)
+        if name == "sbc" and t is not None and period_end is not None and 0 < (period_end - t.end).days <= SBC_OLD_MAX_DAYS:
+            sbc_old = t
         if t is not None and period_end is not None and t.end != period_end:
             # 只有旧期间的数据：不拿来冒充最新一期
             if name in FIELD_CN and name != "op_income":
@@ -496,6 +517,10 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
         rec["op_income_method"] = "税前利润+利息（推算）"
 
     # 自由现金流 = 经营现金流 − 资本开支 − 股权激励
+    if rec.get("sbc_ttm") is None and sbc_old is not None and sbc_old.value > 0:
+        # 很多公司季报里不单独披露股权激励，只在年报里有：用最近一个12个月的数并写明日期，比按0准
+        rec["sbc_ttm"] = sbc_old.value
+        flags.append(f"股权激励用的是截至{sbc_old.end.isoformat()}的12个月数（最新一期没单独披露）")
     if rec.get("cfo_ttm") is not None and rec.get("capex_ttm") is not None:
         sbc = rec.get("sbc_ttm")
         if sbc is None:
@@ -593,7 +618,8 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
     cover = latest(dei, "EntityCommonStockSharesOutstanding")
     bs_shares = latest(gaap, "CommonStockSharesOutstanding")
     imp = implied_shares(gaap, mode, pit_as_of)
-    shares, source, shares_date = pick_shares(cover, bs_shares, diluted, basic, imp, as_of, flags)
+    shares, source, shares_date, split_ref = pick_shares(cover, bs_shares, diluted, basic, imp, as_of, flags)
+    rec["shares_split_ref"] = split_ref.isoformat() if split_ref else None
     rec["shares"], rec["shares_source"] = shares, source
     rec["shares_date"] = shares_date.isoformat() if shares_date else None
     rec["diluted_shares"] = diluted.val if diluted is not None else None

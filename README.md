@@ -33,7 +33,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | companies.csv | 本周成分股名单（多类股票合并成一家公司） |
-| fundamentals.csv | 每家公司最近12个月的财报数字、资产负债表、股数、股价、市值、企业价值 |
+| fundamentals.csv | 每家公司最近12个月的财报数字、资产负债表、股数、市值、企业价值（股价是第三方行情，不写进文件） |
 | health.md / health.json | 数据健康报告：完整率、各字段覆盖、历史深度、有问题的公司 |
 | spot_check.md | 抽查核对表：10家公司的每个数字，附期间、标签和 SEC 原文链接 |
 | rates.json | 10年期美债利率 |
@@ -45,5 +45,5 @@
 
 - 成分股：[datasets/s-and-p-500-companies](https://github.com/datasets/s-and-p-500-companies)（含 SEC 公司编号和 GICS 细分行业）
 - 财报和申报历史：[SEC EDGAR 官方接口](https://www.sec.gov/edgar/sec-api-documentation)
-- 股价：Yahoo 日线（原始行情不写进仓库）
+- 股价：Yahoo 日线。股价只用来算市值和企业价值，原始行情和收盘价都不写进仓库
 - 10年期美债利率：美国财政部官网；取不到再用 FRED 或 Yahoo ^TNX
