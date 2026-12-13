@@ -40,7 +40,7 @@ COLUMNS = [
     "revenue_ttm", "op_income_ttm", "op_income_method", "net_income_ttm", "cfo_ttm", "capex_ttm", "sbc_ttm",
     "fcf_ttm", "da_ttm", "interest_ttm", "cash", "st_investments", "debt", "debt_method", "equity", "goodwill",
     "intangibles", "total_assets", "operating_lease", "shares", "shares_source", "shares_date", "diluted_shares", "eps_check",
-    "price_ticker", "price", "price_date", "price_years", "splits", "market_cap", "ev",
+    "price_ticker", "price_date", "price_years", "splits", "split_adjust", "market_cap", "ev",
     "history_years", "history_points", "revenue_tag",
     "nt_filing_12m", "restatement_12m", "auditor_change_12m", "sic", "sic_description",
     "last_periodic_report_date", "stale_numbers", "implied_shares", "xbrl_added", "flags", "error",
@@ -96,9 +96,23 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
     return rec, detail
 
 
-def finish_record(rec: dict, price_info: dict, as_of: dt.date):
+def finish_record(rec: dict, price_info: dict, as_of: dt.date, splits=None):
+    """补上股价、市值、企业价值。splits 是这只股票的拆股记录（日期 → 倍数）。"""
     rec.update(price_info)
     rec.setdefault("flags", [])
+    # 财报里的股数是财报那天的口径：之后拆过股，要按拆股倍数补上，不然"今天的股价 × 拆股前的股数"会把市值算小
+    rec["split_adjust"] = None
+    ref = rec.get("shares_split_ref")
+    if splits is not None and ref and rec.get("shares") and "Yahoo" not in (rec.get("shares_source") or ""):
+        s = splits[(splits > 0) & (splits.index > pd.Timestamp(ref))]
+        factor = 1.0
+        for v in s.values:
+            factor *= float(v)
+        if abs(factor - 1.0) > 1e-9:
+            rec["shares"] = rec["shares"] * factor
+            rec["split_adjust"] = round(factor, 6)
+            when = "、".join(d.date().isoformat() for d in s.index)
+            rec["flags"].append(f"股数按{when}的拆股调整（乘{factor:g}）")
     last = rec.get("last_periodic_filed") or rec.get("ttm_filed")
     rec["stale"] = (not last) or (as_of - dt.date.fromisoformat(last)).days > STALE_FILING_DAYS
     # 财报数字停在旧期间，而公司已经交了更新的报告：不能拿旧数字冒充最新
@@ -218,7 +232,9 @@ def main() -> int:
                 got += 1
         log.add("Yahoo 备用股数", got == len(no_shares), f"{got}/{len(no_shares)} 家补上")
     for rec in records:
-        finish_record(rec, summarize(prices.get(rec["price_ticker"])), as_of)
+        pdf = prices.get(rec["price_ticker"])
+        finish_record(rec, summarize(pdf), as_of,
+                      splits=pdf["Stock Splits"].fillna(0) if pdf is not None and "Stock Splits" in pdf.columns else None)
 
     tsy, src = fetch_10y(log)
     rate_info = {"value": None, "date": None, "source": None, "start": None}
@@ -234,7 +250,9 @@ def main() -> int:
     sample_dir.mkdir(parents=True, exist_ok=True)
     for rec in records:
         if rec["ticker"] in SPOT_CHECK and rec.get("_history"):
-            pd.DataFrame(rec["_history"]).to_csv(sample_dir / f"{rec['ticker']}.csv", index=False, float_format="%.6g")
+            # 股价是第三方行情，不写进公开仓库；只写算出来的市值和企业价值
+            pd.DataFrame(rec["_history"]).drop(columns=["price"], errors="ignore").to_csv(
+                sample_dir / f"{rec['ticker']}.csv", index=False, float_format="%.6g")
 
     records.sort(key=lambda r: r["ticker"])
     phase_log = read_phase_log()

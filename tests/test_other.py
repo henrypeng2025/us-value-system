@@ -136,3 +136,58 @@ def test_gaps_markdown_lists_tags():
     md = gaps_markdown([{"ticker": "X", "name": "X Co", "tag_gaps": {"capex": ["PaymentsToAcquireOtherProductiveAssets"]}}],
                        dt.date(2026, 12, 12))
     assert "资本开支" in md and "PaymentsToAcquireOtherProductiveAssets" in md
+
+
+def _split_series(pairs):
+    import pandas as pd
+    idx = pd.to_datetime(["2020-01-02"] + [d for d, _ in pairs])
+    return pd.Series([0.0] + [v for _, v in pairs], index=idx)
+
+
+def test_split_after_share_count_date_is_applied():
+    from value.run import finish_record
+    base = {"ticker": "S", "sector": "Information Technology", "shares": 142e6, "shares_source": "封面流通股数",
+            "shares_split_ref": "2026-10-26", "cash": 0.0, "debt": 0.0, "net_income_ttm": 19e9, "flags": [],
+            "period_end": "2026-10-02", "last_periodic_filed": "2026-11-05"}
+    # 封面日期之后1拆8：股数要乘8，市值才对
+    rec = dict(base, flags=[])
+    finish_record(rec, {"price": 85.0, "price_date": "2026-12-11"}, dt.date(2026, 12, 12),
+                  splits=_split_series([("2026-11-20", 8.0)]))
+    assert rec["shares"] == 142e6 * 8 and rec["split_adjust"] == 8.0
+    assert abs(rec["market_cap"] - 85.0 * 142e6 * 8) < 1
+    assert any("拆股调整" in f and "2026-11-20" in f for f in rec["flags"])
+    # 拆股在封面日期之前：财报里已经是拆股后的股数，不能再乘
+    rec = dict(base, flags=[])
+    finish_record(rec, {"price": 85.0, "price_date": "2026-12-11"}, dt.date(2026, 12, 12),
+                  splits=_split_series([("2026-10-01", 8.0)]))
+    assert rec["shares"] == 142e6 and rec["split_adjust"] is None
+    # 并股（10并1）同样处理
+    rec = dict(base, flags=[])
+    finish_record(rec, {"price": 850.0, "price_date": "2026-12-11"}, dt.date(2026, 12, 12),
+                  splits=_split_series([("2026-11-20", 0.1)]))
+    assert abs(rec["shares"] - 142e5) < 1
+    # Yahoo 倒推的股数本来就是最新口径，不调整
+    rec = dict(base, flags=[], shares_source="Yahoo 总市值÷价格（备用）")
+    finish_record(rec, {"price": 85.0, "price_date": "2026-12-11"}, dt.date(2026, 12, 12),
+                  splits=_split_series([("2026-11-20", 8.0)]))
+    assert rec["shares"] == 142e6
+
+
+def test_price_not_written_to_public_csv(tmp_path):
+    from value.run import COLUMNS, write_csv
+    assert "price" not in COLUMNS and "market_cap" in COLUMNS and "split_adjust" in COLUMNS
+    write_csv(tmp_path / "f.csv", [{"ticker": "A", "price": 123.45, "market_cap": 1e10, "flags": []}])
+    text = (tmp_path / "f.csv").read_text(encoding="utf-8")
+    assert "123.45" not in text
+
+
+def test_valuation_ready_report_only():
+    from value.health import valuation_ready
+    ok = {"ticker": "A", "sector": "Industrials", "revenue_ttm": 1e9, "op_income_ttm": 1e8, "cfo_ttm": 1e8,
+          "capex_ttm": 1e7, "sbc_ttm": 1e6, "debt": 0.0, "cash": 1.0, "ev": 1e10, "market_cap": 1e10,
+          "net_income_ttm": 1e8}
+    recs = [ok, dict(ok, ticker="B", capex_ttm=None), dict(ok, ticker="C", sector="Financials", capex_ttm=None),
+            dict(ok, ticker="D", market_cap=5e7 * 1.0, net_income_ttm=1e8)]
+    v = valuation_ready(recs)
+    assert v["companies"] == 3 and v["ready"] == 1
+    assert v["missing_by_field"]["资本开支"] == ["B"] and v["missing_by_field"]["数据异常"] == ["D"]

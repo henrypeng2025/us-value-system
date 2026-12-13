@@ -23,6 +23,31 @@ def is_financial(rec: dict) -> bool:
     return rec.get("sector") == "Financials"
 
 
+# 第二期五项估值（通用方法）要用到的字段。只用来报告，不改"完整"的定义，也不影响第一期过关。
+VALUATION_FIELDS = [("revenue_ttm", "收入"), ("op_income_ttm", "经营利润"), ("cfo_ttm", "经营现金流"),
+                    ("capex_ttm", "资本开支"), ("sbc_ttm", "股权激励"), ("debt", "有息负债"), ("cash", "现金"),
+                    ("ev", "企业价值")]
+GENERAL_METHOD_EXCLUDED = ("Financials", "Real Estate")   # 银行、保险、REITs 第二期用单独指标
+
+
+def valuation_ready(records: list[dict]) -> dict:
+    """用通用方法估值的公司里，估值要用的字段齐不齐。"""
+    general = [r for r in records if r.get("sector") not in GENERAL_METHOD_EXCLUDED]
+    missing_by_field = {cn: [] for _, cn in VALUATION_FIELDS}
+    missing_by_field["数据异常"] = []
+    not_ready = 0
+    for r in general:
+        miss = [cn for k, cn in VALUATION_FIELDS if r.get(k) is None]
+        if anomalies(r):
+            miss.append("数据异常")
+        for cn in miss:
+            missing_by_field[cn].append(r["ticker"])
+        not_ready += bool(miss)
+    n = len(general)
+    return {"companies": n, "ready": n - not_ready, "ratio": round((n - not_ready) / n, 4) if n else 0.0,
+            "missing_by_field": {k: v for k, v in missing_by_field.items() if v}}
+
+
 def check_complete(rec: dict) -> list[str]:
     """返回缺的项目；空列表 = 完整。"""
     missing = [cn for k, cn in REQUIRED_ALL.items() if rec.get(k) is None]
@@ -109,6 +134,7 @@ def build_health(records: list[dict], fetch_log: list[dict], rate_info: dict, ru
         "dual_class": dual_class,
         "short_history": short,
         "phase1_consecutive_passes": consecutive_passes(phase_log),
+        "valuation_ready": valuation_ready(records),
     }
 
 
@@ -138,7 +164,17 @@ def health_markdown(h: dict) -> str:
     lines += ["", "## 字段覆盖", "", "| 字段 | 非金融公司 | 金融公司 |", "| --- | --- | --- |"]
     for c in h["coverage"]:
         lines.append(f"| {c['field']} | {_pct(c['nonfin'], c['nonfin_total'])} | {_pct(c['fin'], c['fin_total'])} |")
-    lines += ["", "金融公司不要求收入和经营现金流，它们的估值在第二期用单独规则。", "",
+    lines += ["", "金融公司不要求收入和经营现金流，它们的估值在第二期用单独规则。"]
+    vr = h.get("valuation_ready")
+    if vr:
+        lines += ["", "## 估值字段齐全率（只报告，不计入过关）", "",
+                  f"第二期用通用方法估值的 {vr['companies']} 家公司（不含金融和房地产）里，"
+                  f"估值要用的字段全部取到的有 {vr['ready']} 家（{vr['ratio']:.1%}）。缺的字段："]
+        for cn, ts in vr["missing_by_field"].items():
+            lines.append(f"- {cn}：{len(ts)} 家（{'、'.join(ts[:60])}{'…' if len(ts) > 60 else ''}）")
+        if not vr["missing_by_field"]:
+            lines.append("- 无。")
+    lines += ["",
               "## 历史深度（能往回算多少年的12个月数据）", ""]
     for k, v in h["history_depth"].items():
         lines.append(f"- {k}：{v} 家")
@@ -202,8 +238,9 @@ def spot_check_markdown(records: list[dict], details: dict, run_date: dt.date) -
             tags = "、".join(x.get("tags") or [])
             lines.append(f"| {cn} | {_money(x['value'])} | {x.get('end', '')} | {how} {tags} | {x.get('filed', '')} |")
         lines.append(f"| 股数 | {_shares(r.get('shares'))} | {r.get('shares_date') or ''} | {r.get('shares_source') or ''} | |")
-        lines.append(f"| 股价 | {r.get('price') if r.get('price') is not None else '未获取'} | {r.get('price_date') or ''} | {r.get('price_ticker')} | |")
-        lines.append(f"| 市值 | {_money(r.get('market_cap'))} | | 股价×股数 | |")
+        lines.append(f"| 股价 | {'已取到（第三方行情，数值不写进仓库）' if r.get('price') is not None else '未获取'} | {r.get('price_date') or ''} | {r.get('price_ticker')} | |")
+        lines.append(f"| 市值 | {_money(r.get('market_cap'))} | | 股价×股数"
+                     + (f"（股数已按拆股乘{r['split_adjust']:g}）" if r.get("split_adjust") else "") + " | |")
         lines.append(f"| 企业价值 | {_money(r.get('ev'))} | | 市值+有息负债−现金−短期投资 | |")
         if r.get("flags"):
             lines.append("")
