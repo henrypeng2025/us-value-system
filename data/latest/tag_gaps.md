@@ -1,4 +1,4 @@
-# 标签缺口 2026-12-12
+# 标签缺口 2026-12-13
 
 下面这些公司缺某个字段。右边是它们近一年在用、名字相近的 SEC 标签，用来判断要不要加进候选标签。
 
@@ -236,7 +236,7 @@
 - 经营现金流：NetCashProvidedByUsedInOperatingActivities
 - 资本开支：PaymentsToAcquirePropertyPlantAndEquipment
 - 股权激励：AllocatedShareBasedCompensationExpense、AllocatedShareBasedCompensationExpenseNetOfTax、EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense、ShareBasedCompensation、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsVestedAndExpectedToVestOutstandingAggregateIntrinsicValue
-- 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-26 10-Q 2026-10-28；NetIncomeLoss 2026-06-28~2026-09-26 10-Q 2026-10-28；RevenueFromContractWithCustomerExcludingAssessedTax 2026-01-01~2026-09-26 10-Q 2026-10-28；RevenueFromContractWithCustomerExcludingAssessedTax 2026-06-28~2026-09-26 10-Q 2026-10-28；NetIncomeLoss 2026-01-01~2026-06-27 10-Q 2026-08-05；NetIncomeLoss 2026-03-29~2026-06-27 10-Q 2026-08-05
+- 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-26 10-Q 2026-10-28；NetIncomeLoss 2026-06-28~2026-09-26 10-Q 2026-10-28；NetIncomeLoss 2026-01-01~2026-06-27 10-Q 2026-08-05；NetIncomeLoss 2026-03-29~2026-06-27 10-Q 2026-08-05；NetIncomeLoss 2025-01-01~2025-09-27 10-Q 2026-10-28；NetIncomeLoss 2025-06-29~2025-09-27 10-Q 2026-10-28
 
 ## HWM Howmet Aerospace
 - 股权激励：AllocatedShareBasedCompensationExpenseNetOfTax、DeferredTaxExpenseFromStockOptionsExercised、EffectiveIncomeTaxRateReconciliationShareBasedCompensationExcessTaxBenefitAmount、EmployeeServiceShareBasedCompensationAllocationOfRecognizedPeriodCostsCapitalizedAmount、EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized、PaymentsRelatedToTaxWithholdingForShareBasedCompensation、ProceedsFromStockOptionsExercised、ShareBasedCompensation、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue、StockIssuedDuringPeriodValueShareBasedCompensation
@@ -291,7 +291,7 @@
 - 股权激励：AllocatedShareBasedCompensationExpense、EmployeeBenefitsAndShareBasedCompensation、EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense、EmployeeServiceShareBasedCompensationTaxBenefitFromExerciseOfStockOptions、ProceedsFromStockOptionsExercised、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue、StockIssuedDuringPeriodValueShareBasedCompensation
 
 ## MNST Monster Beverage
-- 有息负债：DebtInstrumentCarryingAmount、DebtInstrumentUnamortizedDiscountPremiumAndDebtIssuanceCostsNet、LongTermDebt、LongTermDebtCurrent、LongTermDebtNoncurrent、OtherLongTermDebtNoncurrent
+- 有息负债：DebtInstrumentCarryingAmount、DebtInstrumentUnamortizedDiscountPremiumAndDebtIssuanceCostsNet、LongTermDebt、LongTermDebtNoncurrent
 
 ## MO Altria
 - 股权激励：没有相近标签
@@ -408,7 +408,7 @@
 - 收入：ContractWithCustomerLiabilityRevenueRecognized、RevenueFromContractWithCustomerExcludingAssessedTax、RevenueRemainingPerformanceObligation
 - 净利润：NetIncomeLoss、NetIncomeLossAttributableToNoncontrollingInterest、NetIncomeLossAvailableToCommonStockholdersDiluted、NetIncomeLossFromContinuingOperationsAvailableToCommonShareholdersBasic、NetIncomeLossFromContinuingOperationsAvailableToCommonShareholdersDiluted、ProfitLoss
 - 资本开支：PaymentsToAcquirePropertyPlantAndEquipment
-- 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；RevenueFromContractWithCustomerExcludingAssessedTax 2026-01-01~2026-09-30 10-Q 2026-11-09；RevenueFromContractWithCustomerExcludingAssessedTax 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-04；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-04
+- 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-04；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-04；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-05-04；NetIncomeLoss 2025-08-08~2025-12-31 10-K 2026-02-25
 
 ## SO Southern Company
 - 股权激励：StockOptionPlanExpense
@@ -480,7 +480,7 @@
 ## VMRK Vivmark Residential
 - 收入：GainsLossesOnSalesOfInvestmentRealEstate、RevenueFromContractWithCustomerExcludingAssessedTax、Revenues
 - 资本开支：没有相近标签
-- 最近的原始记录：NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；Revenues 2026-07-01~2026-09-30 10-Q 2026-11-09；Revenues 2026-01-01~2026-09-30 10-Q 2026-11-09；RevenueFromContractWithCustomerExcludingAssessedTax 2026-07-01~2026-09-30 10-Q 2026-11-09；RevenueFromContractWithCustomerExcludingAssessedTax 2026-01-01~2026-09-30 10-Q 2026-11-09
+- 最近的原始记录：NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；Revenues 2026-07-01~2026-09-30 10-Q 2026-11-09；Revenues 2026-01-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-07-30；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-07-30
 
 ## VRSN Verisign
 - 有息负债：DebtInstrumentFairValue、DebtInstrumentUnamortizedDiscountPremiumAndDebtIssuanceCostsNet、LineOfCreditFacilityCurrentBorrowingCapacity、SeniorNotes、SeniorNotesCurrent
