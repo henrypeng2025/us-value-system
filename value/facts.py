@@ -22,15 +22,16 @@ QUARTER_DAYS = (80, 100)
 
 # 期间型数字（利润表、现金流量表）：字段 → 候选标签（按优先顺序）
 FLOW_TAGS: dict[str, list[str]] = {
+    # 总收入类标签排在前面；"客户合同收入"只是总收入的一部分（公用事业等还有非合同收入），排在后面
     "revenue": [
         "Revenues",
+        "RegulatedAndUnregulatedOperatingRevenue",
         "RevenueFromContractWithCustomerExcludingAssessedTax",
         "SalesRevenueNet",
         "RevenueFromContractWithCustomerIncludingAssessedTax",
         "SalesRevenueGoodsNet",
         "SalesRevenueServicesNet",
         "RevenuesNetOfInterestExpense",
-        "RegulatedAndUnregulatedOperatingRevenue",
     ],
     "op_income": ["OperatingIncomeLoss"],
     "pretax_income": [
@@ -78,6 +79,10 @@ INSTANT_TAGS: dict[str, list[str]] = {
     "fin_lease_total": ["FinanceLeaseLiability"],
     "fin_lease_noncurrent": ["FinanceLeaseLiabilityNoncurrent"],
     "fin_lease_current": ["FinanceLeaseLiabilityCurrent"],
+    # 经营租赁负债：不算进有息负债，只记下来备查（跟别家数据对照时用）
+    "op_lease_total": ["OperatingLeaseLiability"],
+    "op_lease_noncurrent": ["OperatingLeaseLiabilityNoncurrent"],
+    "op_lease_current": ["OperatingLeaseLiabilityCurrent"],
 }
 DEBT_PARTS = ("ltd_total", "ltd_noncurrent", "ltd_current", "debt_current", "st_borrowings", "notes", "secured")
 
@@ -562,6 +567,18 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
                 rec["finance_lease"] = fl
         rec["debt"], rec["debt_method"] = debt, method
         detail["debt"] = {"value": debt, "end": (used_old or bs_date).isoformat(), "method": method}
+        # 经营租赁负债（备查，不进企业价值）：最新一期没有就用一年内最近一期
+        ol = None
+        for k in ("op_lease_total",):
+            f = instant_at(inst_periods[k], bs_date) or max(
+                (x for e, x in inst_periods[k].items() if 0 <= (bs_date - e).days <= 400), key=lambda x: x.end, default=None)
+            if f is not None:
+                ol = f.val
+        if ol is None:
+            parts_ol = [instant_at(inst_periods[k], bs_date) for k in ("op_lease_noncurrent", "op_lease_current")]
+            if any(parts_ol):
+                ol = sum(p.val for p in parts_ol if p is not None)
+        rec["operating_lease"] = ol
     else:
         rec["debt"], rec["debt_method"] = None, None
     if bs_date is not None and period_end is not None and abs((bs_date - period_end).days) > 5:

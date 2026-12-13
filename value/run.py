@@ -39,7 +39,7 @@ COLUMNS = [
     "period_end", "balance_sheet_date", "last_periodic_form", "last_periodic_filed", "stale",
     "revenue_ttm", "op_income_ttm", "op_income_method", "net_income_ttm", "cfo_ttm", "capex_ttm", "sbc_ttm",
     "fcf_ttm", "da_ttm", "interest_ttm", "cash", "st_investments", "debt", "debt_method", "equity", "goodwill",
-    "intangibles", "total_assets", "shares", "shares_source", "shares_date", "diluted_shares", "eps_check",
+    "intangibles", "total_assets", "operating_lease", "shares", "shares_source", "shares_date", "diluted_shares", "eps_check",
     "price_ticker", "price", "price_date", "price_years", "splits", "market_cap", "ev",
     "history_years", "history_points", "revenue_tag",
     "nt_filing_12m", "restatement_12m", "auditor_change_12m", "sic", "sic_description",
