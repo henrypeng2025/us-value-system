@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-11",
+  "run_date": "2026-12-12",
   "companies": 500,
   "complete": 494,
   "completeness": 0.988,
@@ -33,13 +33,13 @@
     {
       "source": "10年期美债利率（美国财政部）",
       "ok": true,
-      "detail": "2986 天",
-      "last_date": "2026-12-10"
+      "detail": "2987 天",
+      "last_date": "2026-12-11"
     }
   ],
   "rate": {
-    "value": 4.93,
-    "date": "2026-12-10",
+    "value": 4.88,
+    "date": "2026-12-11",
     "source": "美国财政部",
     "start": "2015-01-02"
   },
@@ -633,7 +633,8 @@
       "ticker": "INCY",
       "notes": [
         "资本开支只到2022-12-31，不用旧数据",
-        "有息负债未取到（按0）"
+        "有息负债未取到（按0）",
+        "有息负债可能不全（利息支出对不上）"
       ]
     },
     {
@@ -1081,5 +1082,5 @@
     "HONA",
     "VYLR"
   ],
-  "phase1_consecutive_passes": 0
+  "phase1_consecutive_passes": 1
 }
