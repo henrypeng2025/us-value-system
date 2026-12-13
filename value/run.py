@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from .common import FetchLog, scrub
-from .config import DEBT_RATE_MAX, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
+from .config import DEBT_RATE_MAX, EXTRA_TAGS, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
 from .facts import FLOW_TAGS, extract_company, merge_companyfacts, recent_facts_text, tag_gaps
 from .filings import extract_filings
 from .health import build_health, consecutive_passes, gaps_markdown, health_markdown, history_markdown, spot_check_markdown
@@ -67,10 +67,11 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
             preds = [p for p in preds if p]
             if preds:
                 cf = merge_companyfacts(cf, preds)
-            facts_rec, detail = extract_company(cf, as_of, mode="latest")
+            extra_tags = EXTRA_TAGS.get(company.get("ticker"), {})
+            facts_rec, detail = extract_company(cf, as_of, mode="latest", extra_tags=extra_tags)
             rec.update(facts_rec)
             try:
-                rec["_history"] = history_rows(cf, as_of)
+                rec["_history"] = history_rows(cf, as_of, extra_tags=extra_tags)
             except Exception as e:  # noqa: BLE001
                 rec["_history"] = []
                 rec["flags"].append(f"历史数据整理出错：{type(e).__name__}")

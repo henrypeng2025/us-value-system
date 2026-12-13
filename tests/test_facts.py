@@ -317,3 +317,19 @@ def test_split_reference_date_cover_vs_weighted():
     rec2, _ = extract_company(_company(dei_shares=400.0, diluted=1000.0), D("2025-02-10"))
     # 加权股数：财报发出前已拆股的话公司会重报，所以按申报日算
     assert rec2["shares_source"] == "稀释加权股数" and rec2["shares_split_ref"] == "2025-02-01"
+
+
+def test_extra_tags_only_for_listed_company():
+    cf = _company()
+    g = cf["facts"]["us-gaap"]
+    # 这家公司年报用常规标签、季报换了另一个标签：常规标签算不到最新一期
+    g["PaymentsToAcquirePropertyPlantAndEquipment"]["units"]["USD"] = [
+        fact("2023-10-01", "2024-09-30", 20.0, "2024-11-01", "10-K")]
+    g["PaymentsToAcquireOtherPropertyPlantAndEquipment"] = {"units": {"USD": [
+        fact("2023-10-01", "2023-12-31", 5.0, "2025-02-01"),
+        fact("2024-10-01", "2024-12-31", 6.0, "2025-02-01")]}}
+    rec, _ = extract_company(cf, D("2025-02-10"))
+    assert rec["capex_ttm"] is None          # 不在名单里：不用备用标签
+    rec, detail = extract_company(cf, D("2025-02-10"), extra_tags={"capex": ["PaymentsToAcquireOtherPropertyPlantAndEquipment"]})
+    assert rec["capex_ttm"] == 6.0 + 20.0 - 5.0
+    assert any("资本开支由几个口径可能不同的标签接起来算" in f for f in rec["flags"])

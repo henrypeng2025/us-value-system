@@ -29,6 +29,18 @@ def main(args: list[str]) -> int:
     client = SecClient()
     since = (dt.date.today() - dt.timedelta(days=400)).isoformat()
     for a in args:
+        if "=" in a and ":" not in a:
+            # 形如 CMS=标签1,标签2：把这几个标签2024年以来的全部原始记录列出来
+            t, tags = a.split("=", 1)
+            cik = int(cik_of[t])
+            gaap = (client.companyfacts(cik) or {}).get("facts", {}).get("us-gaap", {})
+            print(f"===== {t} CIK {cik} 原始记录")
+            for tag in tags.split(","):
+                items = [it for u in gaap.get(tag, {}).get("units", {}).values() for it in u if it.get("end", "") >= "2024-01-01"]
+                print(f"  {tag}: {len(items)} 条")
+                for it in sorted(items, key=lambda it: (it.get("end", ""), it.get("start", ""), it.get("filed", ""))):
+                    print(f"    {it.get('start', '')}~{it['end']} {it['val']:,.0f} {it.get('form')} {it.get('filed')}")
+            continue
         t, pat = a.split(":", 1)
         rx = re.compile(pat)
         cik = int(cik_of[t])

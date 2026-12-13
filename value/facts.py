@@ -58,7 +58,9 @@ FLOW_TAGS: dict[str, list[str]] = {
 INSTANT_TAGS: dict[str, list[str]] = {
     "total_assets": ["Assets"],
     "cash": ["CashAndCashEquivalentsAtCarryingValue",
-             "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash"],
+             "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash",
+             # 有终止经营业务的公司季报里只报这个（含少量受限现金）
+             "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations"],
     "st_investments": ["ShortTermInvestments", "MarketableSecuritiesCurrent",
                        "AvailableForSaleSecuritiesDebtSecuritiesCurrent"],
     "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
@@ -470,7 +472,8 @@ def recent_facts_text(cf: dict, tags: list[str], n: int = 6) -> str:
     return "；".join(f"{f.tag} {f.start}~{f.end} {f.form} {f.filed}" for f in rows[:n])
 
 
-def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dict, dict]:
+def extract_company(cf: dict, as_of: dt.date, mode: str = "latest",
+                    extra_tags: dict[str, list[str]] | None = None) -> tuple[dict, dict]:
     """返回 (一行记录, 核对明细)。记录里的金额单位都是美元，股数是股。"""
     facts = (cf or {}).get("facts", {})
     gaap = facts.get("us-gaap", {})
@@ -481,7 +484,9 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest") -> tuple[dic
     flags: list[str] = []
 
     # 期间型：每个字段单独找最新的12个月
-    ttms: dict[str, TTM | None] = {name: best_ttm(gaap, tags, mode, pit_as_of) for name, tags in FLOW_TAGS.items()}
+    extra_tags = extra_tags or {}
+    ttms: dict[str, TTM | None] = {name: best_ttm(gaap, tags + extra_tags.get(name, []), mode, pit_as_of)
+                                   for name, tags in FLOW_TAGS.items()}
     anchor_candidates = [t.end for k in ("net_income", "revenue") if (t := ttms.get(k)) is not None]
     period_end = max(anchor_candidates) if anchor_candidates else None
     rec["period_end"] = period_end.isoformat() if period_end else None
