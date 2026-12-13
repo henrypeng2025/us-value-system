@@ -53,7 +53,7 @@
     },
     {
       "field": "经营利润（12个月）",
-      "nonfin": 411,
+      "nonfin": 413,
       "nonfin_total": 423,
       "fin": 72,
       "fin_total": 77
@@ -74,7 +74,7 @@
     },
     {
       "field": "资本开支（12个月）",
-      "nonfin": 378,
+      "nonfin": 387,
       "nonfin_total": 423,
       "fin": 50,
       "fin_total": 77
@@ -88,14 +88,14 @@
     },
     {
       "field": "自由现金流（12个月）",
-      "nonfin": 378,
+      "nonfin": 387,
       "nonfin_total": 423,
       "fin": 50,
       "fin_total": 77
     },
     {
       "field": "现金",
-      "nonfin": 421,
+      "nonfin": 423,
       "nonfin_total": 423,
       "fin": 77,
       "fin_total": 77
@@ -137,7 +137,7 @@
     },
     {
       "field": "企业价值",
-      "nonfin": 421,
+      "nonfin": 423,
       "nonfin_total": 423,
       "fin": 77,
       "fin_total": 77
@@ -278,7 +278,7 @@
     {
       "ticker": "BAX",
       "notes": [
-        "资本开支只到2025-12-31，不用旧数据",
+        "资本开支由几个口径可能不同的标签接起来算（PaymentsToAcquireOtherProductiveAssets、PaymentsToAcquireProductiveAssets）",
         "有息负债可能不全（利息支出对不上）"
       ]
     },
@@ -437,7 +437,6 @@
     {
       "ticker": "ED",
       "notes": [
-        "资本开支只到2022-12-31，不用旧数据",
         "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
         "有息负债可能不全（利息支出对不上）"
       ]
@@ -639,7 +638,6 @@
     {
       "ticker": "INCY",
       "notes": [
-        "资本开支只到2022-12-31，不用旧数据",
         "有息负债未取到（按0）"
       ]
     },
@@ -685,6 +683,12 @@
       "notes": [
         "有息负债用的是2025-11-30的数",
         "资产负债表日2026-05-31与利润表期末2026-08-31不一致"
+      ]
+    },
+    {
+      "ticker": "LNT",
+      "notes": [
+        "资本开支由几个口径可能不同的标签接起来算（PaymentsToAcquireOtherPropertyPlantAndEquipment、PaymentsToAcquirePropertyPlantAndEquipment）"
       ]
     },
     {
@@ -903,12 +907,6 @@
       ]
     },
     {
-      "ticker": "RL",
-      "notes": [
-        "资本开支只到2025-12-27，不用旧数据"
-      ]
-    },
-    {
       "ticker": "ROP",
       "notes": [
         "资本开支只到2019-09-30，不用旧数据"
@@ -1083,13 +1081,13 @@
     {
       "ticker": "VZ",
       "notes": [
-        "资本开支只到2019-09-30，不用旧数据"
+        "股权激励未报告，按0"
       ]
     },
     {
       "ticker": "WEC",
       "notes": [
-        "资本开支只到2019-12-31，不用旧数据",
+        "资本开支由几个口径可能不同的标签接起来算（PaymentsToAcquireOtherPropertyPlantAndEquipment、PaymentsToAcquirePropertyPlantAndEquipment）",
         "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
       ]
     },
@@ -1138,8 +1136,8 @@
   "phase1_consecutive_passes": 1,
   "valuation_ready": {
     "companies": 393,
-    "ready": 340,
-    "ratio": 0.8651,
+    "ready": 352,
+    "ratio": 0.8957,
     "missing_by_field": {
       "收入": [
         "APA",
@@ -1150,8 +1148,6 @@
       "经营利润": [
         "CASY",
         "HONA",
-        "NVR",
-        "PHM",
         "PSX",
         "SKYD",
         "VYLR"
@@ -1163,25 +1159,18 @@
       ],
       "资本开支": [
         "ABNB",
-        "ADP",
         "APP",
-        "BAX",
         "CI",
         "CMS",
         "COP",
         "D",
         "DAL",
         "DTE",
-        "ED",
         "FCX",
         "FERG",
         "HONA",
-        "INCY",
-        "LLY",
-        "LNT",
         "NEE",
         "PSX",
-        "RL",
         "ROP",
         "SKYD",
         "TKO",
@@ -1190,9 +1179,7 @@
         "URI",
         "VEEV",
         "VLO",
-        "VYLR",
-        "VZ",
-        "WEC"
+        "VYLR"
       ],
       "股权激励": [
         "BE",
@@ -1217,14 +1204,6 @@
         "VYLR",
         "VZ",
         "XOM"
-      ],
-      "现金": [
-        "PCAR",
-        "TT"
-      ],
-      "企业价值": [
-        "PCAR",
-        "TT"
       ]
     }
   }

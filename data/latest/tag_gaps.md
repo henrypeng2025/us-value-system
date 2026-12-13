@@ -5,9 +5,6 @@
 ## ABNB Airbnb
 - 资本开支：没有相近标签
 
-## ADP Automatic Data Processing
-- 资本开支：PaymentsToAcquireOtherPropertyPlantAndEquipment
-
 ## AFL Aflac
 - 股权激励：EmployeeServiceShareBasedCompensationTaxBenefitFromExerciseOfStockOptions、ProceedsFromStockOptionsExercised、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue、StockIssuedDuringPeriodValueShareBasedCompensation、StockIssuedDuringPeriodValueStockOptionsExercised
 
@@ -31,7 +28,6 @@
 - 资本开支：没有相近标签
 
 ## BAX Baxter International
-- 资本开支：PaymentsToAcquireOtherProductiveAssets、PaymentsToAcquireProductiveAssets
 - 有息负债：DebtInstrumentCarryingAmount、LongTermDebt、LongTermDebtAndCapitalLeaseObligations、LongTermDebtAndCapitalLeaseObligationsCurrent、ShortTermBorrowings
 
 ## BE Bloom Energy
@@ -114,7 +110,6 @@
 - 有息负债：ConvertibleLongTermNotesPayable、ConvertibleNotesPayableCurrent、DebtConversionConvertedInstrumentAmount1、LineOfCreditFacilityRemainingBorrowingCapacity
 
 ## ED Consolidated Edison
-- 资本开支：PaymentsForConstructionInProcess
 - 有息负债：CapitalizationLongtermDebtAndEquity、DebtInstrumentUnamortizedDiscount、LiabilitiesOtherThanLongtermDebtNoncurrent、LoansPayableCurrent、LoansPayableToBankCurrent、LongTermDebt、LongTermDebtCurrent、LongTermDebtFairValue、LongTermDebtNoncurrent、NotesPayableCurrent、OtherLongTermDebtCurrent、UnamortizedDebtIssuanceExpense
 
 ## EME Emcor
@@ -187,7 +182,6 @@
 - 有息负债：LongTermNotesPayable、NotesPayableCurrent
 
 ## INCY Incyte
-- 资本开支：PaymentsToAcquireOtherProductiveAssets、PaymentsToAcquirePropertyPlantAndEquipment
 - 有息负债：没有相近标签
 
 ## INVH Invitation Homes
@@ -204,12 +198,6 @@
 
 ## KMI Kinder Morgan
 - 股权激励：AdjustmentsToAdditionalPaidInCapitalShareBasedCompensationRestrictedStockUnitsRequisiteServicePeriodRecognition
-
-## LLY Lilly (Eli)
-- 资本开支：PaymentsToAcquireOtherPropertyPlantAndEquipment
-
-## LNT Alliant Energy
-- 资本开支：PaymentsToAcquireOtherProductiveAssets、PaymentsToAcquireOtherPropertyPlantAndEquipment、PaymentsToAcquirePropertyPlantAndEquipment
 
 ## LULU Lululemon Athletica
 - 有息负债：LineOfCredit、OtherBorrowings、ShortTermBorrowings
@@ -279,9 +267,6 @@
 
 ## RF Regions Financial Corporation
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-11-09
-
-## RL Ralph Lauren Corporation
-- 资本开支：PaymentsToAcquireMachineryAndEquipment、PaymentsToAcquireProductiveAssets
 
 ## ROP Roper Technologies
 - 资本开支：PaymentsToAcquireOtherProductiveAssets、PaymentsToDevelopSoftware
@@ -366,11 +351,7 @@
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-12；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-12；Revenues 2026-01-01~2026-09-30 10-Q 2026-11-12；Revenues 2026-07-01~2026-09-30 10-Q 2026-11-12；NetIncomeLoss 2025-01-01~2025-09-30 10-Q 2026-11-12；NetIncomeLoss 2025-07-01~2025-09-30 10-Q 2026-11-12
 
 ## VZ Verizon
-- 资本开支：PaymentsToAcquireOtherProductiveAssets
 - 股权激励：EmployeeBenefitsAndShareBasedCompensationNoncash、ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsShareBasedLiabilitiesPaid
-
-## WEC WEC Energy Group
-- 资本开支：PaymentsToAcquireOtherPropertyPlantAndEquipment、PaymentsToAcquirePropertyPlantAndEquipment
 
 ## WSM Williams-Sonoma, Inc.
 - 有息负债：没有相近标签
