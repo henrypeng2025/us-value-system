@@ -188,8 +188,6 @@
 
 留意：股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）
 
-留意：股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）
-
 ## CAT Caterpillar Inc.
 
 最近一期：2026-09-30；最近定期报告：10-Q 2026-11-04；[SEC 申报列表](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=18230&type=10-&dateb=&owner=include&count=40)
