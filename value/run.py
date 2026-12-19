@@ -97,6 +97,18 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
     return rec, detail
 
 
+def _clean_ratio(v: float) -> bool:
+    """拆股比例是不是整齐的小整数比（包括并股）：p/q，p、q 都不超过 20，且较小的那个不超过 4。"""
+    if v <= 0:
+        return False
+    r = v if v >= 1 else 1 / v
+    for q in range(1, 5):
+        p = round(r * q)
+        if 1 <= p <= 20 * q and p != q and abs(r - p / q) <= 0.005 * r:
+            return True
+    return False
+
+
 def finish_record(rec: dict, price_info: dict, as_of: dt.date, splits=None):
     """补上股价、市值、企业价值。splits 是这只股票的拆股记录（日期 → 倍数）。"""
     rec.update(price_info)
@@ -106,6 +118,13 @@ def finish_record(rec: dict, price_info: dict, as_of: dt.date, splits=None):
     ref = rec.get("shares_split_ref")
     if splits is not None and ref and rec.get("shares") and "Yahoo" not in (rec.get("shares_source") or ""):
         s = splits[(splits > 0) & (splits.index > pd.Timestamp(ref))]
+        # 只认整齐的拆股比例（2拆1、3拆2、1并10 这类）。Yahoo 会把分拆子公司后的价格调整也记成"拆股"，
+        # 比例是 1.118 这种零碎数（IP 2026-12-07 分拆欧洲业务），那不是股数变化，不能乘。
+        odd = s[[not _clean_ratio(float(v)) for v in s.values]]
+        s = s[[_clean_ratio(float(v)) for v in s.values]]
+        for d, v in odd.items():
+            rec["flags"].append(f"{d.date().isoformat()} 的股价调整比例 {float(v):g} 不像拆股（多半是分拆子公司），股数没有调整；"
+                                "财务数字可能还含已分出去的业务")
         factor = 1.0
         for v in s.values:
             factor *= float(v)

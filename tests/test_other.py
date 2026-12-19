@@ -191,3 +191,16 @@ def test_valuation_ready_report_only():
     v = valuation_ready(recs)
     assert v["companies"] == 3 and v["ready"] == 1
     assert v["missing_by_field"]["资本开支"] == ["B"] and v["missing_by_field"]["数据异常"] == ["D"]
+
+
+def test_spinoff_price_adjustment_is_not_a_split():
+    from value.run import finish_record, _clean_ratio
+    assert _clean_ratio(2.0) and _clean_ratio(1.5) and _clean_ratio(0.1) and _clean_ratio(8.0) and _clean_ratio(1.25)
+    assert not _clean_ratio(1.118) and not _clean_ratio(1.03) and not _clean_ratio(0.97)
+    rec = {"ticker": "IP", "sector": "Materials", "shares": 529.6e6, "shares_source": "封面流通股数",
+           "shares_split_ref": "2026-10-30", "cash": 0.0, "debt": 0.0, "net_income_ttm": -3e9, "flags": [],
+           "period_end": "2026-09-30", "last_periodic_filed": "2026-11-05"}
+    finish_record(rec, {"price": 29.0, "price_date": "2026-12-18"}, dt.date(2026, 12, 19),
+                  splits=_split_series([("2026-12-07", 1.118)]))
+    assert rec["shares"] == 529.6e6 and rec["split_adjust"] is None
+    assert any("不像拆股" in f for f in rec["flags"])
