@@ -1,4 +1,4 @@
-# 标签缺口 2026-12-13
+# 标签缺口 2026-12-19
 
 下面这些公司缺某个字段。右边是它们近一年在用、名字相近的 SEC 标签，用来判断要不要加进候选标签。
 
@@ -273,7 +273,7 @@
 
 ## SKYD Skydance
 - 收入：ContractWithCustomerLiabilityRevenueRecognized、RevenueFromContractWithCustomerExcludingAssessedTax、RevenueRemainingPerformanceObligation
-- 净利润：NetIncomeLoss、NetIncomeLossAttributableToNoncontrollingInterest、NetIncomeLossAvailableToCommonStockholdersDiluted、NetIncomeLossFromContinuingOperationsAvailableToCommonShareholdersBasic、NetIncomeLossFromContinuingOperationsAvailableToCommonShareholdersDiluted、ProfitLoss
+- 净利润：NetIncomeLoss、NetIncomeLossAttributableToNoncontrollingInterest、NetIncomeLossAvailableToCommonStockholdersDiluted、NetIncomeLossFromContinuingOperationsAvailableToCommonShareholdersDiluted、ProfitLoss
 - 资本开支：PaymentsToAcquirePropertyPlantAndEquipment
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-04；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-04；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-05-04；NetIncomeLoss 2025-08-08~2025-12-31 10-K 2026-02-25
 

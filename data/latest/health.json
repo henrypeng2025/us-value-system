@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-13",
+  "run_date": "2026-12-19",
   "companies": 500,
   "complete": 494,
   "completeness": 0.988,
@@ -22,7 +22,7 @@
       "source": "Yahoo 股价",
       "ok": true,
       "detail": "500/500 成功",
-      "last_date": "2026-12-11"
+      "last_date": "2026-12-18"
     },
     {
       "source": "Yahoo 备用股数",
@@ -33,13 +33,13 @@
     {
       "source": "10年期美债利率（美国财政部）",
       "ok": true,
-      "detail": "2987 天",
-      "last_date": "2026-12-11"
+      "detail": "2992 天",
+      "last_date": "2026-12-18"
     }
   ],
   "rate": {
-    "value": 4.88,
-    "date": "2026-12-11",
+    "value": 4.98,
+    "date": "2026-12-18",
     "source": "美国财政部",
     "start": "2015-01-02"
   },
@@ -650,7 +650,8 @@
     {
       "ticker": "IP",
       "notes": [
-        "股权激励未报告，按0"
+        "股权激励未报告，按0",
+        "股数按2026-12-07的拆股调整（乘1.118）"
       ]
     },
     {
@@ -804,7 +805,7 @@
     {
       "ticker": "ORCL",
       "notes": [
-        "有息负债用的是2026-05-31的数"
+        "有息负债可能不全（利息支出对不上）"
       ]
     },
     {
@@ -1133,7 +1134,7 @@
     "HONA",
     "VYLR"
   ],
-  "phase1_consecutive_passes": 1,
+  "phase1_consecutive_passes": 2,
   "valuation_ready": {
     "companies": 393,
     "ready": 352,
