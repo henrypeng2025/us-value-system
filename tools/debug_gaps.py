@@ -1,6 +1,7 @@
 """调试：缺资本开支或股权激励的公司，实际用的是哪些标签。只在测试分支运行。
 
-用法：python tools/debug_gaps.py capex:ABNB,CI,... sbc:XOM,SO,...
+用法：python tools/debug_gaps.py capex:ABNB,CI,... sbc:XOM,SO,... dims:CMS,FCX,...
+dims：在最近一份 10-K 和两份 10-Q 原文里，列出名字像资本开支的全部数字，包括带维度的（写出维度）。
 对每家公司：
 1) companyfacts 里名字相关、近500天有申报的 us-gaap 标签，各列最近几条；
 2) 最近一份 10-K 和最近两份 10-Q 的 XBRL 原文里，名字相关的全部标签（含公司自定义标签），
@@ -89,6 +90,67 @@ def instance_lines(client: SecClient, cik: int, accn: str, form: str, filed: str
     return out
 
 
+XBRLI = "http://www.xbrl.org/2003/instance"
+XBRLDI = "http://xbrl.org/2006/xbrldi"
+CAPEX_WIDE = re.compile(r"Capital|Expenditure|Additions|Construction|PaymentsTo|PaymentsFor|PurchaseOf|PurchasesOf"
+                        r"|PropertyPlant|Equipment|Software|ProductiveAssets|Turnaround", re.I)
+CAPEX_SKIP = re.compile(r"Dividend|Repurchase|Treasury|IncomeTax|DeferredTax|Securities|Investments?$|Business"
+                        r"|Restructuring|Legal|Pension|Tier1|PaidInCapital|WorkingCapital|Amortization|Depreciation"
+                        r"|Impairment|GainLoss|Accumulated|Lease(Liabilit|Obligation)", re.I)
+
+
+def dims_lines(client: SecClient, cik: int, accn: str, form: str, filed: str) -> list[str]:
+    import xml.etree.ElementTree as ET
+    folder = accn.replace("-", "")
+    base = ARCHIVE.format(cik=int(cik), folder=folder)
+    idx = client.get_json(base + "index.json")
+    names = [i.get("name", "") for i in ((idx or {}).get("directory") or {}).get("item", [])]
+    inst = pick_instance(names)
+    data = client.get_bytes(base + inst) if inst else None
+    if not data:
+        return [f"  [{form} {filed}] 原文没拿到"]
+    root = ET.fromstring(data)
+    ctx = {}
+    for c in root.iter(f"{{{XBRLI}}}context"):
+        per = c.find(f"{{{XBRLI}}}period")
+        s, e = per.find(f"{{{XBRLI}}}startDate"), per.find(f"{{{XBRLI}}}endDate")
+        if s is None or e is None:
+            continue
+        dims = []
+        for holder in (c.find(f"{{{XBRLI}}}entity"), c):
+            seg = holder.find(f"{{{XBRLI}}}segment") if holder is not None else None
+            scen = holder.find(f"{{{XBRLI}}}scenario") if holder is not None else None
+            for box in (seg, scen):
+                if box is None:
+                    continue
+                for m in box:
+                    dims.append(f"{m.get('dimension', '').split(':')[-1]}={(m.text or '').split(':')[-1]}")
+        ctx[c.get("id")] = (s.text, e.text, ";".join(dims))
+    rows = []
+    for el in root:
+        if not isinstance(el.tag, str) or not el.tag.startswith("{"):
+            continue
+        ns, local = el.tag[1:].split("}", 1)
+        if not CAPEX_WIDE.search(local) or CAPEX_SKIP.search(local):
+            continue
+        c = ctx.get(el.get("contextRef"))
+        if not c or c[1] < "2025-01-01" or el.text is None:
+            continue
+        try:
+            v = float(el.text.strip())
+        except ValueError:
+            continue
+        taxo = "us-gaap" if "fasb.org" in ns else "custom"
+        rows.append((local, c[2], c[0], c[1], v, taxo))
+    rows = sorted(set(rows), key=lambda r: (r[0], r[1], r[3], r[2]))
+    out = [f"  [{form} {filed} 原文，含维度] {len(rows)} 条"]
+    for local, dims, s, e, v, taxo in rows[:70]:
+        out.append(f"      {taxo}:{local} [{dims or '无维度'}] {s}~{e} {fmt(v)}")
+    if len(rows) > 70:
+        out.append(f"      ……还有 {len(rows) - 70} 条")
+    return out
+
+
 def recent_periodic(sub: dict | None) -> list[tuple[str, str, str]]:
     recent = ((sub or {}).get("filings") or {}).get("recent") or {}
     forms, accns, dates = recent.get("form") or [], recent.get("accessionNumber") or [], recent.get("filingDate") or []
@@ -105,6 +167,18 @@ def main(args: list[str]) -> int:
     since = (dt.date.today() - dt.timedelta(days=500)).isoformat()
     for a in args:
         field, tickers = a.split(":", 1)
+        if field == "dims":
+            for t in tickers.split(","):
+                cik = int(cik_of[t])
+                print(f"===== dims {t} CIK {cik}")
+                try:
+                    for accn, form, filed in recent_periodic(client.submissions(cik)):
+                        for line in dims_lines(client, cik, accn, form, filed):
+                            print(line)
+                except Exception as e:
+                    print(f"  出错：{type(e).__name__} {str(e)[:200]}")
+                sys.stdout.flush()
+            continue
         pat = PATTERNS[field]
         for t in tickers.split(","):
             if t not in cik_of:
