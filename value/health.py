@@ -37,7 +37,8 @@ def valuation_ready(records: list[dict]) -> dict:
     missing_by_field["数据异常"] = []
     not_ready = 0
     for r in general:
-        miss = [cn for k, cn in VALUATION_FIELDS if r.get(k) is None]
+        miss = [cn for k, cn in VALUATION_FIELDS if r.get(k) is None
+                and not (k == "sbc_ttm" and r.get("sbc_not_disclosed"))]   # 逐家查过确实没披露的不算缺
         if anomalies(r):
             miss.append("数据异常")
         for cn in miss:

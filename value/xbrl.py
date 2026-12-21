@@ -77,14 +77,34 @@ def _unit_name(u: ET.Element) -> str | None:
     return None
 
 
-def parse_instance(data: bytes, form: str, filed: str, accn: str, keep_all: bool = False) -> dict:
-    """把一份 XBRL 原文变成跟 companyfacts 一样的结构，只留不带维度的数字。"""
+def parse_instance(data: bytes, form: str, filed: str, accn: str, keep_all: bool = False,
+                   keep_dims: bool = False) -> dict:
+    """把一份 XBRL 原文变成跟 companyfacts 一样的结构，只留不带维度的数字。
+
+    keep_dims：同时留下带维度的数字，放在 "dims" 下，名字写成 标签[维度=成员;…]（只给逐家核对过的公司用）。
+    """
     root = ET.fromstring(data)
     contexts: dict[str, tuple[str | None, str]] = {}
+    dims_of: dict[str, str] = {}
     for ctx in root.iter(f"{{{XBRLI}}}context"):
         ent = ctx.find(f"{{{XBRLI}}}entity")
-        if ent is None or ent.find(f"{{{XBRLI}}}segment") is not None or ctx.find(f"{{{XBRLI}}}scenario") is not None:
+        if ent is None:
             continue
+        seg, scen = ent.find(f"{{{XBRLI}}}segment"), ctx.find(f"{{{XBRLI}}}scenario")
+        if seg is not None or scen is not None:
+            if not keep_dims:
+                continue
+            members, typed = [], False
+            for box in (seg, scen):
+                for m in (box if box is not None else []):
+                    dim = (m.get("dimension") or "").split(":")[-1]
+                    mem = (m.text or "").strip().split(":")[-1]
+                    if not dim or not mem:
+                        typed = True
+                    members.append(f"{dim}={mem}")
+            if typed or not members:
+                continue
+            dims_of[ctx.get("id")] = ";".join(sorted(members))
         per = ctx.find(f"{{{XBRLI}}}period")
         if per is None:
             continue
@@ -115,6 +135,8 @@ def parse_instance(data: bytes, form: str, filed: str, accn: str, keep_all: bool
         cref = el.get("contextRef")
         if cref not in contexts or el.get(XSI_NIL) == "true" or el.text is None:
             continue
+        if cref in dims_of:
+            taxo, local = "dims", f"{local}[{dims_of[cref]}]"
         unit = units.get(el.get("unitRef"))
         if unit is None:
             continue
