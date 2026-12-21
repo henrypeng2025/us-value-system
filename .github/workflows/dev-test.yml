@@ -38,7 +38,7 @@ jobs:
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: |
-          python tools/debug_tags.py "CMS=PaymentsToAcquirePropertyPlantAndEquipment" "FCX=PaymentsToAcquireProductiveAssets" "CASY=IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,InterestExpense,OperatingIncomeLoss" "PSX=OperatingIncomeLoss,IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest" "XOM=ShareBasedCompensation,AllocatedShareBasedCompensationExpense" "SO=ShareBasedCompensation,AllocatedShareBasedCompensationExpense" > data/logs/debug_tags.txt 2>&1 || true
+          python tools/debug_gaps.py "capex:ABNB,APP,CI,CMS,COP,D,DAL,DTE,FCX,NEE,PSX,ROP,TKO,TPL,TWLO,URI,VEEV,VLO" "sbc:BE,CMS,CNP,CVX,DTE,EME,ETN,ETR,EXC,FE,HAL,IP,KMI,MO,PM,SO,TDY,VZ,XOM" > data/logs/debug_gaps.txt 2>&1 || true
       - name: Privacy check and commit to dev
         if: always()
         run: |
