@@ -54,8 +54,51 @@ EXTRA_TAGS: dict[str, dict[str, list[str]]] = {
     "BAX": {"capex": ["PaymentsToAcquireOtherProductiveAssets"]},            # 季报用这个，年报用常规标签
     "RL": {"capex": ["PaymentsToAcquireMachineryAndEquipment"]},             # 年报用这个，季报用常规标签
     "ED": {"capex": ["PaymentsForConstructionInProcess"]},
+    "VEEV": {"capex": ["PaymentsForSoftware"]},                               # 只有这一行（2026-12-22 核对）
+    "SO": {"sbc": ["StockOptionPlanExpense"]},                                # 这家用它报全部股权激励
+    "TDY": {"sbc": ["StockOptionPlanExpense"]},                               # 同上；年报只用这个标签
+    "FE": {"sbc": ["SharebasedCompensationArrangementBySharebasedPaymentAwardCompensationCost1"]},   # 只在年报附注里
     "NVR": {"pretax_income": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic"]},   # 只在美国经营
     "PHM": {"pretax_income": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic"]},   # 只在美国经营
+}
+
+# 资本开支、股权激励不用标准标签（或分成几行报）的公司：逐家看过最近一份年报和两份季报原文后才加（2026-12-22）。
+# 每个字段是几行相加；每行可以写几个备选名字，按顺序用第一个有数的。名字带 [维度=成员] 的是带维度的数字。
+CUSTOM_FLOW_TAGS: dict[str, dict[str, list[list[str]]]] = {
+    # 资本开支
+    "CI": {"capex": [["PaymentsForProceedsFromPropertyPlantAndEquipment"]]},          # 购买固定资产净额（扣了出售所得）
+    "CMS": {"capex": [["PaymentsToAcquirePropertyPlantAndEquipment",                   # 季报不带维度
+                       "PaymentsToAcquirePropertyPlantAndEquipment[PropertyPlantAndEquipmentByTypeAxis=OngoingCapitalExpendituresMember]"]]},
+    "COP": {"capex": [["PaymentToAcquireProductiveAssetsAndInvestments"]]},           # 资本开支和投资（含少量投资）
+    "D": {"capex": [["PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel"]]},
+    "DAL": {"capex": [["PaymentsForFlightEquipment"], ["PaymentsToAcquireOtherProductiveAssets"]]},   # 飞机 + 地面设备
+    "DTE": {"capex": [["PlantAndEquipmentExpendituresUtility"], ["PlantAndEquipmentExpendituresNonUtility"]],
+            "sbc": [["AllocatedShareBasedCompensationExpenseEquityAndLiability"]]},   # 只在年报附注里
+    "FCX": {"capex": [["PaymentsToAcquireProductiveAssets",
+                       "SegmentExpenditureAdditionToLongLivedAssets"]]},               # 2026年季报只按矿区报，分部报告总数等于各矿区之和
+    "NEE": {"capex": [["CapitalExpendituresOfFPL"], ["CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases"]]},
+    "PSX": {"capex": [["CapitalExpendituresAndInvestments"]]},
+    "ROP": {"capex": [["PaymentsToAcquireOtherProductiveAssets"], ["PaymentsToDevelopSoftware"]]},   # 设备 + 软件开发
+    "TKO": {"capex": [["PaymentsToAcquirePropertyPlantAndEquipmentAndOther"]]},
+    "TPL": {"capex": [["PaymentsToAcquireEquipmentAndOtherAcquisitionOfRealEstate"]]},
+    "TWLO": {"capex": [["PaymentsToAcquireOtherProductiveAssets"], ["PaymentsToDevelopSoftware"]]},  # 设备 + 软件开发
+    "URI": {"capex": [["PaymentsToAcquirePropertySubjectToOrAvailableForOperatingLease"],             # 租赁设备
+                      ["PaymentsToAcquirePropertyPlantAndEquipmentAndIntangibleAssets"]]},            # 自用设备
+    "VLO": {"capex": [["SegmentExpenditureAdditionToLongLivedAssets"]]},              # 含检修和催化剂支出、合并的特殊目的实体
+    # 股权激励
+    "BE": {"sbc": [["SharebasedCompensationAndIssuanceOfStockAndWarrantsForServicesOrClaims"]]},
+    "CVX": {"sbc": [["StockOptionPlanExpense"],
+                    ["CompensationExpenseForStockAppreciationRightsRestrictedStockPerformanceUnitsAndRestrictedStockUnits"]]},
+    "EME": {"sbc": [["Noncashsharebasedcompensationexpense", "Noncashsharebasedcompensation"]]},   # 季报和年报名字不一样
+    "XOM": {"sbc": [["AmortizationOfStockBasedAwards"]]},
+}
+
+# 逐家查过、财报里确实没有单独列出的（2026-12-22）：按0算，并标出来；估值字段齐全率里不算缺。
+# 资本开支：现金流量表里没有单独一行，只有很小的"其他投资活动"。
+# 股权激励：没有单独披露费用金额（有的只有"发给员工的股票价值"或"员工福利和股权激励"合计，都不是这个数，不拿来凑）。
+NOT_DISCLOSED: dict[str, list[str]] = {
+    "capex": ["ABNB", "APP"],
+    "sbc": ["CMS", "CNP", "ETN", "ETR", "EXC", "HAL", "IP", "KMI", "MO", "PM", "VZ"],
 }
 
 SPOT_CHECK = ["AAPL", "MSFT", "NVDA", "JPM", "XOM", "KO", "BRK-B", "O", "NEE", "CAT"]

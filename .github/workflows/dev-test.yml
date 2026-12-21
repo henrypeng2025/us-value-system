@@ -38,7 +38,7 @@ jobs:
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: |
-          python tools/debug_gaps.py "dims:ABNB,APP,CI,CMS,FCX,VLO" "sbc:TDY,XOM" > data/logs/debug_gaps2.txt 2>&1 || true
+          python tools/debug_gaps.py "dims:CMS" > data/logs/debug_gaps2.txt 2>&1 || true
       - name: Privacy check and commit to dev
         if: always()
         run: |

@@ -20,7 +20,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from .common import FetchLog, scrub
-from .config import DEBT_RATE_MAX, EXTRA_TAGS, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
+from .custom_tags import apply_custom, describe, fetch_instances, needs_filings, recent_filings
+from .config import CUSTOM_FLOW_TAGS, DEBT_RATE_MAX, EXTRA_TAGS, NOT_DISCLOSED, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
 from .facts import FLOW_TAGS, extract_company, merge_companyfacts, recent_facts_text, tag_gaps
 from .filings import extract_filings
 from .health import build_health, consecutive_passes, gaps_markdown, health_markdown, history_markdown, spot_check_markdown
@@ -67,9 +68,29 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
             preds = [p for p in preds if p]
             if preds:
                 cf = merge_companyfacts(cf, preds)
-            extra_tags = EXTRA_TAGS.get(company.get("ticker"), {})
+            ticker = company.get("ticker")
+            extra_tags = {k: list(v) for k, v in EXTRA_TAGS.get(ticker, {}).items()}
+            spec = CUSTOM_FLOW_TAGS.get(ticker)
+            custom_notes: list[str] = []
+            if spec:
+                # 逐家核对过的标签（含公司自定义标签、几行相加）：需要时读最近一份年报和两份季报原文
+                sources: list[dict] = []
+                if needs_filings(cf, spec):
+                    cik = int(company["cik"])
+                    subs = [(cik, sub)] + [(c, client.submissions(c)) for c in PREDECESSOR_CIKS.get(cik, [])]
+                    sources, custom_notes = fetch_instances(client, recent_filings(subs))
+                for field, tags in apply_custom(cf, sources, spec).items():
+                    extra_tags[field] = tags + extra_tags.get(field, [])
             facts_rec, detail = extract_company(cf, as_of, mode="latest", extra_tags=extra_tags)
             rec.update(facts_rec)
+            for field in (spec or {}):
+                cn = {"capex": "资本开支", "sbc": "股权激励"}.get(field, field)
+                if rec.get(f"{field}_ttm") is not None:
+                    rec["flags"].append(f"{cn}按逐家核对的标签取（{describe(spec, field)}）")
+                else:
+                    rec["flags"].append(f"{cn}按逐家核对的标签也没算出最近12个月"
+                                        + (f"（{'；'.join(custom_notes)}）" if custom_notes else ""))
+            apply_not_disclosed(rec, ticker)
             try:
                 rec["_history"] = history_rows(cf, as_of, extra_tags=extra_tags)
             except Exception as e:  # noqa: BLE001
@@ -95,6 +116,20 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
         rec["error"] = scrub(repr(e))[:200]
         rec.setdefault("flags", [])
     return rec, detail
+
+
+def apply_not_disclosed(rec: dict, ticker: str | None):
+    """逐家查过、财报里确实没有单独列出的：按0算，标出来，估值字段齐全率里不算缺。"""
+    flags = rec.setdefault("flags", [])
+    if ticker in NOT_DISCLOSED.get("sbc", []) and rec.get("sbc_ttm") is None:
+        rec["flags"] = flags = [f for f in flags if f != "股权激励未报告，按0"]
+        flags.append("公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高")
+        rec["sbc_not_disclosed"] = True
+    if ticker in NOT_DISCLOSED.get("capex", []) and rec.get("capex_ttm") is None and rec.get("cfo_ttm") is not None:
+        rec["capex_ttm"] = 0.0
+        rec["capex_not_disclosed"] = True
+        rec["fcf_ttm"] = rec["cfo_ttm"] - (rec.get("sbc_ttm") or 0.0)
+        flags.append("现金流量表没有单独列资本开支（逐家查过，只有很小的其他投资），按0")
 
 
 def _clean_ratio(v: float) -> bool:
