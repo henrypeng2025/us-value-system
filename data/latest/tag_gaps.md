@@ -2,9 +2,6 @@
 
 下面这些公司缺某个字段。右边是它们近一年在用、名字相近的 SEC 标签，用来判断要不要加进候选标签。
 
-## ABNB Airbnb
-- 资本开支：没有相近标签
-
 ## AFL Aflac
 - 股权激励：EmployeeServiceShareBasedCompensationTaxBenefitFromExerciseOfStockOptions、ProceedsFromStockOptionsExercised、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue、StockIssuedDuringPeriodValueShareBasedCompensation、StockIssuedDuringPeriodValueStockOptionsExercised
 
@@ -21,17 +18,11 @@
 - 收入：没有相近标签
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-05；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-05；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-05-07；NetIncomeLoss 2025-01-01~2025-12-31 10-K 2026-02-26
 
-## APP AppLovin
-- 资本开支：没有相近标签
-
 ## ARE Alexandria Real Estate Equities
 - 资本开支：没有相近标签
 
 ## BAX Baxter International
 - 有息负债：DebtInstrumentCarryingAmount、LongTermDebt、LongTermDebtAndCapitalLeaseObligations、LongTermDebtAndCapitalLeaseObligationsCurrent、ShortTermBorrowings
-
-## BE Bloom Energy
-- 股权激励：AdjustmentsToAdditionalPaidInCapitalShareBasedCompensationStockOptionsRequisiteServicePeriodRecognition、DeferredTaxAssetsTaxDeferredExpenseCompensationAndBenefitsShareBasedCompensationCost、EffectiveIncomeTaxRateReconciliationShareBasedCompensationExcessTaxBenefitAmount、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsVestedAndExpectedToVestExercisableAggregateIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsVestedAndExpectedToVestOutstandingAggregateIntrinsicValue、StockIssuedDuringPeriodValueRestrictedStockAwardGross、StockIssuedDuringPeriodValueStockOptionsExercised
 
 ## BNY BNY Mellon
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-10-30；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-10-30；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-07-31；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-07-31；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-05-01；NetIncomeLoss 2025-01-01~2025-12-31 10-K 2026-02-25
@@ -48,36 +39,20 @@
 ## CB Chubb Limited
 - 股权激励：EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized、EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense、PaymentsRelatedToTaxWithholdingForShareBasedCompensation、ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions、ProceedsFromStockOptionsExercised、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue
 
-## CI Cigna
-- 资本开支：没有相近标签
-
 ## CINF Cincinnati Financial
 - 股权激励：AllocatedShareBasedCompensationExpenseNetOfTax、EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized、EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense、ProceedsFromStockOptionsExercised、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue
 
 ## CMS CMS Energy
-- 资本开支：PaymentsToAcquirePropertyPlantAndEquipment
 - 股权激励：没有相近标签
 
 ## CNP CenterPoint Energy
 - 股权激励：EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense、EmployeeServiceShareBasedCompensationTaxBenefitFromExerciseOfStockOptions
-
-## COP ConocoPhillips
-- 资本开支：没有相近标签
 
 ## CPRT Copart
 - 有息负债：没有相近标签
 
 ## CPT Camden Property Trust
 - 资本开支：PaymentsToAcquireOtherPropertyPlantAndEquipment
-
-## CVX Chevron Corporation
-- 股权激励：EmployeeServiceShareBasedCompensationCashFlowEffectCashUsedToSettleAwards、EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized、EmployeeServiceShareBasedCompensationTaxBenefitFromExerciseOfStockOptions、PaymentsRelatedToTaxWithholdingForShareBasedCompensation、ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions、ProceedsFromStockOptionsExercised、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue、StockOptionPlanExpense
-
-## D Dominion Energy
-- 资本开支：PaymentsForProceedsFromProductiveAssets
-
-## DAL Delta Air Lines
-- 资本开支：PaymentsForFlightEquipment、PaymentsToAcquireOtherProductiveAssets、PaymentsToAcquireProductiveAssets
 
 ## DASH DoorDash
 - 有息负债：ConvertibleLongTermNotesPayable
@@ -102,10 +77,6 @@
 ## DOC Healthpeak Properties
 - 资本开支：PaymentsToAcquireProductiveAssets
 
-## DTE DTE Energy
-- 资本开支：没有相近标签
-- 股权激励：EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized
-
 ## DXCM Dexcom
 - 有息负债：ConvertibleLongTermNotesPayable、ConvertibleNotesPayableCurrent、DebtConversionConvertedInstrumentAmount1、LineOfCreditFacilityRemainingBorrowingCapacity
 
@@ -113,7 +84,6 @@
 - 有息负债：CapitalizationLongtermDebtAndEquity、DebtInstrumentUnamortizedDiscount、LiabilitiesOtherThanLongtermDebtNoncurrent、LoansPayableCurrent、LoansPayableToBankCurrent、LongTermDebt、LongTermDebtCurrent、LongTermDebtFairValue、LongTermDebtNoncurrent、NotesPayableCurrent、OtherLongTermDebtCurrent、UnamortizedDebtIssuanceExpense
 
 ## EME Emcor
-- 股权激励：AdjustmentsRelatedToTaxWithholdingForShareBasedCompensation、EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized、PaymentsRelatedToTaxWithholdingForShareBasedCompensation、StockIssuedDuringPeriodValueShareBasedCompensation
 - 有息负债：没有相近标签
 
 ## EQIX Equinix
@@ -142,12 +112,6 @@
 
 ## F Ford Motor Company
 - 有息负债：没有相近标签
-
-## FCX Freeport-McMoRan
-- 资本开支：PaymentsToAcquireProductiveAssets
-
-## FE FirstEnergy
-- 股权激励：EmployeeServiceShareBasedCompensationAllocationOfRecognizedPeriodCostsCapitalizedAmount、EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense、EmployeeServiceShareBasedCompensationTaxBenefitFromExerciseOfStockOptions
 
 ## FERG Ferguson Enterprises
 - 经营现金流：NetCashProvidedByUsedInOperatingActivities、NetCashProvidedByUsedInOperatingActivitiesContinuingOperations
@@ -217,9 +181,6 @@
 ## MRNA Moderna
 - 有息负债：AdjustmentsToAdditionalPaidInCapitalConvertibleDebtWithConversionFeature、ConvertibleDebtFairValueDisclosures、ConvertibleLongTermNotesPayable、LongTermDebtNoncurrent、LongTermLineOfCredit
 
-## NEE NextEra Energy
-- 资本开支：没有相近标签
-
 ## NVR NVR, Inc.
 - 有息负债：没有相近标签
 
@@ -256,9 +217,6 @@
 ## PSA Public Storage
 - 资本开支：没有相近标签
 
-## PSX Phillips 66
-- 资本开支：没有相近标签
-
 ## RDDT Reddit
 - 有息负债：LineOfCreditFacilityFairValueOfAmountOutstanding
 
@@ -268,17 +226,11 @@
 ## RF Regions Financial Corporation
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-11-09
 
-## ROP Roper Technologies
-- 资本开支：PaymentsToAcquireOtherProductiveAssets、PaymentsToDevelopSoftware
-
 ## SKYD Skydance
 - 收入：ContractWithCustomerLiabilityRevenueRecognized、RevenueFromContractWithCustomerExcludingAssessedTax、RevenueRemainingPerformanceObligation
 - 净利润：NetIncomeLoss、NetIncomeLossAttributableToNoncontrollingInterest、NetIncomeLossAvailableToCommonStockholdersDiluted、NetIncomeLossFromContinuingOperationsAvailableToCommonShareholdersDiluted、ProfitLoss
 - 资本开支：PaymentsToAcquirePropertyPlantAndEquipment
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-04；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-04；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-05-04；NetIncomeLoss 2025-08-08~2025-12-31 10-K 2026-02-25
-
-## SO Southern Company
-- 股权激励：StockOptionPlanExpense
 
 ## SPG Simon Property Group
 - 股权激励：PaymentsRelatedToTaxWithholdingForShareBasedCompensation
@@ -290,27 +242,17 @@
 - 股权激励：AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationAndExerciseOfStockOptions
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-10-22；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-10-22；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-10-22；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-07-23；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-07-23；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-10-22
 
-## TDY Teledyne Technologies
-- 股权激励：AllocatedShareBasedCompensationExpense、ProceedsFromStockOptionsExercised、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue、ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingIntrinsicValue、StockIssuedDuringPeriodValueStockOptionsExercised、StockOptionPlanExpense
-
 ## TER Teradyne
 - 有息负债：AdjustmentsToAdditionalPaidInCapitalEquityComponentOfConvertibleDebtSubsequentAdjustments、LineOfCreditFacilityCapacityAvailableForSpecificPurposeOtherThanForTradePurchases、LineOfCreditFacilityMaximumBorrowingCapacity、ShortTermBorrowings
 
 ## TFC Truist Financial
 - 最近的原始记录：NetIncomeLoss 2009-01-01~2009-06-30 10-Q/A 2009-08-13；NetIncomeLoss 2009-04-01~2009-06-30 10-Q/A 2009-08-13；NetIncomeLoss 2008-01-01~2008-06-30 10-Q/A 2009-08-13；NetIncomeLoss 2008-04-01~2008-06-30 10-Q/A 2009-08-13
 
-## TKO TKO Group Holdings
-- 资本开支：没有相近标签
-
 ## TMUS T-Mobile US
 - 有息负债：DebtInstrumentCollateralAmount、DebtInstrumentFaceAmount、DebtInstrumentRepurchasedFaceAmount、DebtInstrumentUnamortizedDiscountPremiumAndDebtIssuanceCostsNet、DebtIssuanceCostsLineOfCreditArrangementsNet、LongTermDebt、LongTermDebtNoncurrent、NoncashOrPartNoncashAcquisitionDebtAssumed1、ShortTermBorrowings
 
 ## TPL Texas Pacific Land Corporation
-- 资本开支：没有相近标签
 - 有息负债：没有相近标签
-
-## TWLO Twilio
-- 资本开支：PaymentsToAcquireOtherProductiveAssets、PaymentsToDevelopSoftware
 
 ## TXT Textron
 - 有息负债：没有相近标签
@@ -318,18 +260,11 @@
 ## ULTA Ulta Beauty
 - 有息负债：LineOfCredit、ShortTermBorrowings
 
-## URI United Rentals
-- 资本开支：没有相近标签
-
 ## VEEV Veeva Systems
-- 资本开支：PaymentsForSoftware
 - 有息负债：没有相近标签
 
 ## VICI Vici Properties
 - 资本开支：PaymentsToAcquireOtherPropertyPlantAndEquipment
-
-## VLO Valero Energy
-- 资本开支：没有相近标签
 
 ## VMRK Vivmark Residential
 - 收入：GainsLossesOnSalesOfInvestmentRealEstate、RevenueFromContractWithCustomerExcludingAssessedTax、Revenues
@@ -355,6 +290,3 @@
 
 ## WSM Williams-Sonoma, Inc.
 - 有息负债：没有相近标签
-
-## XOM ExxonMobil
-- 股权激励：没有相近标签

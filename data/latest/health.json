@@ -74,21 +74,21 @@
     },
     {
       "field": "资本开支（12个月）",
-      "nonfin": 387,
+      "nonfin": 405,
       "nonfin_total": 423,
       "fin": 50,
       "fin_total": 77
     },
     {
       "field": "股权激励（12个月）",
-      "nonfin": 399,
+      "nonfin": 407,
       "nonfin_total": 423,
       "fin": 68,
       "fin_total": 77
     },
     {
       "field": "自由现金流（12个月）",
-      "nonfin": 387,
+      "nonfin": 405,
       "nonfin_total": 423,
       "fin": 50,
       "fin_total": 77
@@ -196,7 +196,8 @@
     {
       "ticker": "ABNB",
       "notes": [
-        "资本开支只到2023-09-30，不用旧数据"
+        "资本开支只到2023-09-30，不用旧数据",
+        "现金流量表没有单独列资本开支（逐家查过，只有很小的其他投资），按0"
       ]
     },
     {
@@ -246,7 +247,8 @@
     {
       "ticker": "APP",
       "notes": [
-        "资本开支只到2024-12-31，不用旧数据"
+        "资本开支只到2024-12-31，不用旧数据",
+        "现金流量表没有单独列资本开支（逐家查过，只有很小的其他投资），按0"
       ]
     },
     {
@@ -285,7 +287,7 @@
     {
       "ticker": "BE",
       "notes": [
-        "股权激励未报告，按0"
+        "股权激励按逐家核对的标签取（SharebasedCompensationAndIssuanceOfStockAndWarrantsForServicesOrClaims）"
       ]
     },
     {
@@ -330,8 +332,8 @@
     {
       "ticker": "CI",
       "notes": [
-        "资本开支只到2019-12-31，不用旧数据",
-        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "资本开支按逐家核对的标签取（PaymentsForProceedsFromPropertyPlantAndEquipment）"
       ]
     },
     {
@@ -361,13 +363,14 @@
     {
       "ticker": "CMS",
       "notes": [
-        "资本开支只到2014-12-31，不用旧数据"
+        "资本开支按逐家核对的标签取（PaymentsToAcquirePropertyPlantAndEquipment）",
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
       "ticker": "CNP",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
@@ -379,8 +382,8 @@
     {
       "ticker": "COP",
       "notes": [
-        "资本开支只到2022-12-31，不用旧数据",
-        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "资本开支按逐家核对的标签取（PaymentToAcquireProductiveAssetsAndInvestments）"
       ]
     },
     {
@@ -392,21 +395,22 @@
     {
       "ticker": "CVX",
       "notes": [
-        "股权激励未报告，按0"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "股权激励按逐家核对的标签取（StockOptionPlanExpense + CompensationExpenseForStockAppreciationRightsRestrictedStockPerformanceUnitsAndRestrictedStockUnits）"
       ]
     },
     {
       "ticker": "D",
       "notes": [
-        "资本开支只到2020-03-31，不用旧数据",
-        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "资本开支按逐家核对的标签取（PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel）"
       ]
     },
     {
       "ticker": "DAL",
       "notes": [
-        "资本开支只到2026-03-31，不用旧数据",
-        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "资本开支按逐家核对的标签取（PaymentsForFlightEquipment + PaymentsToAcquireOtherProductiveAssets）"
       ]
     },
     {
@@ -426,6 +430,14 @@
       "ticker": "DOW",
       "notes": [
         "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
+      ]
+    },
+    {
+      "ticker": "DTE",
+      "notes": [
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "资本开支按逐家核对的标签取（PlantAndEquipmentExpendituresUtility + PlantAndEquipmentExpendituresNonUtility）",
+        "股权激励按逐家核对的标签取（AllocatedShareBasedCompensationExpenseEquityAndLiability）"
       ]
     },
     {
@@ -450,8 +462,8 @@
     {
       "ticker": "EME",
       "notes": [
-        "股权激励未报告，按0",
-        "有息负债未取到（按0）"
+        "有息负债未取到（按0）",
+        "股权激励按逐家核对的标签取（Noncashsharebasedcompensationexpense）"
       ]
     },
     {
@@ -483,19 +495,19 @@
     {
       "ticker": "ETN",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
       "ticker": "ETR",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
       "ticker": "EXC",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
@@ -520,13 +532,13 @@
     {
       "ticker": "FCX",
       "notes": [
-        "资本开支只到2026-03-31，不用旧数据"
+        "资本开支按逐家核对的标签取（PaymentsToAcquireProductiveAssets）"
       ]
     },
     {
       "ticker": "FE",
       "notes": [
-        "股权激励未报告，按0"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
       ]
     },
     {
@@ -601,7 +613,7 @@
     {
       "ticker": "HAL",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
@@ -650,7 +662,7 @@
     {
       "ticker": "IP",
       "notes": [
-        "股权激励未报告，按0",
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高",
         "2026-12-07 的股价调整比例 1.118 不像拆股（多半是分拆子公司），股数没有调整；财务数字可能还含已分出去的业务"
       ]
     },
@@ -670,7 +682,7 @@
     {
       "ticker": "KMI",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
@@ -731,7 +743,7 @@
     {
       "ticker": "MO",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
@@ -756,7 +768,8 @@
     {
       "ticker": "NEE",
       "notes": [
-        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "资本开支按逐家核对的标签取（CapitalExpendituresOfFPL + CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases）"
       ]
     },
     {
@@ -873,7 +886,7 @@
     {
       "ticker": "PM",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
@@ -891,7 +904,8 @@
     {
       "ticker": "PSX",
       "notes": [
-        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "资本开支按逐家核对的标签取（CapitalExpendituresAndInvestments）"
       ]
     },
     {
@@ -910,7 +924,7 @@
     {
       "ticker": "ROP",
       "notes": [
-        "资本开支只到2019-09-30，不用旧数据"
+        "资本开支按逐家核对的标签取（PaymentsToAcquireOtherProductiveAssets + PaymentsToDevelopSoftware）"
       ]
     },
     {
@@ -925,12 +939,6 @@
         "有息负债用的是2026-07-03的数",
         "股数按2026-11-20的拆股调整（乘8）",
         "有息负债可能不全（利息支出对不上）"
-      ]
-    },
-    {
-      "ticker": "SO",
-      "notes": [
-        "股权激励未报告，按0"
       ]
     },
     {
@@ -965,12 +973,6 @@
       ]
     },
     {
-      "ticker": "TDY",
-      "notes": [
-        "股权激励未报告，按0"
-      ]
-    },
-    {
       "ticker": "TER",
       "notes": [
         "有息负债可能不全（利息支出对不上）"
@@ -984,10 +986,16 @@
       ]
     },
     {
+      "ticker": "TKO",
+      "notes": [
+        "资本开支按逐家核对的标签取（PaymentsToAcquirePropertyPlantAndEquipmentAndOther）"
+      ]
+    },
+    {
       "ticker": "TPL",
       "notes": [
-        "资本开支只到2023-09-30，不用旧数据",
         "有息负债未取到（按0）",
+        "资本开支按逐家核对的标签取（PaymentsToAcquireEquipmentAndOtherAcquisitionOfRealEstate）",
         "有息负债可能不全（利息支出对不上）"
       ]
     },
@@ -1000,7 +1008,7 @@
     {
       "ticker": "TWLO",
       "notes": [
-        "资本开支只到2022-09-30，不用旧数据"
+        "资本开支按逐家核对的标签取（PaymentsToAcquireOtherProductiveAssets + PaymentsToDevelopSoftware）"
       ]
     },
     {
@@ -1025,7 +1033,7 @@
     {
       "ticker": "URI",
       "notes": [
-        "资本开支只到2024-12-31，不用旧数据"
+        "资本开支按逐家核对的标签取（PaymentsToAcquirePropertySubjectToOrAvailableForOperatingLease + PaymentsToAcquirePropertyPlantAndEquipmentAndIntangibleAssets）"
       ]
     },
     {
@@ -1043,7 +1051,6 @@
     {
       "ticker": "VEEV",
       "notes": [
-        "资本开支只到2020-04-30，不用旧数据",
         "有息负债未取到（按0）"
       ]
     },
@@ -1056,8 +1063,8 @@
     {
       "ticker": "VLO",
       "notes": [
-        "资本开支只到2025-09-30，不用旧数据",
-        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）"
+        "股权激励用的是截至2025-12-31的12个月数（最新一期没单独披露）",
+        "资本开支按逐家核对的标签取（SegmentExpenditureAdditionToLongLivedAssets）"
       ]
     },
     {
@@ -1082,7 +1089,7 @@
     {
       "ticker": "VZ",
       "notes": [
-        "股权激励未报告，按0"
+        "公司没有单独披露股权激励（逐家查过），按0；自由现金流可能略偏高"
       ]
     },
     {
@@ -1120,7 +1127,7 @@
     {
       "ticker": "XOM",
       "notes": [
-        "股权激励未报告，按0",
+        "股权激励按逐家核对的标签取（AmortizationOfStockBasedAwards）",
         "已接上前身申报主体的历史财报"
       ]
     }
@@ -1137,8 +1144,8 @@
   "phase1_consecutive_passes": 2,
   "valuation_ready": {
     "companies": 393,
-    "ready": 352,
-    "ratio": 0.8957,
+    "ready": 386,
+    "ratio": 0.9822,
     "missing_by_field": {
       "收入": [
         "APA",
@@ -1159,52 +1166,15 @@
         "VYLR"
       ],
       "资本开支": [
-        "ABNB",
-        "APP",
-        "CI",
-        "CMS",
-        "COP",
-        "D",
-        "DAL",
-        "DTE",
-        "FCX",
         "FERG",
         "HONA",
-        "NEE",
-        "PSX",
-        "ROP",
         "SKYD",
-        "TKO",
-        "TPL",
-        "TWLO",
-        "URI",
-        "VEEV",
-        "VLO",
         "VYLR"
       ],
       "股权激励": [
-        "BE",
-        "CMS",
-        "CNP",
-        "CVX",
-        "DTE",
-        "EME",
-        "ETN",
-        "ETR",
-        "EXC",
-        "FE",
         "FERG",
-        "HAL",
         "HONA",
-        "IP",
-        "KMI",
-        "MO",
-        "PM",
-        "SO",
-        "TDY",
-        "VYLR",
-        "VZ",
-        "XOM"
+        "VYLR"
       ]
     }
   }
