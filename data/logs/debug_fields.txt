@@ -1,0 +1,418 @@
+##### ① 有息负债跟利息对不上
+== ALB 负债 1,985 利息 181 市值 9,761 方法 长期债务合计+短期借款+融资租赁
+  FinanceLeaseLiability: ~2026-06-30 105 | ~2026-09-30 104
+  FinanceLeaseLiabilityCurrent: ~2026-06-30 4 | ~2026-09-30 4
+  FinanceLeaseLiabilityNoncurrent: ~2026-06-30 101 | ~2026-09-30 100
+  LongTermDebt: ~2026-06-30 1,877 | ~2026-09-30 1,881
+  LongTermDebtCurrent: ~2026-06-30 75 | ~2026-09-30 75
+  LongTermDebtNoncurrent: ~2026-06-30 1,802 | ~2026-09-30 1,807
+  [10-Q 2026-11-04] BorrowingsUnderGuaranteedInvestmentAgreements DebtInstrumentAxis=AccountsReceivablePurchaseAgreementMember 2026-09-30 250 
+  [10-Q 2026-11-04] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=InterestFreeLoanMember 2026-09-30 300 
+  [10-Q 2026-11-04] FinanceLeaseLiability  2026-09-30 104 
+  [10-Q 2026-11-04] LongTermDebt  2026-09-30 1881 
+  [10-Q 2026-11-04] LongTermDebtNoncurrent  2026-09-30 1807 
+== APA 负债 3,295 利息 270 市值 14,072 方法 长期债务合计+短期借款
+  DebtCurrent: ~2026-06-30 2 | ~2026-09-30 3
+  FinanceLeaseLiability: ~2026-06-30 26 | ~2026-09-30 26
+  FinanceLeaseLiabilityCurrent: ~2026-06-30 2 | ~2026-09-30 3
+  LiabilitiesOtherThanLongtermDebtNoncurrent: ~2026-06-30 3,881 | ~2026-09-30 3,783
+  LongTermDebtAndCapitalLeaseObligations: ~2026-06-30 3,741 | ~2026-09-30 3,292
+  LongTermDebtAndCapitalLeaseObligationsCurrent: ~2026-06-30 2 | ~2026-09-30 3
+  [10-Q 2026-11-05] DebtInstrumentCarryingAmount DebtInstrumentAxis=APANotesAndDebenturesMember 2026-09-30 2756 
+  [10-Q 2026-11-05] DebtInstrumentCarryingAmount DebtInstrumentAxis=NotesAndDebenturesMember 2026-09-30 553 
+  [10-Q 2026-11-05] LiabilitiesOtherThanLongtermDebtNoncurrent  2026-09-30 3783 
+  [10-Q 2026-11-05] LongTermDebtAndCapitalLeaseObligations  2026-09-30 3292 
+== BAX 负债 0 利息 303 市值 13,674 方法 只有短期借款
+  LongTermDebtAndCapitalLeaseObligationsCurrent: ~2026-06-30 844 | ~2026-09-30 844
+  ShortTermBorrowings: ~2026-06-30 0 | ~2026-09-30 0
+  [10-Q 2026-10-29] LongTermDebt MeasurementInputTypeAxis=CarryingReportedAmountFairValueDisclosureMember 2026-09-30 7720 
+  [10-Q 2026-10-29] LongTermDebt MeasurementInputTypeAxis=EstimateOfFairValueFairValueDisclosureMember 2026-09-30 6917 
+  [10-Q 2026-10-29] LongTermDebtAndCapitalLeaseObligationsCurrent  2026-09-30 844 
+  [10-Q 2026-10-29] LongTermDebtCurrent MeasurementInputTypeAxis=CarryingReportedAmountFairValueDisclosureMember 2026-09-30 840 
+  [10-Q 2026-10-29] LongTermDebtCurrent MeasurementInputTypeAxis=EstimateOfFairValueFairValueDisclosureMember 2026-09-30 832 
+== CF 负债 3,217 利息 298 市值 16,197 方法 长期债务合计+短期借款
+  DebtInstrumentCarryingAmount: ~2026-06-30 3,250 | ~2026-09-30 3,250
+  LongTermDebt: ~2026-06-30 3,216 | ~2026-09-30 3,217
+  LongTermDebtNoncurrent: ~2026-06-30 3,216 | ~2026-09-30 3,217
+  [10-Q 2026-11-05] DebtInstrumentCarryingAmount  2026-09-30 3250 
+  [10-Q 2026-11-05] LongTermDebt  2026-09-30 3217 
+  [10-Q 2026-11-05] LongTermDebtNoncurrent  2026-09-30 3217 
+== DE 负债 20,720 利息 2,890 市值 172,888 方法 按票据类标签合计（可能不全）+融资租赁
+  DebtCurrent: ~2026-08-02 17,115 | ~2026-11-01 15,102
+  FinanceLeaseLiability: ~2026-11-01 115
+  FinanceLeaseLiabilityCurrent: ~2026-11-01 41
+  FinanceLeaseLiabilityNoncurrent: ~2026-11-01 74
+  SecuredDebt: ~2026-08-02 6,095 | ~2026-11-01 5,503
+  TransfersAccountedForAsSecuredBorrowingsAssociatedLiabilitiesCarryingAmount: ~2026-08-02 6,107 | ~2026-11-01 5,514
+  [10-K 2026-12-17] DebtCurrent  2026-11-01 15102 
+  [10-K 2026-12-17] DebtCurrent ShortTermDebtTypeAxis=CommercialPaperMember 2026-11-01 5452 
+  [10-K 2026-12-17] DebtCurrent ShortTermDebtTypeAxis=LongTermDebtCurrentMember 2026-11-01 8935 
+  [10-K 2026-12-17] DebtCurrent ShortTermDebtTypeAxis=NotesPayableToBanksMember 2026-11-01 674 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Debentures6.55PercentDue2028Member 2026-11-01 200 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Debentures8.10PercentDue2030Member 2026-11-01 250 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=EuroNotes1.65PercentDue2039Member 2026-11-01 727 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=EuroNotes1.85PercentDue2028Member 2026-11-01 671 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=EuroNotes2.20PercentDue2032Member 2026-11-01 671 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=MediumTermNotesDueInNextTenYearsMember 2026-11-01 30735 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes2.875PercentDue2049Member 2026-11-01 500 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes3.10PercentDue2030Member 2026-11-01 700 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes3.75PercentDue2050Member 2026-11-01 850 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes3.90PercentDue2042Member 2026-11-01 1250 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes4.15PercentDue2030Member 2026-11-01 479 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes4.85PercentDue2031Member 2026-11-01 294 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes5.375PercentDue2029Member 2026-11-01 500 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes5.45PercentDue2035Member 2026-11-01 1250 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes5.70PercentDue2055Member 2026-11-01 750 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=Notes7.125PercentDue2031Member 2026-11-01 300 
+  [10-K 2026-12-17] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=NotesPayableOtherPayablesMember 2026-11-01 619 
+  [10-K 2026-12-17] FinanceLeaseLiability  2026-11-01 115 
+  [10-K 2026-12-17] LongTermDebtAndFinanceLeasesNoncurrent  2026-11-01 40612 自定义
+  [10-K 2026-12-17] LongTermDebtCurrent FairValueByFairValueHierarchyLevelAxis=FairValueInputsLevel2Member 2026-11-01 8969 
+  [10-K 2026-12-17] LongTermDebtCurrent FairValueByMeasurementBasisAxis=CarryingReportedAmountFairValueDisclosureMember 2026-11-01 8935 
+  [10-K 2026-12-17] LongTermDebtNoncurrent FairValueByFairValueHierarchyLevelAxis=FairValueInputsLevel2Member 2026-11-01 39718 
+  [10-K 2026-12-17] LongTermDebtNoncurrent FairValueByMeasurementBasisAxis=CarryingReportedAmountFairValueDisclosureMember 2026-11-01 40538 
+  [10-K 2026-12-17] SecuredDebt  2026-11-01 5503 
+  [10-K 2026-12-17] SecuredDebt FairValueByFairValueHierarchyLevelAxis=FairValueInputsLevel2Member 2026-11-01 5490 
+  [10-K 2026-12-17] SecuredDebt FairValueByMeasurementBasisAxis=CarryingReportedAmountFairValueDisclosureMember 2026-11-01 5503 
+  [10-K 2026-12-17] TransfersAccountedForAsSecuredBorrowingsAssociatedLiabilitiesCarryingAmount  2026-11-01 5514 
+== ECHO 负债 9,656 利息 1,659 市值 36,134 方法 长期债务合计+短期借款
+  DebtAndCapitalLeaseObligations: ~2026-06-30 17,432 | ~2026-09-30 9,656
+  DebtInstrumentCarryingAmount: ~2026-06-30 17,630 | ~2026-09-30 9,831
+  FinanceLeaseLiability: ~2026-06-30 125 | ~2026-09-30 122
+  FinanceLeaseLiabilityCurrent: ~2026-06-30 11 | ~2026-09-30 11
+  FinanceLeaseLiabilityNoncurrent: ~2026-06-30 113 | ~2026-09-30 110
+  LongTermDebtAndCapitalLeaseObligations: ~2026-06-30 15,985 | ~2026-09-30 9,642
+  LongTermDebtAndCapitalLeaseObligationsCurrent: ~2026-06-30 1,446 | ~2026-09-30 14
+  [10-Q 2026-11-03] DebtAndCapitalLeaseObligations  2026-09-30 9656 
+  [10-Q 2026-11-03] DebtInstrumentCarryingAmount  2026-09-30 9831 
+  [10-Q 2026-11-03] DebtInstrumentCarryingAmount DebtInstrumentAxis=ConvertibleSecuredNotes3.875PercentDue2030Member 2026-09-30 1943 
+  [10-Q 2026-11-03] DebtInstrumentCarryingAmount DebtInstrumentAxis=SeniorSecuredNotes10.75PercentDue2029Member 2026-09-30 5506 
+  [10-Q 2026-11-03] DebtInstrumentCarryingAmount DebtInstrumentAxis=SeniorSecuredNotes6.75PercentDue2030Member 2026-09-30 2373 
+  [10-Q 2026-11-03] FinanceLeaseLiability  2026-09-30 122 
+  [10-Q 2026-11-03] FinanceLeaseLiabilityNoncurrent  2026-09-30 110 
+  [10-Q 2026-11-03] InterimDebtBenefitsReceived TypeOfArrangementAxis=SpacexLicensePurchaseAgreementMember 2026-09-30 828 自定义
+  [10-Q 2026-11-03] LongTermDebtAndCapitalLeaseObligations  2026-09-30 9642 
+  [10-Q 2026-11-03] OperatingAndFinanceLeaseLiability  2026-09-30 194 自定义
+  [10-Q 2026-11-03] OperatingAndFinanceLeaseLiabilityNoncurrent  2026-09-30 126 自定义
+== ED 负债 392 利息 1,249 市值 43,827 方法 只有短期借款
+  CommercialPaper: ~2026-09-30 392
+  LiabilitiesOtherThanLongtermDebtNoncurrent: ~2026-09-30 18,769
+  LoansPayableToBankCurrent: ~2026-09-30 0
+  NotesPayableCurrent: ~2026-09-30 392
+  OtherLongTermDebtCurrent: ~2026-09-30 250
+  [10-Q 2026-11-05] CommercialPaper  2026-09-30 392 
+  [10-Q 2026-11-05] LiabilitiesOtherThanLongtermDebtNoncurrent  2026-09-30 18769 
+  [10-Q 2026-11-05] LiabilitiesOtherThanLongtermDebtNoncurrent LegalEntityAxis=ConsolidatedEdisonCompanyofNewYorkInc.Member 2026-09-30 17748 
+  [10-Q 2026-11-05] NotesPayableCurrent  2026-09-30 392 
+  [10-Q 2026-11-05] OtherLongTermDebtCurrent  2026-09-30 250 
+  [10-Q 2026-11-05] OtherLongTermDebtCurrent LegalEntityAxis=ConsolidatedEdisonCompanyofNewYorkInc.Member 2026-09-30 250 
+== F 负债 0 利息 1,440 市值 51,969 方法 未报告负债，按0
+  [10-Q 2026-10-29] DebtAndCapitalLeaseObligations ConsolidatedEntitiesAxis=VariableInterestEntityPrimaryBeneficiaryMember 2026-09-30 51182 
+  [10-Q 2026-10-29] DebtCurrent StatementBusinessSegmentsAxis=CompanyExcludingFordCreditMember 2026-09-30 4154 
+  [10-Q 2026-10-29] DebtCurrent StatementBusinessSegmentsAxis=FordCreditMember 2026-09-30 49159 
+  [10-Q 2026-10-29] DebtInstrumentDesignatedAsAHedgingInstrument  2026-09-30 828 自定义
+  [10-Q 2026-10-29] DebtLongtermAndShorttermCombinedAmount StatementBusinessSegmentsAxis=CompanyExcludingFordCreditMember 2026-09-30 23689 
+  [10-Q 2026-10-29] DebtLongtermAndShorttermCombinedAmount StatementBusinessSegmentsAxis=FordCreditMember 2026-09-30 139393 
+  [10-Q 2026-10-29] FinanceLeaseLiabilityCurrent StatementBusinessSegmentsAxis=CompanyExcludingFordCreditMember 2026-09-30 150 
+  [10-Q 2026-10-29] FinanceLeaseLiabilityNoncurrent StatementBusinessSegmentsAxis=CompanyExcludingFordCreditMember 2026-09-30 1141 
+  [10-Q 2026-10-29] LongTermDebtAndCapitalLeaseObligations StatementBusinessSegmentsAxis=CompanyExcludingFordCreditMember 2026-09-30 19535 
+  [10-Q 2026-10-29] LongTermDebtAndCapitalLeaseObligations StatementBusinessSegmentsAxis=FordCreditMember 2026-09-30 90234 
+  [10-Q 2026-10-29] LongTermDebtCurrent StatementBusinessSegmentsAxis=CompanyExcludingFordCreditMember 2026-09-30 4154 
+  [10-Q 2026-10-29] LongTermDebtNoncurrent StatementBusinessSegmentsAxis=CompanyExcludingFordCreditMember 2026-09-30 19535 
+  [10-Q 2026-10-29] LongTermDebtNoncurrent StatementBusinessSegmentsAxis=FordCreditMember 2026-09-30 90234 
+  [10-Q 2026-10-29] ShortTermBorrowings StatementBusinessSegmentsAxis=CompanyExcludingFordCreditMember 2026-09-30 1400 
+  [10-Q 2026-10-29] ShortTermBorrowings StatementBusinessSegmentsAxis=FordCreditMember 2026-09-30 16811 
+== MAR 负债 23 利息 870 市值 103,890 方法 长期债务合计+短期借款
+  CommercialPaperNoncurrent: ~2026-06-30 1,242 | ~2026-09-30 529
+  DebtAndCapitalLeaseObligations: ~2026-06-30 16,915 | ~2026-09-30 16,843
+  FinanceLeaseLiability: ~2026-06-30 110 | ~2026-09-30 108
+  LineOfCredit: ~2026-06-30 0 | ~2026-09-30 0
+  LongTermDebt: ~2026-06-30 23 | ~2026-09-30 23
+  LongTermDebtAndCapitalLeaseObligations: ~2026-06-30 16,455 | ~2026-09-30 16,434
+  LongTermDebtAndCapitalLeaseObligationsCurrent: ~2026-06-30 460 | ~2026-09-30 409
+  [10-Q 2026-11-02] CommercialPaperNoncurrent  2026-09-30 529 
+  [10-Q 2026-11-02] DebtAndCapitalLeaseObligations  2026-09-30 16843 
+  [10-Q 2026-11-02] FinanceLeaseLiability  2026-09-30 108 
+  [10-Q 2026-11-02] LongTermDebtAndCapitalLeaseObligations  2026-09-30 16434 
+  [10-Q 2026-11-02] LongTermDebtAndCapitalLeaseObligationsCurrent  2026-09-30 409 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesAANotesMember 2026-09-30 299 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesFFNotesMember 2026-09-30 994 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesGGNotesMember 2026-09-30 991 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesHHNotesMember 2026-09-30 1094 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesIINotesMember 2026-09-30 696 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesJJNotesMember 2026-09-30 996 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesKKNotesMember 2026-09-30 792 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesMMNotesMember 2026-09-30 696 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesNNNotesMember 2026-09-30 744 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesOONotesMember 2026-09-30 983 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesPPNotesMember 2026-09-30 496 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesQQNotesMember 2026-09-30 988 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesRRNotesMember 2026-09-30 494 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesSSNotesMember 2026-09-30 1416 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesTTNotesMember 2026-09-30 399 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesUUNotesMember 2026-09-30 492 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesVVNotesMember 2026-09-30 549 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesWNotesMember 2026-09-30 286 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesWWNotesMember 2026-09-30 590 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesXNotesMember 2026-09-30 449 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesXXNotesMember 2026-09-30 783 
+  [10-Q 2026-11-02] SeniorNotes DebtInstrumentAxis=SeriesYYNotesMember 2026-09-30 956 
+== NVR 负债 37 利息 30 市值 12,851 方法 未报告负债，按0+融资租赁
+  FinanceLeaseLiability: ~2026-06-30 40 | ~2026-09-30 37
+  [10-Q 2026-11-04] SeniorNotes StatementBusinessSegmentsAxis=HomeBuildingSegmentMember 2026-09-30 908 
+== ORCL 负债 20,515 利息 5,578 市值 376,859 方法 长期债务合计+短期借款+融资租赁
+  DebtInstrumentCarryingAmount: ~2026-11-30 10,000
+  FinanceLeaseLiability: ~2026-08-31 9,185 | ~2026-11-30 10,515
+  FinanceLeaseLiabilityCurrent: ~2026-08-31 749 | ~2026-11-30 826
+  FinanceLeaseLiabilityNoncurrent: ~2026-08-31 8,436 | ~2026-11-30 9,689
+  NotesPayableCurrent: ~2026-08-31 7,625 | ~2026-11-30 9,924
+  SeniorNotes: ~2026-11-30 9,951
+  [10-Q 2026-12-15] DebtInstrumentCarryingAmount  2026-11-30 10000 
+  [10-Q 2026-12-15] DebtInstrumentCarryingAmount DebtInstrumentAxis=Fixed-RateSeniorNotesDueFebruary2037Member 2026-11-30 2500 
+  [10-Q 2026-12-15] DebtInstrumentCarryingAmount DebtInstrumentAxis=Fixed-RateSeniorNotesDueNovember2029Member 2026-11-30 2000 
+  [10-Q 2026-12-15] DebtInstrumentCarryingAmount DebtInstrumentAxis=Fixed-RateSeniorNotesDueNovember2031Member 2026-11-30 1750 
+  [10-Q 2026-12-15] DebtInstrumentCarryingAmount DebtInstrumentAxis=Fixed-RateSeniorNotesDueNovember2033Member 2026-11-30 2250 
+  [10-Q 2026-12-15] DebtInstrumentCarryingAmount DebtInstrumentAxis=Fixed-RateSeniorNotesDueNovember2046Member 2026-11-30 1500 
+  [10-Q 2026-12-15] DebtInstrumentCarryingAmount LongtermDebtTypeAxis=SeniorNotesAndOtherLongTermBorrowingsMember 2026-11-30 134900 
+  [10-Q 2026-12-15] FinanceLeaseLiability  2026-11-30 10515 
+  [10-Q 2026-12-15] FinanceLeaseLiabilityCurrent  2026-11-30 826 
+  [10-Q 2026-12-15] FinanceLeaseLiabilityNoncurrent  2026-11-30 9689 
+  [10-Q 2026-12-15] NotesPayableCurrent  2026-11-30 9924 
+  [10-Q 2026-12-15] SeniorNotes  2026-11-30 9951 
+== OXY 负债 10,895 利息 1,263 市值 52,534 方法 长期债务合计+短期借款
+  DebtInstrumentCarryingAmount: ~2026-06-30 11,818 | ~2026-09-30 9,983
+  FinanceLeaseLiabilityCurrent: ~2026-06-30 202 | ~2026-09-30 181
+  FinanceLeaseLiabilityNoncurrent: ~2026-06-30 741 | ~2026-09-30 754
+  LongTermDebt: ~2026-06-30 12,800 | ~2026-09-30 10,895
+  LongTermDebtAndCapitalLeaseObligations: ~2026-06-30 13,540 | ~2026-09-30 11,625
+  LongTermDebtAndCapitalLeaseObligationsCurrent: ~2026-06-30 203 | ~2026-09-30 205
+  LongTermDebtNoncurrent: ~2026-06-30 13,540 | ~2026-09-30 11,625
+  [10-Q 2026-11-09] DebtInstrumentCarryingAmount  2026-09-30 9983 
+  [10-Q 2026-11-09] FinanceLeaseLiabilityCurrent  2026-09-30 181 
+  [10-Q 2026-11-09] FinanceLeaseLiabilityNoncurrent  2026-09-30 754 
+  [10-Q 2026-11-09] LongTermDebt  2026-09-30 10895 
+  [10-Q 2026-11-09] LongTermDebtAndCapitalLeaseObligations  2026-09-30 11625 
+  [10-Q 2026-11-09] LongTermDebtAndCapitalLeaseObligationsCurrent  2026-09-30 205 
+  [10-Q 2026-11-09] LongTermDebtNoncurrent  2026-09-30 11625 
+== PCAR 负债 0 利息 693 市值 56,615 方法 未报告负债，按0
+  [10-Q 2026-10-28] CommercialPaperAndBankLoans StatementBusinessSegmentsAxis=FinancialServicesMember 2026-09-30 4559 自定义
+  [10-Q 2026-10-28] NotesPayable StatementBusinessSegmentsAxis=FinancialServicesMember 2026-09-30 10400 
+== SOLV 负债 5,274 利息 442 市值 15,316 方法 长期债务合计+短期借款+融资租赁
+  CommercialPaper: ~2026-06-30 0 | ~2026-09-30 0
+  DebtCurrent: ~2026-06-30 506 | ~2026-09-30 507
+  DebtInstrumentCarryingAmount: ~2026-06-30 5,083 | ~2026-09-30 5,083
+  DebtLongtermAndShorttermCombinedAmount: ~2026-06-30 5,079 | ~2026-09-30 5,068
+  FinanceLeaseLiability: ~2026-06-30 209
+  FinanceLeaseLiabilityNoncurrent: ~2026-06-30 207 | ~2026-09-30 206
+  LongTermDebtNoncurrent: ~2026-06-30 4,573 | ~2026-09-30 4,561
+  [10-Q 2026-11-05] DebtCurrent  2026-09-30 507 
+  [10-Q 2026-11-05] DebtInstrumentCarryingAmount  2026-09-30 5083 
+  [10-Q 2026-11-05] DebtLongtermAndShorttermCombinedAmount  2026-09-30 5068 
+  [10-Q 2026-11-05] FinanceLeaseLiabilityNoncurrent  2026-09-30 206 
+  [10-Q 2026-11-05] LongTermDebtNoncurrent  2026-09-30 4561 
+== SWK 负债 4,705 利息 521 市值 15,192 方法 长期债务合计+短期借款
+  LongTermDebt: ~2026-07-04 4,758 | ~2026-10-03 4,705
+  LongTermDebtCurrent: ~2026-07-04 54 | ~2026-10-03 0
+  LongTermDebtNoncurrent: ~2026-07-04 4,704 | ~2026-10-03 4,705
+  ShortTermBorrowings: ~2026-07-04 0 | ~2026-10-03 0
+  [10-Q 2026-11-04] DebtInstrumentAdjustmentAddbackAmount DebtCovenantPeriodAxis=FourQuarterPeriodThroughQ22026Member 2026-10-03 250 自定义
+  [10-Q 2026-11-04] LongTermDebt  2026-10-03 4705 
+  [10-Q 2026-11-04] LongTermDebt DebtInstrumentAxis=Notes2Point30PercentDue2030Member 2026-10-03 747 
+  [10-Q 2026-11-04] LongTermDebt DebtInstrumentAxis=Notes2Point75PercentDue2050Member 2026-10-03 742 
+  [10-Q 2026-11-04] LongTermDebt DebtInstrumentAxis=Notes3Point0PercentDueIn2032Member 2026-10-03 498 
+  [10-Q 2026-11-04] LongTermDebt DebtInstrumentAxis=Notes4Point25PercentDue2028Member 2026-10-03 499 
+  [10-Q 2026-11-04] LongTermDebt DebtInstrumentAxis=Notes4Point85PercentDue2048Member 2026-10-03 496 
+  [10-Q 2026-11-04] LongTermDebt DebtInstrumentAxis=Notes5Point20PercentDue2040Member 2026-10-03 378 
+  [10-Q 2026-11-04] LongTermDebt DebtInstrumentAxis=Notes6Point0PercentDueIn2028Member 2026-10-03 399 
+  [10-Q 2026-11-04] LongTermDebt DebtInstrumentAxis=Notes7Point05PercentDue2028Member 2026-10-03 154 
+  [10-Q 2026-11-04] LongTermDebtNoncurrent  2026-10-03 4705 
+== TMUS 负债 8,637 利息 4,078 市值 183,138 方法 只有短期借款+融资租赁
+  DebtInstrumentCollateralAmount: ~2026-06-30 198 | ~2026-09-30 200
+  FinanceLeaseLiabilityCurrent: ~2026-06-30 1,178 | ~2026-09-30 1,158
+  FinanceLeaseLiabilityNoncurrent: ~2026-06-30 1,121 | ~2026-09-30 1,136
+  ShortTermBorrowings: ~2026-06-30 6,117 | ~2026-09-30 6,343
+  [10-Q 2026-10-28] DebtInstrumentCarryingAmount DerivativeInstrumentRiskAxis=CurrencySwapMember 2026-09-30 7300 
+  [10-Q 2026-10-28] DebtInstrumentCollateralAmount  2026-09-30 200 
+  [10-Q 2026-10-28] FinanceLeaseLiabilityCurrent  2026-09-30 1158 
+  [10-Q 2026-10-28] FinanceLeaseLiabilityNoncurrent  2026-09-30 1136 
+  [10-Q 2026-10-28] LongTermDebt DebtInstrumentAxis=TotalDebtMember 2026-09-30 83666 
+  [10-Q 2026-10-28] LongTermDebt LongtermDebtTypeAxis=ABSNotesMember 2026-09-30 2500 
+  [10-Q 2026-10-28] LongTermDebtNoncurrent ConsolidatedEntitiesAxis=VariableInterestEntityPrimaryBeneficiaryMember 2026-09-30 1632 
+  [10-Q 2026-10-28] LongTermDebtNoncurrent RelatedPartyTransactionsByRelatedPartyAxis=NonrelatedPartyMember 2026-09-30 77323 
+  [10-Q 2026-10-28] ShortTermBorrowings  2026-09-30 6343 
+  [10-Q 2026-10-28] ShortTermBorrowings ConsolidatedEntitiesAxis=VariableInterestEntityPrimaryBeneficiaryMember 2026-09-30 861 
+== TPR 负债 1,960 利息 235 市值 25,522 方法 长期债务合计+短期借款
+  DebtInstrumentCarryingAmount: ~2026-06-27 2,397
+  LongTermDebt: ~2026-06-27 2,379 | ~2026-06-27 2,379 | ~2026-09-26 1,960
+  LongTermDebtCurrent: ~2026-06-27 0 | ~2026-06-27 0 | ~2026-09-26 597
+  LongTermDebtNoncurrent: ~2026-06-27 2,397 | ~2026-06-27 2,397 | ~2026-09-26 2,000
+  [10-Q 2026-11-05] LongTermDebt  2026-09-26 1960 
+  [10-Q 2026-11-05] LongTermDebtCurrent  2026-09-26 597 
+  [10-Q 2026-11-05] LongTermDebtNoncurrent  2026-09-26 2000 
+##### ② REITs 出售收益、FFO
+== AMT
+  分红  DividendsCash: 2026-01-01~2026-09-30 2,507 | 2026-07-01~2026-09-30 834
+  分红  PaymentsOfDividendsMinorityInterest: 2026-01-01~2026-06-30 94 | 2026-01-01~2026-09-30 128
+== BXP
+  GainLossOnDispositionOfAssets: 2026-01-01~2026-06-30 20 | 2026-04-01~2026-06-30 7
+  GainLossOnSaleOfInvestments: 2026-01-01~2026-06-30 4
+  ImpairmentOfRealEstate: 2026-01-01~2026-06-30 18 | 2026-04-01~2026-06-30 18
+  分红  Dividends: 2026-01-01~2026-06-30 249 | 2026-04-01~2026-06-30 124
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 61
+  分红  PaymentsOfDividends: 2026-01-01~2026-06-30 249
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 7
+== CCI
+  分红  DividendsCommonStockCash: 2026-04-01~2026-06-30 457 | 2026-07-01~2026-09-30 453
+== CPT
+  GainLossOnDispositionOfAssets: 2026-04-01~2026-06-30 0 | 2026-01-01~2026-09-30 1,042 | 2026-07-01~2026-09-30 974
+  GainLossOnDispositionOfAssets1: 2026-01-01~2026-06-30 68 | 2026-01-01~2026-09-30 -1,042
+  分红  Dividends: 2026-01-01~2026-06-30 110 | 2026-01-01~2026-09-30 110
+  分红  DividendsCommonStockCash: 2026-01-01~2026-09-30 332 | 2026-07-01~2026-09-30 110
+  分红  PaymentsOfDividends: 2026-01-01~2026-06-30 227 | 2026-01-01~2026-09-30 337
+== DLR
+== DOC
+  GainLossOnSaleOfInvestments: 2026-01-01~2026-06-30 61 | 2026-01-01~2026-09-30 61
+  GainsLossesOnSalesOfInvestmentRealEstate: 2026-04-01~2026-06-30 10 | 2026-01-01~2026-09-30 61 | 2026-07-01~2026-09-30 0
+  ImpairmentOfRealEstate: 2026-04-01~2026-06-30 0 | 2026-01-01~2026-09-30 0 | 2026-07-01~2026-09-30 0
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 1 | 2026-01-01~2026-09-30 2
+  分红  PaymentsOfDividends: 2026-01-01~2026-06-30 422 | 2026-01-01~2026-09-30 633
+== EQIX
+  GainLossOnDispositionOfAssets1: 2026-04-01~2026-06-30 -3 | 2026-01-01~2026-09-30 17 | 2026-07-01~2026-09-30 0
+  分红  PaymentsOfDividends: 2026-01-01~2026-06-30 1,029 | 2026-01-01~2026-09-30 1,547
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 33 | 2026-01-01~2026-09-30 105
+== ESS
+  EquityMethodInvestmentRealizedGainLossOnDisposal: 2026-01-01~2026-06-30 9
+  GainsLossesOnSalesOfInvestmentRealEstate: 2026-01-01~2026-06-30 2 | 2026-04-01~2026-06-30 2
+  分红  DividendsCommonStockCash: 2026-01-01~2026-06-30 333 | 2026-04-01~2026-06-30 166
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 30
+  分红  PaymentsOfOrdinaryDividends: 2026-01-01~2026-06-30 332
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 31
+== EXR
+  分红  IncomeLossFromEquityMethodInvestmentsNetOfDividendsOrDistributions: 2026-01-01~2026-06-30 -13 | 2026-01-01~2026-09-30 -20
+  分红  PaymentsOfDividendsMinorityInterest: 2026-01-01~2026-06-30 29 | 2026-01-01~2026-09-30 45
+== FRT
+== HST
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 11 | 2026-01-01~2026-09-30 15
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 18 | 2026-01-01~2026-09-30 18
+== INVH
+  GainLossOnSaleOfProperties: 2026-04-01~2026-06-30 132 | 2026-01-01~2026-09-30 356 | 2026-07-01~2026-09-30 136
+  ImpairmentOfRealEstate: 2026-04-01~2026-06-30 1 | 2026-01-01~2026-09-30 2 | 2026-07-01~2026-09-30 1
+  分红  Dividends: 2026-01-01~2026-09-30 533 | 2026-07-01~2026-09-30 176
+  分红  IncomeLossFromEquityMethodInvestmentsNetOfDividendsOrDistributions: 2026-01-01~2026-06-30 -8 | 2026-01-01~2026-09-30 -41
+  分红  PaymentsOfDividends: 2026-01-01~2026-06-30 364 | 2026-01-01~2026-09-30 542
+== IRM
+  GainLossOnSalesOfAssetsAndAssetImpairmentCharges: 2026-04-01~2026-06-30 -12 | 2026-01-01~2026-09-30 -27 | 2026-07-01~2026-09-30 -8
+  分红  DividendsCommonStockCash: 2026-04-01~2026-06-30 257 | 2026-07-01~2026-09-30 257
+== KIM
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 64
+  分红  PaymentsOfOrdinaryDividends: 2026-01-01~2026-06-30 366
+== MAA
+== O
+  GainLossOnSaleOfProperties: 2026-04-01~2026-06-30 38 | 2026-01-01~2026-09-30 188 | 2026-07-01~2026-09-30 114
+  ImpairmentOfRealEstate: 2026-04-01~2026-06-30 54 | 2026-01-01~2026-09-30 256 | 2026-07-01~2026-09-30 112
+  分红  DividendsCommonStockCash: 2026-01-01~2026-09-30 2,368 | 2026-07-01~2026-09-30 820
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 12 | 2026-01-01~2026-09-30 19
+  分红  InterestAndDividendIncomeOperatingPaidInKind: 2026-01-01~2026-06-30 16 | 2026-01-01~2026-09-30 44
+  分红  InterestAndDividendIncomeSecurities: 2026-01-01~2026-09-30 264 | 2026-07-01~2026-09-30 105
+  分红  PaymentsOfDividendsMinorityInterest: 2026-01-01~2026-06-30 18 | 2026-01-01~2026-09-30 53
+== PLD
+== PSA
+  GainLossOnSaleOfProperties: 2026-01-01~2026-09-30 26
+  GainsLossesOnSalesOfInvestmentRealEstate: 2026-04-01~2026-06-30 -0 | 2026-01-01~2026-09-30 27 | 2026-07-01~2026-09-30 27
+  ImpairmentOfRealEstate: 2026-01-01~2026-06-30 -0 | 2026-01-01~2026-09-30 -0
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 25 | 2026-01-01~2026-09-30 26
+  分红  PaymentsOfDividendsMinorityInterest: 2026-01-01~2026-06-30 8 | 2026-01-01~2026-09-30 34
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-09-30 2
+== REG
+== SBAC
+  GainLossOnDispositionOfAssets1: 2026-01-01~2026-06-30 1 | 2026-01-01~2026-09-30 16
+  分红  Dividends: 2026-01-01~2026-09-30 399 | 2026-07-01~2026-09-30 132
+  分红  PaymentsOfDividends: 2026-01-01~2026-06-30 268 | 2026-01-01~2026-09-30 399
+== SPG
+  ImpairmentOfRealEstate: 2026-04-01~2026-06-30 9
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 228 | 2026-01-01~2026-09-30 332
+  分红  PaymentsOfDividendsMinorityInterest: 2026-01-01~2026-06-30 249 | 2026-01-01~2026-09-30 375
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 245 | 2026-01-01~2026-09-30 335
+== UDR
+  GainLossOnSaleOfInvestments: 2026-04-01~2026-06-30 3 | 2026-01-01~2026-09-30 11 | 2026-07-01~2026-09-30 3
+  GainsLossesOnSalesOfInvestmentRealEstate: 2026-07-01~2026-07-31 75 | 2026-01-01~2026-09-30 383 | 2026-07-01~2026-09-30 190
+  分红  DividendsCommonStockCash: 2026-01-01~2026-09-30 421 | 2026-07-01~2026-09-30 140
+  分红  PaymentsOfDividendsMinorityInterest: 2026-01-01~2026-06-30 20 | 2026-01-01~2026-09-30 30
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 143 | 2026-01-01~2026-09-30 197
+== VICI
+  分红  DividendsCommonStockCash: 2026-04-01~2026-06-30 504 | 2026-07-01~2026-09-30 515
+  分红  InterestAndDividendIncomeOperating: 2026-01-01~2026-09-30 1,413 | 2026-07-01~2026-09-30 483
+  分红  PaymentsOfDividends: 2026-01-01~2026-06-30 962 | 2026-01-01~2026-09-30 1,458
+== VMRK
+  GainLossOnSaleOfInvestments: 2026-01-01~2026-06-30 10
+  GainsLossesOnSalesOfInvestmentRealEstate: 2026-01-01~2026-06-30 -17 | 2026-04-01~2026-06-30 -17
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 4
+  分红  PaymentsOfDividendsMinorityInterest: 2026-01-01~2026-06-30 2
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 2
+== VTR
+  分红  DividendsCommonStockCash: 2026-01-01~2026-09-30 800 | 2026-07-01~2026-09-30 276
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 18 | 2026-01-01~2026-09-30 24
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 11 | 2026-01-01~2026-09-30 11
+== WELL
+  分红  DividendsCommonStockCash: 2026-04-01~2026-06-30 527 | 2026-07-01~2026-09-30 615
+  分红  EquityMethodInvestmentDividendsOrDistributions: 2026-01-01~2026-06-30 11 | 2026-01-01~2026-09-30 24
+  分红  PaymentsOfDividends: 2026-01-01~2026-06-30 1,045 | 2026-01-01~2026-09-30 1,659
+  分红  ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital: 2026-01-01~2026-06-30 251 | 2026-01-01~2026-09-30 274
+== WY
+  GainLossOnDispositionOfAssets: 2026-01-01~2026-09-30 0 | 2026-07-01~2026-09-30 0
+  GainLossOnSaleOfProperty: 2026-04-01~2026-06-30 71 | 2026-01-01~2026-09-30 129 | 2026-07-01~2026-09-30 0
+##### ③ 银行贷款损失准备
+== AXP
+  ProvisionForLoanLossesExpensed: 2026-01-01~2026-09-30 3,320 | 2026-07-01~2026-09-30 985
+== BAC
+  FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal: 2026-01-01~2026-09-30 3,970 | 2026-07-01~2026-09-30 1,240
+  OffBalanceSheetCreditLossLiabilityCreditLossExpenseReversal: 2026-01-01~2026-09-30 2 | 2026-07-01~2026-09-30 29
+== C
+== CFG
+  FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal: 2026-01-01~2026-09-30 372 | 2026-07-01~2026-09-30 73
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 4,469 | 2026-07-01~2026-09-30 1,550
+  OffBalanceSheetCreditLossLiabilityCreditLossExpenseReversal: 2026-01-01~2026-09-30 27 | 2026-07-01~2026-09-30 52
+== COF
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 27,432 | 2026-07-01~2026-09-30 9,970
+  ProvisionForLoanLossesExpensed: 2026-01-01~2026-09-30 9,973 | 2026-07-01~2026-09-30 2,916
+== FITB
+  FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal: 2026-01-01~2026-09-30 411 | 2026-07-01~2026-09-30 127
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 5,941 | 2026-07-01~2026-09-30 2,149
+  ProvisionForLoanLeaseAndOtherLosses: 2026-01-01~2026-09-30 479 | 2026-07-01~2026-09-30 122
+== HBAN
+  FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal: 2026-01-01~2026-09-30 494 | 2026-07-01~2026-09-30 119
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 5,599 | 2026-07-01~2026-09-30 1,946
+  OffBalanceSheetCreditLossLiabilityCreditLossExpenseReversal: 2026-01-01~2026-09-30 -81 | 2026-07-01~2026-09-30 4
+== JPM
+  DebtSecuritiesHeldToMaturityCreditLossExpenseReversal: 2026-01-01~2026-09-30 -11 | 2026-07-01~2026-09-30 0
+  FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal: 2026-01-01~2026-06-30 5,071 | 2026-01-01~2026-09-30 7,398
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 70,148 | 2026-07-01~2026-09-30 24,293
+  OffBalanceSheetCreditLossLiabilityChangeInMethodCreditLossExpenseReversal: 2026-01-01~2026-06-30 -6 | 2026-01-01~2026-09-30 -6
+  OffBalanceSheetCreditLossLiabilityCreditLossExpenseReversal: 2026-01-01~2026-06-30 86 | 2026-01-01~2026-09-30 545
+  ProvisionForLoanLeaseAndOtherLosses: 2026-01-01~2026-09-30 7,765 | 2026-07-01~2026-09-30 2,743
+== KEY
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 3,513 | 2026-07-01~2026-09-30 1,239
+  OffBalanceSheetCreditLossLiabilityCreditLossExpenseReversal: 2026-01-01~2026-09-30 -17 | 2026-07-01~2026-09-30 19
+  ProvisionForLoanLeaseAndOtherLosses: 2026-01-01~2026-09-30 259 | 2026-07-01~2026-09-30 61
+  ProvisionForLoanLossesExpensed: 2026-01-01~2026-09-30 276 | 2026-07-01~2026-09-30 42
+== MTB
+  FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal: 2026-01-01~2026-09-30 375 | 2026-07-01~2026-09-30 130
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 4,942 | 2026-07-01~2026-09-30 1,658
+== PNC
+  FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal: 2026-01-01~2026-09-30 542 | 2026-07-01~2026-09-30 141
+  OffBalanceSheetCreditLossLiabilityCreditLossExpenseReversal: 2026-01-01~2026-09-30 34 | 2026-07-01~2026-09-30 40
+== RF
+  FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal: 2026-01-01~2026-09-30 237 | 2026-07-01~2026-09-30 72
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 3,596 | 2026-07-01~2026-09-30 1,230
+  ProvisionForLoanLeaseAndOtherLosses: 2026-01-01~2026-09-30 227 | 2026-07-01~2026-09-30 68
+== SYF
+  ProvisionForLoanLossesExpensed: 2026-01-01~2026-09-30 3,802 | 2026-07-01~2026-09-30 1,266
+== TFC
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 10,262 | 2026-07-01~2026-09-30 3,916
+  ProvisionForLoanLeaseAndOtherLosses: 2026-01-01~2026-09-30 621 | 2026-07-01~2026-09-30 -253
+== USB
+  InterestIncomeExpenseAfterProvisionForLoanLoss: 2026-01-01~2026-09-30 11,324 | 2026-07-01~2026-09-30 3,814
+  ProvisionForLoanLeaseAndOtherLosses: 2026-01-01~2026-09-30 1,768 | 2026-07-01~2026-09-30 654
+== WFC
+  DebtSecuritiesHeldToMaturityCreditLossExpenseReversal: 2026-01-01~2026-09-30 -8 | 2026-07-01~2026-09-30 -4
+  ProvisionForLoanLeaseAndOtherLosses: 2026-01-01~2026-09-30 3,078 | 2026-07-01~2026-09-30 1,029
