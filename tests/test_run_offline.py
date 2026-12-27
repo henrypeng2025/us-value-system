@@ -81,6 +81,9 @@ def _setup(monkeypatch, tmp_path, client_factory):
     px = pd.DataFrame({"Close": 30.0, "Adj Close": 30.0, "Stock Splits": 0.0}, index=idx)
     monkeypatch.setattr(run, "fetch_prices", lambda tickers, log: {t: px for t in tickers})
     monkeypatch.setattr(run, "fetch_10y", lambda log: (pd.Series([4.1, 4.2], index=idx[-2:]), "美国财政部"))
+    monkeypatch.setattr(run, "load_reference", lambda log: {
+        "erp": {"value": 4.6, "date": "2026-12-01"}, "cpi_factor": {"value": 1.4}, "used_saved": [],
+        "betas": {"Total Market (without financials)": {"levered": 1.0, "unlevered_cash": 0.9}}})
     return today
 
 

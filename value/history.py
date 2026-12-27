@@ -15,11 +15,24 @@ import datetime as dt
 
 import pandas as pd
 
-from .facts import (DEBT_PARTS, FLOW_TAGS, INSTANT_TAGS, TTM, Fact, _agree, choose, compute_debt, instant_at,
-                    instant_periods, parse_tag, ttm_at)
+from .facts import (DEBT_PARTS, FLOW_TAGS, INSTANT_TAGS, QUARTER_DAYS, TTM, Fact, _agree, choose, compute_debt,
+                    instant_at, instant_periods, parse_tag, ttm_at)
 
 HIST_FLOWS = ["revenue", "op_income", "pretax_income", "net_income", "cfo", "capex", "sbc", "interest"]
-HIST_YEARS = 11
+# 财报往回取17年（SEC 结构化数据大约从2009年开始）：周期股在过去10年的每个时点，都要有之前至少5年的利润率可算。
+# 市值受股价长度限制，仍然是11年左右。
+HIST_YEARS = 17
+# 只在估值里用的字段（不影响第一期的完整率）
+VAL_FLOW_TAGS = {
+    "da": FLOW_TAGS["da"],
+    "cogs": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
+             "CostOfGoodsSoldExcludingDepreciationDepletionAndAmortization", "CostOfSales"],
+}
+VAL_INSTANT_TAGS = {
+    "inventory": ["InventoryNet", "InventoryNetOfAllowancesCustomerAdvancesAndProgressBillings", "InventoryFinishedGoodsNetOfReserves"],
+    "goodwill": INSTANT_TAGS["goodwill"],
+    "intangibles": INSTANT_TAGS["intangibles"],
+}
 
 
 def ttm_history(gaap: dict, tags: list[str], mode: str, as_of: dt.date | None,
@@ -61,6 +74,29 @@ def ttm_history(gaap: dict, tags: list[str], mode: str, as_of: dt.date | None,
     return out
 
 
+def quarter_values(gaap: dict, tags: list[str], mode: str, as_of: dt.date | None,
+                   since: dt.date | None) -> dict[dt.date, float]:
+    """每个季度末的单季数：直接报了单季就用；没有就用 年初至今 − 上一季的年初至今（第四季 = 全年 − 前三季）。"""
+    out: dict[dt.date, float] = {}
+    for t in tags:
+        per = choose(parse_tag(gaap, t, "USD"), mode, as_of)
+        flows = [f for f in per.values() if f.start is not None and (since is None or f.end >= since)]
+        for f in flows:
+            if f.end in out:
+                continue
+            same_end = [x for x in flows if x.end == f.end]
+            q = [x for x in same_end if QUARTER_DAYS[0] <= x.days <= QUARTER_DAYS[1]]
+            if q:
+                out[f.end] = q[0].val
+                continue
+            for x in sorted(same_end, key=lambda x: x.days):
+                prev = [y for y in flows if y.start == x.start and QUARTER_DAYS[0] <= (x.end - y.end).days <= QUARTER_DAYS[1] + 5]
+                if x.days > QUARTER_DAYS[1] and prev:
+                    out[f.end] = x.val - prev[0].val
+                    break
+    return out
+
+
 def _shares_at(gaap: dict, end: dt.date, mode: str, as_of: dt.date | None) -> Fact | None:
     """期末那一季的加权稀释股数（优先单季）；没有就用基本股数。"""
     for tag in ("WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"):
@@ -98,6 +134,9 @@ def history_rows(cf: dict, as_of: dt.date, mode: str = "latest", years: int = HI
     since = as_of - dt.timedelta(days=int(365.25 * years))
     extra_tags = extra_tags or {}
     flows = {name: ttm_history(gaap, FLOW_TAGS[name] + extra_tags.get(name, []), mode, pit, since) for name in HIST_FLOWS}
+    val_flows = {name: ttm_history(gaap, tags, mode, pit, since) for name, tags in VAL_FLOW_TAGS.items()}
+    val_inst = {name: instant_periods(gaap, tags, "USD", mode, pit) for name, tags in VAL_INSTANT_TAGS.items()}
+    rev_q = quarter_values(gaap, FLOW_TAGS["revenue"], mode, pit, since)
     ends = sorted(set(flows["net_income"]) | set(flows["revenue"]))
     inst = {name: instant_periods(gaap, tags, "USD", mode, pit) for name, tags in INSTANT_TAGS.items()}
     rows = []
@@ -133,6 +172,12 @@ def history_rows(cf: dict, as_of: dt.date, mode: str = "latest", years: int = HI
         for name in ("cash", "st_investments", "equity", "total_assets"):
             f = instant_at(inst[name], e)
             row[name] = f.val if f is not None else None
+        for name, series in val_flows.items():
+            row[f"{name}_ttm"] = series[e].value if e in series else None
+        for name, per in val_inst.items():
+            f = instant_at(per, e)
+            row[name] = f.val if f is not None else None
+        row["revenue_q"] = rev_q.get(e)
         # 股数：加权股数跟"净利润÷每股收益"倒推值核对，差超过25%（常见是标签单位报错，差1000倍）就用倒推值
         sh = _shares_at(gaap, e, mode, pit)
         imp = _implied_at(gaap, e, mode, pit)
@@ -186,8 +231,12 @@ def add_market_data(rows: list[dict], prices: pd.DataFrame | None, tsy: pd.Serie
     """补上：按拆股调整后的股数、季度末股价、市值、企业价值、当时的10年期美债利率。"""
     close = prices["Close"] if prices is not None and "Close" in prices.columns else None
     splits = prices["Stock Splits"].fillna(0) if prices is not None and "Stock Splits" in prices.columns else None
+    first = close.index[0].date() if close is not None and len(close) else None
     for row in rows:
         sh, filed = row.get("shares_reported"), row.get("shares_filed")
+        if first is not None and dt.date.fromisoformat(row["end"]) < first:
+            row["shares"] = None      # 股价还没开始的年份：拆股记录不全，股数没法调整，也用不到
+            continue
         row["shares"] = sh * split_factor_after(splits, dt.date.fromisoformat(filed)) if sh and filed else None
     fix_share_scale(rows)
     for row in rows:

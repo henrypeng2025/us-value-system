@@ -24,12 +24,15 @@ from .custom_tags import apply_custom, describe, fetch_instances, needs_filings,
 from .config import CUSTOM_FLOW_TAGS, DEBT_RATE_MAX, EXTRA_TAGS, NOT_DISCLOSED, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
 from .facts import FLOW_TAGS, extract_company, merge_companyfacts, recent_facts_text, tag_gaps
 from .filings import extract_filings
-from .health import build_health, consecutive_passes, gaps_markdown, health_markdown, history_markdown, spot_check_markdown
+from .health import anomalies, build_health, consecutive_passes, gaps_markdown, health_markdown, history_markdown, spot_check_markdown
 from .history import add_market_data, history_rows
 from .prices import fetch_prices, summarize, yahoo_market_cap
 from .rates import fetch_10y
+from .reference import load_reference
 from .sec import MissingContact, SecClient
 from .universe import fetch_universe
+from .valuation import run_valuation
+from .valuation_report import summary_md, write_csv as write_valuation, write_ratio_history
 from .xbrl import fetch_missing
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -232,6 +235,30 @@ def write_meta(status: str, reason: str, run_utc: dt.datetime, extra: dict | Non
     (DATA / "latest" / "run_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def do_valuation(records: list[dict], health: dict, rate_info: dict, log: FetchLog, as_of: dt.date) -> None:
+    """第二期：五项估值。出错只记下来，不影响数据底座的结果。"""
+    if rate_info.get("value") is None:
+        log.add("估值", False, "没有美债利率，没算")
+        return
+    ref = load_reference(log)
+    params = {"rf": rate_info["value"] / 100, "erp": ref["erp"]["value"] / 100, "erp_pct": ref["erp"]["value"],
+              "erp_date": ref["erp"]["date"], "betas": ref["betas"], "cpi_factor": ref["cpi_factor"]["value"],
+              "used_saved": ref["used_saved"]}
+    blocked = {x["ticker"]: "数据不完整" for x in health.get("incomplete", [])}
+    for r in records:
+        a = anomalies(r)
+        if a:
+            blocked[r["ticker"]] = "数据异常：" + "；".join(a)
+    results = run_valuation(records, params, as_of, blocked)
+    write_valuation(DATA / "latest" / "valuation.csv", results)
+    write_valuation(DATA / "archive" / as_of.isoformat() / "valuation.csv", results)
+    (DATA / "latest" / "valuation.md").write_text(summary_md(results, params, as_of), encoding="utf-8")
+    if os.environ.get("RUN_CONTEXT") == "dev":
+        write_ratio_history(DATA / "logs" / "ratio_history.csv", results)
+    n = sum(1 for r in results if r["status"] == "可估")
+    log.add("估值", True, f"{n} 家可估，{sum(1 for r in results if r['status'] == '出错')} 家出错")
+
+
 def main() -> int:
     run_utc = dt.datetime.now(dt.timezone.utc)
     as_of = run_utc.date()
@@ -326,6 +353,11 @@ def main() -> int:
     archive = DATA / "archive" / as_of.isoformat()
     write_csv(archive / "fundamentals.csv", records)
     (archive / "health.json").write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    try:
+        do_valuation(records, health, rate_info, log, as_of)
+    except Exception as e:  # noqa: BLE001
+        log.add("估值", False, scrub(repr(e))[:300])
 
     status = "ok" if health["pass"] else "partial"
     write_meta(status, f"完整率 {health['completeness']:.1%}", run_utc,
