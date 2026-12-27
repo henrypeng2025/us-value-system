@@ -125,7 +125,7 @@ def test_peak_signal_ignores_seasonality_and_clears():
     s = peak_signals(rows_with([100, 100, 100, 100, 95, 90, 92, 95]))
     assert s[4] is False and s[5] is True and s[6] is True and s[7] is False
     # 存货周转天数比一年前上升超过20% → 亮
-    rows = [{"end": e.isoformat(), "revenue_q": 100 + i, "inventory": inv, "cogs_ttm": 365.0}
+    rows = [{"end": e.isoformat(), "revenue_q": 100 + i, "inventory": inv, "cogs_q": 91.25}
             for i, (e, inv) in enumerate(zip(quarters(6), [50, 50, 50, 50, 61, 62]))]
     assert peak_signals(rows)[4] is True
 
@@ -173,8 +173,8 @@ def test_method_and_parent_tables():
 def test_reference_parsers_and_fallback(tmp_path):
     html = "<b>Implied ERP on December 1, 2026</b> = 4.62% (Trailing 12 month, with adjusted payout); 3.97%"
     assert parse_erp(html) == (4.62, "2026-12-01")
-    f, d = parse_cpi("observation_date,CPIAUCSL\n2015-01-01,200\n2015-12-01,200\n2026-11-01,280\n")
-    assert f == 1.4 and d == "2026-11-01"
+    f, d = parse_cpi('{"Results":{"series":[{"data":[{"year":"2026","period":"M11","value":"331.824"},{"year":"2026","period":"M10","value":"-"},{"year":"2025","period":"M12","value":"324.0"}]}]}}')
+    assert f == 1.4 and d == "2026-11"
     rows = "".join(f"<tr><td>Ind {i}</td><td>10</td><td>1.10</td><td>5%</td><td>2%</td><td>1.0</td><td>1%</td><td>1.05</td></tr>" for i in range(90))
     head = "<tr><td>Industry Name</td><td>Number of firms</td><td>Beta</td><td>D/E Ratio</td><td>Effective Tax rate</td><td>Unlevered beta</td><td>Cash/Firm value</td><td>Unlevered beta corrected for cash</td></tr>"
     assert parse_betas(f"<table>{head}{rows}</table>")["Ind 3"] == {"levered": 1.1, "unlevered_cash": 1.05}

@@ -1,7 +1,7 @@
 """折现率和基准率要用的公开参数：股权风险溢价、行业风险系数、物价倍数。
 
 - 股权风险溢价、行业风险系数：Damodaran（纽约大学）公开网页。
-- 物价倍数（2015年到现在）：美国 CPI，FRED 公开数据。
+- 物价倍数（2015年到现在）：美国 CPI，劳工统计局公开接口。
 每次运行先联网取；取不到就用 data/reference/market_reference.json 里上次存的，并写明日期，绝不当成最新的。
 """
 from __future__ import annotations
@@ -19,7 +19,8 @@ from .common import FetchLog, http_get
 REF_FILE = Path(__file__).resolve().parents[1] / "data" / "reference" / "market_reference.json"
 ERP_URL = "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm"
 BETA_URL = "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html"
-CPI_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2015-01-01"
+CPI_URL = "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0"   # 美国劳工统计局，未季调 CPI-U，免密钥
+CPI_2015 = 237.017   # 2015年平均（1982-84=100），劳工统计局公布
 
 
 def _text(html: str) -> str:
@@ -65,15 +66,15 @@ def parse_betas(html: str) -> dict[str, dict[str, float]]:
 
 
 def parse_cpi(text: str) -> tuple[float, str]:
-    df = pd.read_csv(io.StringIO(text))
-    s = pd.to_numeric(df.iloc[:, 1], errors="coerce")
-    s.index = pd.to_datetime(df.iloc[:, 0])
-    s = s.dropna()
-    base = s[s.index.year == 2015].mean()
-    f = float(s.iloc[-1] / base)
+    """最近一个月的 CPI ÷ 2015年平均。"""
+    data = json.loads(text)["Results"]["series"][0]["data"]
+    pts = [(f"{d['year']}-{d['period'][1:]}", float(d["value"])) for d in data
+           if d["period"].startswith("M") and d["period"] != "M13" and d["value"] not in ("-", "")]
+    month, v = max(pts)
+    f = v / CPI_2015
     if not 1.2 <= f <= 2.5:
         raise ValueError(f"物价倍数异常：{f}")
-    return round(f, 4), s.index[-1].date().isoformat()
+    return round(f, 4), month
 
 
 def load_reference(log: FetchLog, path: Path = REF_FILE, fetch=None) -> dict:
@@ -97,11 +98,11 @@ def load_reference(log: FetchLog, path: Path = REF_FILE, fetch=None) -> dict:
         log.add("行业风险系数（Damodaran）", False, f"沿用 {ref['betas_date']} 的值：{e!r}")
     try:
         v, d = parse_cpi(fetch(CPI_URL))
-        ref["cpi_factor"] = {"value": v, "date": d, "note": "2015年平均到最新一个月的美国 CPI 倍数（FRED CPIAUCSL）"}
-        log.add("物价倍数（FRED CPI）", True, f"{v}", d)
+        ref["cpi_factor"] = {"value": v, "date": d, "note": "2015年平均到最新一个月的美国 CPI-U 倍数（劳工统计局）"}
+        log.add("物价倍数（劳工统计局 CPI）", True, f"{v}", d)
     except Exception as e:  # noqa: BLE001
         ref["used_saved"].append("物价倍数")
-        log.add("物价倍数（FRED CPI）", False, f"沿用旧值：{e!r}")
+        log.add("物价倍数（劳工统计局 CPI）", False, f"沿用旧值：{e!r}")
     save = {k: v for k, v in ref.items() if k != "used_saved"}
     path.write_text(json.dumps(save, ensure_ascii=False, indent=1), encoding="utf-8")
     return ref

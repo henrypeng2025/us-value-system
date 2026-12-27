@@ -143,8 +143,9 @@ def peak_signals(rows: list[dict]) -> list[bool]:
 def _dio(rows: list[dict], i: int) -> float | None:
     if i < 0:
         return None
-    inv, cogs = _num(rows[i].get("inventory")), _num(rows[i].get("cogs_ttm"))
-    return inv / cogs * 365 if inv is not None and cogs and cogs > 0 else None
+    # 用最近一季的营业成本：用过去12个月的话，公司高速增长时分母偏小，天数会被算高（英伟达就会误报）
+    inv, cogs = _num(rows[i].get("inventory")), _num(rows[i].get("cogs_q"))
+    return inv / cogs * 91.25 if inv is not None and cogs and cogs > 0 else None
 
 
 def normalized_at(rows: list[dict], i: int, ai: bool, peak: bool) -> dict | None:
@@ -220,6 +221,21 @@ def discount_rate(rf: float, erp: float, beta: float) -> float:
     return rf + erp * max(beta, BETA_FLOOR)
 
 
+def _key(name: str) -> str:
+    return "".join(c for c in name.lower() if c.isalnum())
+
+
+def beta_for(betas: dict, name: str) -> dict | None:
+    """按名字找行业风险系数；网页上的写法有时多空格、少标点，所以只比字母和数字。"""
+    if name in betas:
+        return betas[name]
+    want = _key(name)
+    for k, v in betas.items():
+        if _key(k) == want:
+            return v
+    return None
+
+
 def dcf_value(cash: float, g: float, r: float) -> float:
     pv = sum(cash * (1 + g) ** t / (1 + r) ** t for t in range(1, 11))
     return pv + cash * (1 + g) ** 10 * (1 + PERPETUAL) / (r - PERPETUAL) / (1 + r) ** 10
@@ -268,6 +284,7 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
         rows = rows[:-1] + [{**last, **{k: cur.get(k) for k in ("fcf", "fcf_u")}}]
 
     win = _window(rows, _d(pend) if pend else as_of)
+    out["_ratio_hist"]["op_margin"] = [(d.isoformat(), 100 * v, None) for d, v in margin_points(win, "op_income_ttm")]
     # ④ 是不是周期股（金融、REITs、公用事业不做）
     can_cycle = method in (ind.GENERAL, ind.CAPTIVE)
     listed = can_cycle and ind.listed_cyclical(sector, sub)
@@ -276,6 +293,9 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
     out["cyclical"] = "名单" if listed else ("数据" if by_data else "")
     cyc = listed or by_data
     peaks = peak_signals(rows) if ai else [False] * len(rows)
+    if ai:
+        out["_ratio_hist"]["dio"] = [(r["end"], _dio(rows, i), None) for i, r in enumerate(rows) if _dio(rows, i) is not None]
+        out["_ratio_hist"]["revenue_q_b"] = [(r["end"], r["revenue_q"] / 1e9, None) for r in rows if _num(r.get("revenue_q")) is not None]
     norms = [normalized_at(rows, i, ai, peaks[i]) if cyc else None for i in range(len(rows))]
     norm = norms[-1] if norms else None
     if cyc and norm is None:
@@ -340,7 +360,10 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
         out["notes"].append("历史比较只用了一个比率")
 
     # ③ 反向DCF
-    b = params["betas"].get(ind.damodaran_name(sub)) or params["betas"]["Total Market (without financials)"]
+    b = beta_for(params["betas"], ind.damodaran_name(sub))
+    if b is None:
+        b = beta_for(params["betas"], "Total Market (without financials)") or {"levered": 1.0, "unlevered_cash": 0.9}
+        out["notes"].append("行业风险系数用全市场平均")
     on_ev = method == ind.GENERAL
     r = discount_rate(rf, params["erp"], b["unlevered_cash"] if on_ev else b["levered"])
     out["discount_rate"] = r

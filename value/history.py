@@ -137,6 +137,7 @@ def history_rows(cf: dict, as_of: dt.date, mode: str = "latest", years: int = HI
     val_flows = {name: ttm_history(gaap, tags, mode, pit, since) for name, tags in VAL_FLOW_TAGS.items()}
     val_inst = {name: instant_periods(gaap, tags, "USD", mode, pit) for name, tags in VAL_INSTANT_TAGS.items()}
     rev_q = quarter_values(gaap, FLOW_TAGS["revenue"], mode, pit, since)
+    cogs_q = quarter_values(gaap, VAL_FLOW_TAGS["cogs"], mode, pit, since)
     ends = sorted(set(flows["net_income"]) | set(flows["revenue"]))
     inst = {name: instant_periods(gaap, tags, "USD", mode, pit) for name, tags in INSTANT_TAGS.items()}
     rows = []
@@ -178,6 +179,7 @@ def history_rows(cf: dict, as_of: dt.date, mode: str = "latest", years: int = HI
             f = instant_at(per, e)
             row[name] = f.val if f is not None else None
         row["revenue_q"] = rev_q.get(e)
+        row["cogs_q"] = cogs_q.get(e)
         # 股数：加权股数跟"净利润÷每股收益"倒推值核对，差超过25%（常见是标签单位报错，差1000倍）就用倒推值
         sh = _shares_at(gaap, e, mode, pit)
         imp = _implied_at(gaap, e, mode, pit)
