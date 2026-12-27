@@ -273,6 +273,11 @@ def do_valuation(records: list[dict], health: dict, rate_info: dict, log: FetchL
     (DATA / "latest" / "valuation.md").write_text(summary_md(results, params, as_of), encoding="utf-8")
     if os.environ.get("RUN_CONTEXT") == "dev":
         write_ratio_history(DATA / "logs" / "ratio_history.csv", results)
+        # 试算 AI 单独标准用的原料（只在测试分支写）：AI 相关公司每个季度末的12个月数字，不含股价
+        keep = ["end", "revenue_ttm", "op_income_ttm", "net_income_ttm", "cfo_ttm", "capex_ttm", "sbc_ttm", "da_ttm", "interest_ttm", "fcf",
+                "fcf_u", "equity", "debt", "cash", "st_investments", "market_cap", "ev", "revenue_q", "tsy10y"]
+        pd.DataFrame([{"ticker": r["ticker"], **{k: x.get(k) for k in keep}} for r in results if r.get("ai_related") for x in r.get("_rows") or []]
+                     ).to_csv(DATA / "logs" / "ai_inputs.csv", index=False, float_format="%.6g")
     n = sum(1 for r in results if r["status"] == "可估")
     log.add("估值", True, f"{n} 家可估，{sum(1 for r in results if r['status'] == '出错')} 家出错；"
             + "，".join(f"{b} {len(lists.pick(results, b))}" for b in (lists.CAND, lists.BACKUP, lists.TRAP, lists.WATCH, lists.SKIP)))
