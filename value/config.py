@@ -95,6 +95,14 @@ CUSTOM_FLOW_TAGS: dict[str, dict[str, list[list[str]]]] = {
     "XOM": {"sbc": [["AmortizationOfStockBasedAwards"]]},
 }
 
+# 有息负债不用标准标签、或只在带维度的数字里报的公司（2026-12-27 逐家看过最近一份季报原文）：
+# 左边是标准标签，右边是这家公司实际用的名字；把后者的数放到前者名下，其余计算不变。
+CUSTOM_DEBT_TAGS: dict[str, dict[str, list[str]]] = {
+    "ORCL": {"LongTermDebtNoncurrent": ["LongTermNotesAndLoans"], "LongTermDebtCurrent": ["NotesPayableCurrent"]},
+    "TMUS": {"LongTermDebtNoncurrent": ["LongTermDebtNoncurrent[RelatedPartyTransactionsByRelatedPartyAxis=NonrelatedPartyMember]"]},
+    "NVR": {"SeniorNotes": ["SeniorNotes[StatementBusinessSegmentsAxis=HomeBuildingSegmentMember]"]},
+}
+
 # 逐家查过、财报里确实没有单独列出的（2026-12-22）：按0算，并标出来；估值字段齐全率里不算缺。
 # 资本开支：现金流量表里没有单独一行，只有很小的"其他投资活动"。
 # 股权激励：没有单独披露费用金额（有的只有"发给员工的股票价值"或"员工福利和股权激励"合计，都不是这个数，不拿来凑）。

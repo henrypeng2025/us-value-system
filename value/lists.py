@@ -23,7 +23,7 @@ MAX_DROP = 0.90
 MARKS = [("股权激励用的是截至", "股权激励是旧数"), ("有息负债用的是", "负债是旧数"), ("有息负债未取到", "负债没披露，按0"),
          ("有息负债可能不全", "负债可能不全"), ("口径可能不同的标签", "口径混用"), ("股权激励未报告", "股权激励没报，按0"),
          ("没有单独披露股权激励", "股权激励没披露，按0"), ("没有单独列资本开支", "资本开支没披露，按0"), ("Yahoo 总市值倒推", "股数用备用来源"),
-         ("改用倒推股数", "股数是倒推的"), ("股数口径可疑", "股数口径可疑"), ("不像拆股", "刚分拆过业务"), ("资产负债表日", "资产负债表日期不一致")]
+         ("改用倒推股数", "股数是倒推的"), ("股数口径可疑", "股数口径可疑"), ("不像拆股", "刚分拆过业务"), ("去年同期的数被改过", "业务口径变过"), ("资产负债表日", "资产负债表日期不一致")]
 
 
 def data_marks(rec: dict) -> list[str]:
@@ -35,6 +35,9 @@ def data_marks(rec: dict) -> list[str]:
     if "可能不全" in (rec.get("debt_method") or "") and "负债可能不全" not in out:
         out.append("负债可能不全")
     return out
+
+
+NOTE_MARKS = {"净利润比前两年高很多，可能含一次性收益": "净利润可能含一次性收益", "历史比较只用了一个比率": "历史比较只用了一个比率"}
 
 
 def _gate1_at(r: dict, drop: float) -> bool:
@@ -77,7 +80,7 @@ def build(results: list[dict], records: list[dict]) -> list[dict]:
         flags = rf.check(rec, r) if r["status"] == "可估" else {}
         r["_flags"] = flags
         r["flags_lit"], r["flags_unknown"] = rf.lit(flags), rf.unknown(flags)
-        r["marks"] = data_marks(rec)
+        r["marks"] = data_marks(rec) + [NOTE_MARKS[n] for n in r.get("notes") or [] if n in NOTE_MARKS]
         r["new_results"] = rec.get("new_results_8k") or ""
         r["market_cap"], r["ai_related"] = rec.get("market_cap"), ind.ai_related(r["ticker"], r.get("sub_industry") or "")
         r["rank"], r["drop_needed"], r["price_needed"], r["stuck_at"] = None, None, None, ""

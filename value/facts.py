@@ -86,11 +86,14 @@ INSTANT_TAGS: dict[str, list[str]] = {
     "op_lease_noncurrent": ["OperatingLeaseLiabilityNoncurrent"],
     "op_lease_current": ["OperatingLeaseLiabilityCurrent"],
 }
+DEBT_SPLIT_RATIO = 1.3
 DEBT_PARTS = ("ltd_total", "ltd_noncurrent", "ltd_current", "debt_current", "st_borrowings", "notes", "secured")
 
 # 主要的期间型字段：它们的最新一期必须跟公司最新一期对齐，否则不用
 SBC_OLD_MAX_DAYS = 400   # 股权激励只有旧期间的数时，最多往回用多久的
 ALIGNED_FLOWS = ["revenue", "op_income", "pretax_income", "net_income", "cfo", "capex", "sbc", "da", "interest"]
+RESTATED_NOTE = 0.03     # 去年同期被改动超过12个月合计的3%就标出来（超过10%不估值，见 valuation.py）
+RESTATED_CN = {"revenue": "收入", "op_income": "经营利润", "pretax_income": "税前利润", "cfo": "经营现金流"}
 FIELD_CN = {"revenue": "收入", "op_income": "经营利润", "net_income": "净利润", "cfo": "经营现金流", "capex": "资本开支"}
 
 
@@ -233,6 +236,22 @@ def ttm_at(periods: dict[tuple, Fact], end: dt.date) -> TTM | None:
     return None
 
 
+def restated_share(gaap: dict, t: TTM | None) -> float | None:
+    """上年同期的数后来被改了多少，占最近12个月合计的比例（负数 = 改小了）。
+
+    分拆或终止经营以后，新季报会把去年同期改成不含分出去业务的数，但上年全年还是原来的口径：
+    "年初至今 + 上年全年 − 上年同期"就混了两种口径（安波福2026年分拆，12个月收入算成206亿，实际约127亿）。
+    """
+    if t is None or len(t.parts) != 3 or not t.value:
+        return None
+    _, fy, prev = t.parts
+    old = [f for f in parse_tag(gaap, prev.tag, "USD") if (f.start, f.end) == (prev.start, prev.end) and f.filed <= fy.filed]
+    if not old:
+        return None
+    first = min(old, key=lambda f: (f.filed, f.accn))
+    return (prev.val - first.val) / abs(t.value)
+
+
 def ttm_series(periods: dict[tuple, Fact], since: dt.date | None = None) -> list[TTM]:
     ends = sorted({e for (s, e) in periods if s is not None and (since is None or e >= since)})
     out = []
@@ -267,7 +286,10 @@ def compute_debt(inst: dict[str, Fact | None]) -> tuple[float, str]:
     """有息负债。不同公司的报法不同，按固定顺序组合，并记下用的哪种组合。"""
     v = {k: (f.val if f is not None else None) for k, f in inst.items()}
     stb = v.get("st_borrowings") or 0.0
-    if v.get("ltd_total") is not None:
+    # 有的公司用"长期债务"标签报的只是其中一小块（万豪只报了2300万，实际160多亿）：
+    # 非流动加流动比它多出两成以上时，用后者
+    split = (v.get("ltd_noncurrent") or 0.0) + (v.get("debt_current") if v.get("debt_current") is not None else (v.get("ltd_current") or 0.0) + stb)
+    if v.get("ltd_total") is not None and not (v.get("ltd_noncurrent") is not None and split > DEBT_SPLIT_RATIO * (v["ltd_total"] + stb)):
         return v["ltd_total"] + stb, "长期债务合计+短期借款"
     if v.get("ltd_noncurrent") is not None:
         if v.get("debt_current") is not None:
@@ -509,6 +531,16 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest",
             detail[name] = {"value": t.value, "end": t.end.isoformat(), "method": t.method + (f"（{t.note}）" if t.note else ""),
                             "tags": sorted({p.tag for p in t.parts}),
                             "filed": t.available.isoformat(), "accn": t.parts[0].accn}
+
+    # 分拆、终止经营：去年同期被改过，12个月合计就混了两种口径
+    changed = {k: restated_share(gaap, ttms.get(k)) for k in ("revenue", "op_income", "pretax_income", "cfo")}
+    if rec.get("op_income_ttm") is not None:
+        changed.pop("pretax_income")
+    changed = {k: x for k, x in changed.items() if x is not None}
+    rec["restated_share"] = max(changed.values(), key=abs) if changed else None
+    if rec["restated_share"] is not None and abs(rec["restated_share"]) >= RESTATED_NOTE:
+        flags.append("去年同期的数被改过（" + "，".join(f"{RESTATED_CN[k]}影响{100 * x:+.0f}%" for k, x in changed.items() if abs(x) >= RESTATED_NOTE)
+                     + "），多半是分拆或终止经营，12个月合计混了两种口径")
 
     # 经营利润：没有报告值时，用税前利润+利息支出推算，并标出来
     rec["op_income_method"] = "报告值" if rec.get("op_income_ttm") is not None else None

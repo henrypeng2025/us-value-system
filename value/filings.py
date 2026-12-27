@@ -18,6 +18,7 @@ NEXT_QUARTER_DAYS = 80   # 业绩公告要在最近报告期末至少80天之后
 def extract_filings(sub: dict | None, as_of: dt.date) -> dict:
     out = {"last_periodic_form": None, "last_periodic_filed": None, "last_periodic_report_date": None,
            "nt_filing_12m": None, "restatement_12m": None, "auditor_change_12m": None, "new_results_8k": None,
+           "filing_events": None,
            "sic": None, "sic_description": None}
     if not sub:
         return out
@@ -32,6 +33,7 @@ def extract_filings(sub: dict | None, as_of: dt.date) -> dict:
     year_ago = as_of - dt.timedelta(days=365)
     nt = restate = auditor = False
     results: list[dt.date] = []
+    events: list[str] = []
     last: tuple | None = None
     for i in range(n):
         try:
@@ -46,12 +48,15 @@ def extract_filings(sub: dict | None, as_of: dt.date) -> dict:
         if filed >= year_ago:
             if form.startswith("NT 10-K") or form.startswith("NT 10-Q"):
                 nt = True
+                events.append(f"{dates[i]} 延迟申报（{form}）")
             if form.startswith("8-K"):
                 its = str(items[i] if i < len(items) else "")
                 restate = restate or "4.02" in its
                 auditor = auditor or "4.01" in its
+                events += [f"{dates[i]} {cn}" for code, cn in (("4.02", "宣布旧财报不可靠"), ("4.01", "更换审计师")) if code in its]
                 if "2.02" in its:
                     results.append(filed)
+    out["filing_events"] = "；".join(sorted(events)) or None
     if last is not None:
         out["last_periodic_form"], filed, report = last
         out["last_periodic_filed"] = filed.isoformat()

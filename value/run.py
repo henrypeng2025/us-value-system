@@ -22,8 +22,8 @@ import pandas as pd
 
 from . import lists, tracking
 from .common import FetchLog, scrub
-from .custom_tags import apply_custom, describe, fetch_instances, needs_filings, recent_filings
-from .config import CUSTOM_FLOW_TAGS, DEBT_RATE_MAX, EXTRA_TAGS, NOT_DISCLOSED, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
+from .custom_tags import alias_instants, apply_custom, describe, fetch_instances, needs_filings, recent_filings
+from .config import CUSTOM_DEBT_TAGS, CUSTOM_FLOW_TAGS, DEBT_RATE_MAX, EXTRA_TAGS, NOT_DISCLOSED, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
 from .facts import FLOW_TAGS, extract_company, merge_companyfacts, recent_facts_text, tag_gaps
 from .filings import extract_filings
 from .health import anomalies, build_health, consecutive_passes, gaps_markdown, health_markdown, history_markdown, spot_check_markdown
@@ -48,7 +48,7 @@ COLUMNS = [
     "intangibles", "total_assets", "operating_lease", "shares", "shares_source", "shares_date", "diluted_shares", "eps_check",
     "price_ticker", "price_date", "price_years", "splits", "split_adjust", "market_cap", "ev",
     "history_years", "history_points", "revenue_tag",
-    "nt_filing_12m", "restatement_12m", "auditor_change_12m", "new_results_8k", "sic", "sic_description",
+    "nt_filing_12m", "restatement_12m", "auditor_change_12m", "filing_events", "new_results_8k", "restated_share", "sic", "sic_description",
     "last_periodic_report_date", "stale_numbers", "implied_shares", "xbrl_added", "flags", "error",
 ]
 
@@ -86,8 +86,16 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
                     sources, custom_notes = fetch_instances(client, recent_filings(subs))
                 for field, tags in apply_custom(cf, sources, spec).items():
                     extra_tags[field] = tags + extra_tags.get(field, [])
+            debt_spec = CUSTOM_DEBT_TAGS.get(ticker)
+            if debt_spec:
+                gaap_tags = cf.get("facts", {}).get("us-gaap", {})
+                srcs = [] if all(n in gaap_tags for names in debt_spec.values() for n in names) else \
+                    fetch_instances(client, recent_filings([(int(company["cik"]), sub)]))[0]
+                alias_instants(cf, srcs, debt_spec)
             facts_rec, detail = extract_company(cf, as_of, mode="latest", extra_tags=extra_tags)
             rec.update(facts_rec)
+            if debt_spec:
+                rec["flags"].append("有息负债按逐家核对的标签取")
             for field in (spec or {}):
                 cn = {"capex": "资本开支", "sbc": "股权激励"}.get(field, field)
                 if rec.get(f"{field}_ttm") is not None:

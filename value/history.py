@@ -28,7 +28,8 @@ VAL_FLOW_TAGS = {
     "cogs": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
              "CostOfGoodsSoldExcludingDepreciationDepletionAndAmortization", "CostOfSales"],
     "interest_paid": ["InterestPaidNet", "InterestPaid"],     # 没单独披露利息支出时，用实际付的利息代替（只用在负债红旗）
-    "dividends": ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends", "PaymentsOfOrdinaryDividends"],
+    "dividends": ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends", "PaymentsOfOrdinaryDividends", "DividendsCommonStockCash",
+                  "DividendsCash", "Dividends", "DividendsCommonStock"],
     "provision": ["ProvisionForLoanLeaseAndOtherLosses", "ProvisionForLoanAndLeaseLosses", "ProvisionForLoanLossesExpensed",
                   "ProvisionForCreditLosses", "FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal"],
 }
@@ -111,6 +112,17 @@ def _shares_at(gaap: dict, end: dt.date, mode: str, as_of: dt.date | None) -> Fa
     return None
 
 
+def _cover_at(facts: dict, end: dt.date, mode: str, as_of: dt.date | None) -> Fact | None:
+    """上面都没有时：这一季财报封面的流通股数（封面日期在期末之后10到80天），或资产负债表日的流通股数。"""
+    cover = [f for f in choose(parse_tag(facts.get("dei", {}), "EntityCommonStockSharesOutstanding", "shares"), mode, as_of).values()
+             if 10 <= (f.end - end).days <= 80 and f.val > 0]
+    if cover:
+        return min(cover, key=lambda f: f.end)
+    bs = [f for f in choose(parse_tag(facts.get("us-gaap", {}), "CommonStockSharesOutstanding", "shares"), mode, as_of).values()
+          if abs((f.end - end).days) <= 3 and f.val > 0]
+    return bs[0] if bs else None
+
+
 def _implied_at(gaap: dict, end: dt.date, mode: str, as_of: dt.date | None) -> tuple[float, dt.date] | None:
     """净利润 ÷ 每股收益 倒推的股数（同一期间、优先单季），附申报日期用于拆股调整。"""
     ni = {k: f for k, f in choose(parse_tag(gaap, "NetIncomeLoss", "USD"), mode, as_of).items()
@@ -191,6 +203,10 @@ def history_rows(cf: dict, as_of: dt.date, mode: str = "latest", years: int = HI
             row["shares_reported"], row["shares_filed"], row["shares_source"] = sh.val, sh.filed.isoformat(), "加权股数"
         elif imp is not None and imp[0] > 0:
             row["shares_reported"], row["shares_filed"], row["shares_source"] = imp[0], imp[1].isoformat(), "净利润÷每股收益"
+        elif sh is None and imp is None:
+            cv = _cover_at(facts, e, mode, pit)
+            if cv is not None:
+                row["shares_reported"], row["shares_filed"], row["shares_source"] = cv.val, cv.filed.isoformat(), "流通股数"
         row["filed"] = max(filed).isoformat() if filed else None
         row["mixed_tags"] = "、".join(mixed)
         rows.append(row)
@@ -233,6 +249,22 @@ def fix_share_scale(rows: list[dict]) -> None:
                 break
 
 
+DEBT_RATE_HIGH = 0.12       # 利息按12%的利率倒推负债：这样还比报出来的负债多很多，说明负债没取全
+DEBT_GAP_MAX = 0.05         # 差额超过市值的5%才算影响结果
+
+
+def debt_gap(debt: float | None, interest: float | None, mcap: float | None) -> float:
+    """按利息倒推，有息负债至少少算了市值的百分之几（0 = 看不出少算）。"""
+    if not interest or not mcap or interest <= 0 or mcap <= 0:
+        return 0.0
+    return max(0.0, (interest / DEBT_RATE_HIGH - (debt or 0.0)) / mcap)
+
+
+def row_interest(row: dict) -> float | None:
+    v = [row.get(k) for k in ("interest_ttm", "interest_paid_ttm") if row.get(k) is not None]
+    return max(v) if v else None
+
+
 def add_market_data(rows: list[dict], prices: pd.DataFrame | None, tsy: pd.Series | None) -> list[dict]:
     """补上：按拆股调整后的股数、季度末股价、市值、企业价值、当时的10年期美债利率。"""
     close = prices["Close"] if prices is not None and "Close" in prices.columns else None
@@ -253,6 +285,8 @@ def add_market_data(rows: list[dict], prices: pd.DataFrame | None, tsy: pd.Serie
             row["ev"] = row["market_cap"] + row["debt"] - row["cash"] - (row.get("st_investments") or 0.0)
         else:
             row["ev"] = None
+        if row["ev"] is not None and debt_gap(row.get("debt"), row_interest(row), row["market_cap"]) > DEBT_GAP_MAX:
+            row["ev"], row["debt_partial"] = None, True      # 负债没取全的季度，企业价值会算小，不用
         if tsy is not None and not tsy.empty:
             s = tsy[tsy.index <= pd.Timestamp(end)]
             row["tsy10y"] = float(s.iloc[-1]) if not s.empty and (pd.Timestamp(end) - s.index[-1]).days <= 7 else None

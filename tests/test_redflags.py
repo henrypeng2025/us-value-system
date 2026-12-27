@@ -177,3 +177,56 @@ def test_universe_fixes():
     assert list(c["ticker"]) == ["BBB", "CCC"] and c.iloc[0]["sub_industry"] == "yy"
     assert "可以删掉" in notes[3] and "还没到" in notes[4]
     assert member_changes(build_companies(raw), c) == ["调入：CCC C", "调出：AAA A"]
+
+
+# ---------- 2026-12-27 核对第一份名单时发现的几个问题 ----------
+
+def _item(s, e, v, filed, form="10-Q"):
+    return {"start": s, "end": e, "val": v, "filed": filed, "form": form, "accn": filed}
+
+
+def test_spin_off_mixes_two_bases():
+    from value.facts import best_ttm, restated_share
+    items = [_item("2025-01-01", "2025-12-31", 200.0, "2026-02-01", "10-K"), _item("2025-01-01", "2025-09-30", 150.0, "2025-10-30"),
+             _item("2026-01-01", "2026-09-30", 95.0, "2026-10-30"), _item("2025-01-01", "2025-09-30", 92.0, "2026-10-30")]
+    gaap = {"Revenues": {"units": {"USD": items}}}
+    t = best_ttm(gaap, ["Revenues"], "latest", None)
+    assert t.value == 95 + 200 - 92                                        # 混了：多算了一整年已分出去的业务
+    assert restated_share(gaap, t) == pytest.approx((92 - 150) / t.value)  # 查得出来
+    gaap["Revenues"]["units"]["USD"][3]["val"] = 150.0
+    assert restated_share(gaap, best_ttm(gaap, ["Revenues"], "latest", None)) == 0
+    rows = make()
+    rec = dict(rec_from(rows), restated_share=-0.25)
+    assert value_company(rec, rows, PARAMS, AS_OF)["reason"].startswith("刚分拆")
+
+
+def test_debt_total_tag_that_covers_only_a_slice():
+    from value.facts import Fact, compute_debt
+    f = lambda v: Fact(None, dt.date(2026, 9, 30), v, dt.date(2026, 11, 1), "10-Q", "a", "t")  # noqa: E731
+    none = {k: None for k in ("ltd_total", "ltd_noncurrent", "ltd_current", "debt_current", "st_borrowings", "notes", "secured")}
+    assert compute_debt({**none, "ltd_total": f(23), "ltd_noncurrent": f(16434), "ltd_current": f(409)})[0] == 16843
+    assert compute_debt({**none, "ltd_total": f(1000), "ltd_noncurrent": f(950), "ltd_current": f(100)})[0] == 1000
+
+
+def test_missing_debt_blocks_valuation():
+    from value.history import debt_gap
+    assert debt_gap(0.4e9, 1.25e9, 44e9) > 0.05 and debt_gap(27e9, 1.25e9, 44e9) == 0 and debt_gap(0, 5e6, 10e9) < 0.05
+    rows = make()
+    rec = dict(rec_from(rows), interest_ttm=1e9, debt=0.0)
+    assert "有息负债没取全" in value_company(rec, rows, PARAMS, AS_OF)["reason"]
+    rows[-5]["debt"] = 9e9                       # 一年前的负债对得上：是今年还了债
+    assert value_company(rec, rows, PARAMS, AS_OF)["status"] == "可估"
+
+
+def test_reit_uses_operating_cash_flow_not_property_gains():
+    rows = make(cfo_ttm=lambda i: 1e9, net_income_ttm=lambda i: 5e9 if i == N - 1 else 0.3e9)
+    r = value_company(rec_from(rows, sector="Real Estate", sub="Office REITs"), rows, PARAMS, AS_OF)
+    assert r["r_ffo_mcap"] == pytest.approx(100 * 1e9 / 20e9) and r["s1"] < 70
+
+
+def test_company_specific_debt_names():
+    from value.custom_tags import alias_instants
+    cf = {"facts": {"us-gaap": {"LongTermNotesAndLoans": {"units": {"USD": [{"end": "2026-08-31", "val": 5.0}]}}}}}
+    src = {"facts": {"dims": {"X[Y=Z]": {"units": {"USD": [{"end": "2026-09-30", "val": 7.0}]}}}}}
+    alias_instants(cf, [src], {"LongTermDebtNoncurrent": ["LongTermNotesAndLoans", "X[Y=Z]"]})
+    assert [i["val"] for i in cf["facts"]["us-gaap"]["LongTermDebtNoncurrent"]["units"]["USD"]] == [5.0, 7.0]

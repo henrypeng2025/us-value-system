@@ -16,6 +16,7 @@ import math
 
 from . import industry as ind
 from .baserates import prob_achieved
+from .history import DEBT_GAP_MAX, debt_gap
 
 RULE_VERSION = "2.1-试算"
 
@@ -33,6 +34,8 @@ AI_ABOVE_QUARTERS = 8    # 利润率连续8个季度高于10年中位数 → 放
 DIO_RISE = 1.20          # 存货周转天数比一年前上升超过20%
 STOCK_SIGNAL_GROWTH = 0.10   # 存货信号只在收入也不再增长时算数：最近一季环比下降、同比增长不到10%
 CASH_QUALITY_MIN = 0.60
+RESTATED_MAX = 0.10      # 去年同期被改动超过12个月合计的10%（分拆、终止经营）：口径混了，等下一份年报再估
+ONE_OFF = 1.5            # 最近12个月净利润是前两年平均的1.5倍以上：可能含一次性收益，名单上标出来
 
 
 def _d(s: str) -> dt.date:
@@ -62,9 +65,19 @@ def clean_rows(rows: list[dict], as_of: dt.date) -> list[dict]:
         r["fcf_u"] = r["fcf"] + (1 - TAX) * (_num(r.get("interest_ttm")) or 0.0) if r["fcf"] is not None else None
         g, itg, eq = _num(r.get("goodwill")) or 0.0, _num(r.get("intangibles")) or 0.0, _num(r.get("equity"))
         r["tbv"] = eq - g - itg if eq is not None else None
-        ni, da = _num(r.get("net_income_ttm")), _num(r.get("da_ttm"))
-        r["ffo"] = ni + da if ni is not None and da is not None else None
+        # REITs 用经营现金流代替 FFO："净利润 + 折旧"会把卖房收益算进去（卡姆登2026年卖加州资产，净利润里有9.7亿是卖房收益）；
+        # 经营现金流不含卖房收益和减值，跟公司自己公布的 FFO 很接近
+        r["ffo"] = cfo
     return out
+
+
+def _drop_bad_cover(rows: list[dict], rec: dict) -> list[dict]:
+    """股数来自财报封面的季度：最新一季跟现在用的股数对得上才用（多类股票的封面常常只报其中一类）。"""
+    cv = [r for r in rows if r.get("shares_source") == "流通股数" and r.get("shares")]
+    now = _num(rec.get("shares"))
+    if not cv or (now and abs(cv[-1]["shares"] / now - 1) < 0.15):
+        return rows
+    return [{**r, "shares": None, "market_cap": None, "ev": None} if r.get("shares_source") == "流通股数" else r for r in rows]
 
 
 def _window(rows: list[dict], end: dt.date, years: float = HISTORY_YEARS) -> list[dict]:
@@ -194,7 +207,7 @@ def normalized_at(rows: list[dict], i: int, ai: bool, peak: bool) -> dict | None
 # ---------- ① 跟自己历史比 ----------
 
 RATIO_CN = {"op_ev": "经营利润÷企业价值", "op_mcap": "经营利润÷市值", "fcf_mcap": "自由现金流÷市值",
-            "ni_mcap": "净利润÷市值", "tbv_mcap": "有形净资产÷市值", "bv_mcap": "净资产÷市值", "ffo_mcap": "FFO÷市值"}
+            "ni_mcap": "净利润÷市值", "tbv_mcap": "有形净资产÷市值", "bv_mcap": "净资产÷市值", "ffo_mcap": "经营现金流÷市值"}
 METHOD_RATIOS = {ind.GENERAL: ("op_ev", "fcf_mcap"), ind.CAPTIVE: ("op_mcap", "fcf_mcap"), ind.UTILITY: ("op_ev",),
                  ind.BROKER: ("op_mcap", "ni_mcap"), ind.BANK: ("tbv_mcap", "ni_mcap"),
                  ind.INSURANCE: ("bv_mcap", "ni_mcap"), ind.REIT: ("ffo_mcap",)}
@@ -286,7 +299,7 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
     method = ind.method_of(rec["ticker"], sector, sub)
     out: dict = {"ticker": rec["ticker"], "name": rec.get("name"), "sector": sector, "sub_industry": sub, "method": method,
                  "period_end": rec.get("period_end"), "notes": [], "_ratio_hist": {}}
-    rows = clean_rows(rows, as_of)
+    rows = clean_rows(_drop_bad_cover(rows, rec), as_of)
     pend = rec.get("period_end")
     rows = [r for r in rows if not pend or _d(r["end"]) <= _d(pend)]
     last = rows[-1] if rows else None
@@ -297,6 +310,7 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
             cur[k] = rec[k]
     cur["sbc_ttm"] = _num(rec.get("sbc_ttm")) or 0.0
     cfo, capex = _num(rec.get("cfo_ttm")), _num(rec.get("capex_ttm"))
+    cur["ffo"] = cfo
     cur["fcf"] = cfo - capex - cur["sbc_ttm"] if cfo is not None and capex is not None else None
     cur["fcf_u"] = cur["fcf"] + (1 - TAX) * (_num(rec.get("interest_ttm")) or 0.0) if cur["fcf"] is not None else None
     if rows:
@@ -328,9 +342,10 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
 
     # 能不能估
     if method in (ind.BANK, ind.INSURANCE, ind.REIT, ind.BROKER, ind.UTILITY):
-        need = {ind.BANK: "tbv", ind.INSURANCE: "equity", ind.REIT: "ffo"}.get(method, "op_income_ttm")
+        need = {ind.BANK: "tbv", ind.INSURANCE: "equity", ind.REIT: "ffo", ind.BROKER: "net_income_ttm"}.get(method, "op_income_ttm")
+        need_cn = {ind.BANK: "有形净资产", ind.INSURANCE: "净资产", ind.REIT: "经营现金流", ind.BROKER: "净利润"}.get(method, "经营利润")
         profit = _num(cur.get("ffo" if method == ind.REIT else "net_income_ttm"))
-        missing = [n for n, v in (("市值", mcap), (need, _num(cur.get(need)))) if v is None]
+        missing = [n for n, v in (("市值", mcap), (need_cn, _num(cur.get(need)))) if v is None]
     else:
         profit = norm["op"] if norm else _num(cur.get("op_income_ttm"))
         missing = [n for n, v in (("市值", mcap), ("收入", _num(cur.get("revenue_ttm"))), ("经营利润", _num(cur.get("op_income_ttm"))),
@@ -339,7 +354,16 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
             missing.append("企业价值")
         if cyc and norm is None:
             missing.append("正常化利润")
-    if missing:
+    before = next((r for r in reversed(rows[:-1]) if 330 <= (_d(rows[-1]["end"]) - _d(r["end"])).days <= 400), None) if rows else None
+    interest = max((x for x in (_num(rec.get("interest_ttm")), _num(cur.get("interest_paid_ttm"))) if x is not None), default=None)
+    # 负债跟利息对不上：一年前的负债对得上的话，是今年还了债，不算没取全
+    known_debt = max(_num(rec.get("debt")) or 0.0, _num((before or {}).get("debt")) or 0.0)
+    restated = _num(rec.get("restated_share"))
+    if restated is not None and abs(restated) > RESTATED_MAX:
+        out["status"], out["reason"] = "暂不适用", f"刚分拆或终止了一块业务，12个月数字混了两种口径（影响约{100 * abs(restated):.0f}%），等下一份年报"
+    elif method in (ind.GENERAL, ind.UTILITY) and debt_gap(known_debt, interest, mcap) > DEBT_GAP_MAX:
+        out["status"], out["reason"] = "暂不适用", "有息负债没取全，企业价值算不准"
+    elif missing:
         out["status"], out["reason"] = "暂不适用", "缺：" + "、".join(missing)
     elif profit is None or profit <= 0:
         out["status"], out["reason"] = "暂不适用", "亏损，算不了"
@@ -347,6 +371,12 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
         out["status"], out["reason"] = "可估", ""
 
     # ① 跟自己历史比（两个版本：不减利率、减利率）
+    prior = [_num(r.get("net_income_ttm")) for r in rows if _num(r.get("net_income_ttm")) is not None
+             and pend and (330 <= (_d(pend) - _d(r["end"])).days <= 400 or 700 <= (_d(pend) - _d(r["end"])).days <= 760)]
+    ni_now = _num(cur.get("net_income_ttm"))
+    if method in (ind.BANK, ind.INSURANCE, ind.BROKER, ind.UTILITY) and ni_now and len(prior) == 2 and sum(prior) > 0 \
+            and ni_now > ONE_OFF * sum(prior) / 2:
+        out["notes"].append("净利润比前两年高很多，可能含一次性收益")
     rf = params["rf"]
     scores, scores_adj, used = [], [], []
     for name in METHOD_RATIOS[method]:
@@ -408,17 +438,17 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
             out["p3"], out["pass3"] = None, None
     else:
         if method in (ind.BROKER, ind.UTILITY):
-            cash, target = _num(cur.get("net_income_ttm")), mcap
+            key, target = "net_income_ttm", mcap
         elif method == ind.REIT:
-            cash, target = cur.get("ffo"), mcap
+            key, target = "ffo", mcap
         else:
             key, target = ("fcf_u", ev) if on_ev else ("fcf", mcap)
-            if norm:
-                cash, revenue = norm[key], norm["rev"]
-            else:                                   # 非周期股：最近3年合计的自由现金流率 × 最近12个月收入
-                yrs = [rows[i] for i in (-1, -5, -9) if len(rows) >= abs(i)]
-                ok = [(x[key], x["revenue_ttm"]) for x in yrs if x.get(key) is not None and (_num(x.get("revenue_ttm")) or 0) > 0]
-                cash = sum(a for a, _ in ok) / sum(c for _, c in ok) * revenue if ok and revenue else None
+        if norm and key in ("fcf_u", "fcf"):
+            cash, revenue = norm[key], norm["rev"]
+        else:                                   # 其它：最近3年合计的利润率（现金流率）× 最近12个月收入，免得被某一年的一次性项目带偏
+            yrs = [rows[i] for i in (-1, -5, -9) if len(rows) >= abs(i)]
+            ok = [(x[key], x["revenue_ttm"]) for x in yrs if _num(x.get(key)) is not None and (_num(x.get("revenue_ttm")) or 0) > 0]
+            cash = sum(a for a, _ in ok) / sum(c for _, c in ok) * revenue if ok and revenue else None
         out["norm_cash"] = cash
         g = implied_growth(target, cash, r)
         out["implied_growth"] = g
