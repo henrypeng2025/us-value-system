@@ -124,10 +124,25 @@ def test_peak_signal_ignores_seasonality_and_clears():
     # 连降两季且低于去年同期 → 亮；之后连涨两季 → 解除
     s = peak_signals(rows_with([100, 100, 100, 100, 95, 90, 92, 95]))
     assert s[4] is False and s[5] is True and s[6] is True and s[7] is False
-    # 存货周转天数比一年前上升超过20% → 亮
-    rows = [{"end": e.isoformat(), "revenue_q": 100 + i, "inventory": inv, "cogs_q": 91.25}
-            for i, (e, inv) in enumerate(zip(quarters(6), [50, 50, 50, 50, 61, 62]))]
-    assert peak_signals(rows)[4] is True
+    # 存货天数比一年前高22%：收入还在涨（备货）不亮；收入环比下降、同比几乎没涨才亮
+    def inv(q):
+        return [{"end": e.isoformat(), "revenue_q": v, "inventory": s, "cogs_q": 91.25}
+                for e, v, s in zip(quarters(6), q, [50, 50, 50, 50, 61, 62])]
+    assert not any(peak_signals(inv([100, 110, 120, 130, 140, 150])))
+    assert peak_signals(inv([100, 100, 100, 104, 102, 103]))[4] is True
+
+
+def test_loss_quarters_are_not_compared():
+    rows = make(margin=lambda i: -0.1 if 40 <= i < 46 else 0.2)
+    r = value_company(rec_from(rows), rows, PARAMS, AS_OF)
+    assert r["s1"] == 0                       # 其它季度估值都一样：不能因为有亏损季度就显得便宜
+
+
+def test_beta_name_truncated_on_web_page():
+    from value.valuation import beta_for
+    b = {"Oil/Gas (Production and Exploratio": {"levered": 0.7}, "Oil/Gas (Integrated)": {"levered": 0.3}}
+    assert beta_for(b, "Oil/Gas (Production and Exploration)")["levered"] == 0.7
+    assert beta_for(b, "Software (Internet)") is None
 
 
 def test_bank_gate_uses_own_return():

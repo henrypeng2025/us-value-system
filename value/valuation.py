@@ -31,6 +31,7 @@ TAX = 0.21
 MIN_PEERS = 5
 AI_ABOVE_QUARTERS = 8    # 利润率连续8个季度高于10年中位数 → 放宽算法
 DIO_RISE = 1.20          # 存货周转天数比一年前上升超过20%
+STOCK_SIGNAL_GROWTH = 0.10   # 存货信号只在收入也不再增长时算数：最近一季环比下降、同比增长不到10%
 CASH_QUALITY_MIN = 0.60
 
 
@@ -111,8 +112,12 @@ def margin_points(rows: list[dict], key: str) -> list[tuple[dt.date, float]]:
             if _num(r.get(key)) is not None and (_num(r.get("revenue_ttm")) or 0) > 0]
 
 
-def swings_like_cyclical(rows: list[dict]) -> bool:
-    """数据判断：10年经营利润率的90分位和10分位相差超过中位数。"""
+def swings_widely(rows: list[dict]) -> bool:
+    """10年经营利润率的90分位和10分位相差超过中位数。
+
+    只作提示，不当周期股处理：2026-12 用全部公司检验，名单以外符合这一条的67家里没有真周期股，
+    都是利润率一路上升的、有一次性减值的，或疫情两年亏损的；按周期股算会把前一类压得过低、把衰退的公司抬高。
+    """
     m = [v for _, v in margin_points(rows, "op_income_ttm")]
     if len(m) < MIN_POINTS:
         return False
@@ -128,12 +133,13 @@ def peak_signals(rows: list[dict]) -> list[bool]:
         dio = _dio(rows, i)
         dio_y = _dio(rows, i - 4)
         rev_down = None not in q and q[0] < q[1] < q[2] and q[0] < q[3]
-        stock_up = dio is not None and dio_y is not None and dio_y > 0 and dio > DIO_RISE * dio_y
+        flat = None not in (q[0], q[1], q[3]) and q[0] < q[1] and q[0] < (1 + STOCK_SIGNAL_GROWTH) * q[3]
+        stock_up = flat and dio is not None and dio_y is not None and dio_y > 0 and dio > DIO_RISE * dio_y
         if rev_down or stock_up:
             on = True
         elif on:
             rev_up = None not in q[:3] and q[0] > q[1] > q[2]
-            stock_ok = dio is None or dio_y is None or dio <= dio_y
+            stock_ok = dio is None or dio_y is None or dio <= DIO_RISE * dio_y
             if rev_up and stock_ok:
                 on = False
         out.append(on)
@@ -231,7 +237,8 @@ def beta_for(betas: dict, name: str) -> dict | None:
         return betas[name]
     want = _key(name)
     for k, v in betas.items():
-        if _key(k) == want:
+        have = _key(k)
+        if have == want or (len(have) >= 20 and want.startswith(have)):      # 网页会把长名字截断
             return v
     return None
 
@@ -288,10 +295,11 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
     # ④ 是不是周期股（金融、REITs、公用事业不做）
     can_cycle = method in (ind.GENERAL, ind.CAPTIVE)
     listed = can_cycle and ind.listed_cyclical(sector, sub)
-    by_data = can_cycle and not listed and swings_like_cyclical(win)
+    if can_cycle and not listed and swings_widely(win):
+        out["notes"].append("利润率历史波动大（一次性项目、疫情或长期上升）")
     ai = can_cycle and sub in ind.AI_CYCLICAL_SUBS
-    out["cyclical"] = "名单" if listed else ("数据" if by_data else "")
-    cyc = listed or by_data
+    out["cyclical"] = "是" if listed else ""
+    cyc = listed
     peaks = peak_signals(rows) if ai else [False] * len(rows)
     if ai:
         out["_ratio_hist"]["dio"] = [(r["end"], _dio(rows, i), None) for i, r in enumerate(rows) if _dio(rows, i) is not None]
@@ -337,6 +345,11 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
             if cyc and n is None:
                 continue
             if _d(r["end"]) < as_of - dt.timedelta(days=int(365.25 * HISTORY_YEARS) + 45):
+                continue
+            # 当时亏损的季度不参与比较：没有盈利就谈不上当时是贵还是便宜，算进来会让现在显得更便宜
+            earn = n["op"] if cyc else _num(r.get("net_income_ttm" if method in (ind.BANK, ind.INSURANCE) else
+                                                  "ffo" if method == ind.REIT else "op_income_ttm"))
+            if earn is None or earn <= 0:
                 continue
             v = ratio(name, r, _num(r.get("market_cap")), _num(r.get("ev")), n if cyc else None)
             if v is not None:
