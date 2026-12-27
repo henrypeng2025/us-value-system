@@ -179,7 +179,7 @@
 - 有息负债：AdjustmentsToAdditionalPaidInCapitalConvertibleDebtWithConversionFeature、ConvertibleDebtFairValueDisclosures、ConvertibleLongTermNotesPayable、LongTermDebtNoncurrent、LongTermLineOfCredit
 
 ## NVR NVR, Inc.
-- 有息负债：没有相近标签
+- 有息负债：SeniorNotes
 
 ## O Realty Income
 - 有息负债：DebtIssuanceCostsLineOfCreditArrangementsNet、LoansPayable、NotesPayable、SecuredDebt
@@ -247,9 +247,6 @@
 
 ## TFC Truist Financial
 - 最近的原始记录：NetIncomeLoss 2009-01-01~2009-06-30 10-Q/A 2009-08-13；NetIncomeLoss 2009-04-01~2009-06-30 10-Q/A 2009-08-13；NetIncomeLoss 2008-01-01~2008-06-30 10-Q/A 2009-08-13；NetIncomeLoss 2008-04-01~2008-06-30 10-Q/A 2009-08-13
-
-## TMUS T-Mobile US
-- 有息负债：DebtInstrumentCollateralAmount、DebtInstrumentFaceAmount、DebtInstrumentRepurchasedFaceAmount、DebtInstrumentUnamortizedDiscountPremiumAndDebtIssuanceCostsNet、DebtIssuanceCostsLineOfCreditArrangementsNet、LongTermDebt、LongTermDebtNoncurrent、NoncashOrPartNoncashAcquisitionDebtAssumed1、ShortTermBorrowings
 
 ## TPL Texas Pacific Land Corporation
 - 有息负债：没有相近标签
