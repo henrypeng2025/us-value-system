@@ -4,17 +4,20 @@
 - 延迟申报：NT 10-K / NT 10-Q
 - 宣布旧财报不可靠（财报重述）：8-K 第 4.02 项
 - 更换审计师：8-K 第 4.01 项
+
+另外记下"新业绩未入账"：已经发了业绩公告（8-K 第 2.02 项），季报或年报还没交到 SEC。
 """
 from __future__ import annotations
 
 import datetime as dt
 
 PERIODIC = {"10-K", "10-Q", "10-KT", "10-QT", "20-F", "40-F"}
+NEXT_QUARTER_DAYS = 80   # 业绩公告要在最近报告期末至少80天之后才算下一季的（公司有时会就同一季补发公告）
 
 
 def extract_filings(sub: dict | None, as_of: dt.date) -> dict:
     out = {"last_periodic_form": None, "last_periodic_filed": None, "last_periodic_report_date": None,
-           "nt_filing_12m": None, "restatement_12m": None, "auditor_change_12m": None,
+           "nt_filing_12m": None, "restatement_12m": None, "auditor_change_12m": None, "new_results_8k": None,
            "sic": None, "sic_description": None}
     if not sub:
         return out
@@ -28,6 +31,7 @@ def extract_filings(sub: dict | None, as_of: dt.date) -> dict:
     reports = recent.get("reportDate") or [""] * n
     year_ago = as_of - dt.timedelta(days=365)
     nt = restate = auditor = False
+    results: list[dt.date] = []
     last: tuple | None = None
     for i in range(n):
         try:
@@ -46,9 +50,16 @@ def extract_filings(sub: dict | None, as_of: dt.date) -> dict:
                 its = str(items[i] if i < len(items) else "")
                 restate = restate or "4.02" in its
                 auditor = auditor or "4.01" in its
+                if "2.02" in its:
+                    results.append(filed)
     if last is not None:
         out["last_periodic_form"], filed, report = last
         out["last_periodic_filed"] = filed.isoformat()
         out["last_periodic_report_date"] = report or None
+        if report:
+            nxt = dt.date.fromisoformat(report) + dt.timedelta(days=NEXT_QUARTER_DAYS)
+            newer = [d for d in results if d > filed and d >= nxt]
+            if newer:
+                out["new_results_8k"] = max(newer).isoformat()
     out["nt_filing_12m"], out["restatement_12m"], out["auditor_change_12m"] = nt, restate, auditor
     return out

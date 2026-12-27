@@ -17,7 +17,7 @@ import math
 from . import industry as ind
 from .baserates import prob_achieved
 
-RULE_VERSION = "2.0-试算"
+RULE_VERSION = "2.1-试算"
 
 HISTORY_YEARS = 10
 MIN_HISTORY_YEARS = 5.0
@@ -248,6 +248,18 @@ def dcf_value(cash: float, g: float, r: float) -> float:
     return pv + cash * (1 + g) ** 10 * (1 + PERPETUAL) / (r - PERPETUAL) / (1 + r) ** 10
 
 
+def max_growth(revenue: float, cpi_factor: float) -> float:
+    """门槛③允许的最高增长率：同规模公司里正好 GATE3 的比例做到过。"""
+    lo, hi = -0.60, 1.50
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if prob_achieved(mid, revenue, cpi_factor, INFLATION) >= GATE3:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
 def implied_growth(value: float, cash: float, r: float) -> float | None:
     """市场价格默认的未来10年年增长率。现金流不是正数就倒推不出来。"""
     if value is None or cash is None or value <= 0 or cash <= 0 or r <= PERPETUAL:
@@ -367,6 +379,7 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
     out["s1"] = sum(scores) / len(scores) if scores else None
     out["s1_adj"] = sum(scores_adj) / len(scores_adj) if scores_adj else None
     out["s1_used"] = "、".join(RATIO_CN[n] for n in used)
+    out["_used"] = used
     if out["status"] == "可估" and not used:
         out["notes"].append("无历史比较")
     elif len(used) < len(METHOD_RATIOS[method]) and used:
@@ -390,6 +403,7 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
             out.update(implied_return=need, own_return_median=_median(hist))
             out["p3"] = sum(h >= need for h in hist) / len(hist)
             out["pass3"] = need <= _median(hist)
+            out["_max_mcap3"] = book * (_median(hist) - PERPETUAL) / (r - PERPETUAL)      # 市值降到这里，③正好过
         else:
             out["p3"], out["pass3"] = None, None
     else:
@@ -411,10 +425,14 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
         if g is not None and revenue:
             out["p3"] = prob_achieved(g, revenue, params["cpi_factor"], INFLATION)
             out["pass3"] = out["p3"] >= GATE3
+            top = dcf_value(cash, max_growth(revenue, params["cpi_factor"]), r)
+            out["_max_mcap3"] = top - ((ev - mcap) if on_ev else 0.0)
         else:
             out["p3"], out["pass3"] = None, (False if cash is not None and cash <= 0 else None)
             if cash is not None and cash <= 0:
                 out["notes"].append("正常化自由现金流是负的，倒推不出增长率")
+
+    out["_mcap"], out["_ev"], out["_rows"] = mcap, ev, rows
 
     # ⑤ 现金质量（金融、公用事业、REITs 不用）
     if method in (ind.GENERAL, ind.CAPTIVE) and len(rows) >= 9:
@@ -448,6 +466,7 @@ def add_peer_scores(results: list[dict]) -> None:
                 break
         r["peer_level"], r["peer_count"] = label, len(peers)
         s = []
+        r["_peer_vals"] = {}
         for slot, name in enumerate(METHOD_RATIOS[r["method"]]):
             mine = r.get(f"r_{name}")
             others = []
@@ -460,11 +479,12 @@ def add_peer_scores(results: list[dict]) -> None:
                     others.append(v)
             if mine is not None and len(others) >= 2:
                 s.append(percentile(others, mine))
+                r["_peer_vals"][name] = others
         r["s2"] = sum(s) / len(s) if s else None
 
 
 def finalize(results: list[dict]) -> None:
-    """两道门槛和综合分。门槛①用不减利率的版本（暂定），减利率的版本并排列出。"""
+    """两道门槛和综合分。门槛①用不减利率的版本（2026-12-27 定），减利率的版本并排列出（名单上的"算上利率也便宜"）。"""
     for r in results:
         if r["status"] != "可估":
             r["pass1"] = r["pass1_adj"] = r["pass_both"] = r["pass_both_adj"] = None
@@ -489,7 +509,8 @@ def run_valuation(records: list[dict], params: dict, as_of: dt.date, blocked: di
             v = value_company(rec, rec.get("_history") or [], params, as_of)
         except Exception as e:  # noqa: BLE001  一家出错不影响别家，写明原因
             v = {"ticker": rec["ticker"], "name": rec.get("name"), "sector": rec.get("sector"), "sub_industry": rec.get("sub_industry"),
-                 "method": "", "status": "出错", "reason": f"{type(e).__name__}: {str(e)[:120]}", "notes": [], "_ratio_hist": {}}
+                 "method": "", "status": "出错", "reason": f"{type(e).__name__}: {str(e)[:120]}", "notes": [], "_ratio_hist": {},
+                 "_rows": []}
         if blocked and rec["ticker"] in blocked and v["status"] == "可估":
             v["status"], v["reason"] = "暂不适用", blocked[rec["ticker"]]
         for k in ("s1", "s1_adj", "s2", "p3", "pass3", "score"):

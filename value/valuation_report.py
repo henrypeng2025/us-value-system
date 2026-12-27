@@ -1,4 +1,4 @@
-"""估值结果写文件：总表（CSV）、一页分布摘要（md）。股价不写。"""
+"""估值结果写文件：总表（CSV，每份带规则版本号）、一页分布摘要（md）。股价不写。"""
 from __future__ import annotations
 
 import csv
@@ -13,7 +13,7 @@ COLS = ["ticker", "name", "sector", "sub_industry", "method", "status", "reason"
         "discount_rate", "pass1", "pass1_adj", "pass3", "pass_both", "pass_both_adj", "score",
         "r_op_ev", "r_op_mcap", "r_fcf_mcap", "r_ni_mcap", "r_tbv_mcap", "r_bv_mcap", "r_ffo_mcap",
         "margin_now", "margin_median", "margin_pctl", "quarters_above", "norm_op", "norm_op_cons", "norm_op_relax", "norm_cash",
-        "cash_quality", "cash_flag", "notes"]
+        "cash_quality", "cash_flag", "bucket", "bucket_reason", "rank", "flags_lit", "flags_unknown", "marks", "notes"]
 
 
 def _fmt(v):
@@ -28,9 +28,9 @@ def write_csv(path: Path, results: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(COLS)
+        w.writerow(COLS + ["rule_version"])
         for r in sorted(results, key=lambda r: r["ticker"]):
-            w.writerow([_fmt(r.get(c)) for c in COLS])
+            w.writerow([_fmt(r.get(c)) for c in COLS] + [RULE_VERSION])
 
 
 def write_ratio_history(path: Path, results: list[dict]) -> None:
@@ -49,7 +49,7 @@ def summary_md(results: list[dict], params: dict, as_of: dt.date) -> str:
     ok = [r for r in results if r["status"] == "可估"]
     st = Counter(r["status"] for r in results)
     lines = [f"# 估值试算 {as_of.isoformat()}（规则版本 {RULE_VERSION}）", "",
-             "**还在搭建中，规则未经回测，不是候选名单，也不是买卖建议。**", "",
+             "**规则未经回测。这一页是全部公司的分布，名单见 candidates.md。**", "",
              f"- 能估的 {len(ok)} 家，共 {len(results)} 家（" + "，".join(f"{k} {v}" for k, v in st.items()) + "）",
              f"- 10年期美债 {100 * params['rf']:.2f}%；股权风险溢价 {params['erp_pct']:.2f}%（{params['erp_date']}）；"
              f"物价倍数 {params['cpi_factor']}" + (f"；沿用旧值：{'、'.join(params['used_saved'])}" if params["used_saved"] else ""), "",

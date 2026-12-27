@@ -27,6 +27,10 @@ VAL_FLOW_TAGS = {
     "da": FLOW_TAGS["da"],
     "cogs": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
              "CostOfGoodsSoldExcludingDepreciationDepletionAndAmortization", "CostOfSales"],
+    "interest_paid": ["InterestPaidNet", "InterestPaid"],     # 没单独披露利息支出时，用实际付的利息代替（只用在负债红旗）
+    "dividends": ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends", "PaymentsOfOrdinaryDividends"],
+    "provision": ["ProvisionForLoanLeaseAndOtherLosses", "ProvisionForLoanAndLeaseLosses", "ProvisionForLoanLossesExpensed",
+                  "ProvisionForCreditLosses", "FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal"],
 }
 VAL_INSTANT_TAGS = {
     "inventory": ["InventoryNet", "InventoryNetOfAllowancesCustomerAdvancesAndProgressBillings", "InventoryFinishedGoodsNetOfReserves"],

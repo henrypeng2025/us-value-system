@@ -1,0 +1,252 @@
+"""每周的名单（设计说明书第8节）：候选名单、疑似价值陷阱观察区、观察表、暂不适用，以及跟上一期比的变化。
+
+归类顺序：算不了的 → 暂不适用；没过门槛的 → 观察表；过了门槛的再看红旗：
+2面及以上红旗 → 疑似价值陷阱；2面及以上无法判断 → 暂不适用（数据不够）；其余按综合分排，前20名进候选，后面的是候补。
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+from pathlib import Path
+
+from . import industry as ind
+from . import redflags as rf
+from .config import PRICE_UNIT
+from .valuation import GATE1, METHOD_RATIOS, RULE_VERSION, percentile
+
+TOP_N = 20
+CAND, BACKUP, TRAP, WATCH, SKIP = "候选", "候补", "疑似价值陷阱", "观察", "暂不适用"
+STEP = 0.005          # 观察表：股价每次往下试0.5%
+MAX_DROP = 0.90
+
+# 数据标记：财报数字能用、但周报要先核对的
+MARKS = [("股权激励用的是截至", "股权激励是旧数"), ("有息负债用的是", "负债是旧数"), ("有息负债未取到", "负债没披露，按0"),
+         ("有息负债可能不全", "负债可能不全"), ("口径可能不同的标签", "口径混用"), ("股权激励未报告", "股权激励没报，按0"),
+         ("没有单独披露股权激励", "股权激励没披露，按0"), ("没有单独列资本开支", "资本开支没披露，按0"), ("Yahoo 总市值倒推", "股数用备用来源"),
+         ("改用倒推股数", "股数是倒推的"), ("股数口径可疑", "股数口径可疑"), ("不像拆股", "刚分拆过业务"), ("资产负债表日", "资产负债表日期不一致")]
+
+
+def data_marks(rec: dict) -> list[str]:
+    out = []
+    for f in rec.get("flags") or []:
+        for key, mark in MARKS:
+            if key in f and mark not in out:
+                out.append(mark)
+    if "可能不全" in (rec.get("debt_method") or "") and "负债可能不全" not in out:
+        out.append("负债可能不全")
+    return out
+
+
+def _gate1_at(r: dict, drop: float) -> bool:
+    """股价跌 drop 之后，①（没有历史的用②）过不过70分位。财务数字不变，同行的价格也不变。"""
+    mcap, ev = r["_mcap"], r.get("_ev")
+    no_hist = r["s1"] is None
+    s = []
+    for name in (METHOD_RATIOS[r["method"]] if no_hist else r["_used"]):
+        now = r.get(f"r_{name}")
+        series = (r.get("_peer_vals") or {}).get(name) if no_hist else [v for _, v, _ in r["_ratio_hist"][name]]
+        if now is None or not series:
+            continue
+        base = ev if name.endswith("_ev") else mcap
+        left = base - mcap * drop
+        cur = float("inf") if left <= 0 and now > 0 else float("-inf") if left <= 0 else now * base / left
+        s.append(percentile(series, cur))
+    return bool(s) and sum(s) / len(s) >= GATE1
+
+
+def needed_drop(r: dict) -> tuple[float | None, str]:
+    """股价要再跌多少，①③两道门槛才都过。返回 (跌幅, 卡在哪一道)；跌90%也过不了就返回 None。"""
+    top = r.get("_max_mcap3")
+    why = [n for n, ok in (("①", r["pass1"]), ("③", r["pass3"])) if not ok]
+    if top is None or not r.get("_mcap"):
+        return None, "".join(why)
+    d3 = max(0.0, 1 - top / r["_mcap"])
+    for i in range(int(MAX_DROP / STEP) + 1):
+        d = i * STEP
+        if d + 1e-12 >= d3 and _gate1_at(r, d):
+            return d, "".join(why)
+    return None, "".join(why)
+
+
+def build(results: list[dict], records: list[dict]) -> list[dict]:
+    """给每家公司定归类（bucket），附红旗、数据标记、观察表的价位。返回按代码排的列表（就是传进来的 results，加了字段）。"""
+    recs = {r["ticker"]: r for r in records}
+    ranked = []
+    for r in results:
+        rec = recs[r["ticker"]]
+        flags = rf.check(rec, r) if r["status"] == "可估" else {}
+        r["_flags"] = flags
+        r["flags_lit"], r["flags_unknown"] = rf.lit(flags), rf.unknown(flags)
+        r["marks"] = data_marks(rec)
+        r["new_results"] = rec.get("new_results_8k") or ""
+        r["market_cap"], r["ai_related"] = rec.get("market_cap"), ind.ai_related(r["ticker"], r.get("sub_industry") or "")
+        r["rank"], r["drop_needed"], r["price_needed"], r["stuck_at"] = None, None, None, ""
+        if r["status"] != "可估":
+            r["bucket"], r["bucket_reason"] = SKIP, r.get("reason") or r["status"]
+        elif not r["pass_both"]:
+            r["bucket"] = WATCH
+            r["drop_needed"], r["stuck_at"] = needed_drop(r)
+            if r["drop_needed"] is not None and rec.get("price") is not None:
+                r["price_needed"] = rec["price"] / PRICE_UNIT.get(r["ticker"], 1.0) * (1 - r["drop_needed"])
+            r["bucket_reason"] = "没过门槛" + r["stuck_at"]
+        elif len(r["flags_lit"]) > rf.MAX_FLAGS:
+            r["bucket"], r["bucket_reason"] = TRAP, f"{len(r['flags_lit'])}面红旗：" + "、".join(r["flags_lit"])
+        elif len(r["flags_unknown"]) > rf.MAX_UNKNOWN:
+            r["bucket"], r["bucket_reason"] = SKIP, "红旗无法判断：" + "、".join(r["flags_unknown"])
+        elif r["score"] is None:
+            r["bucket"], r["bucket_reason"] = SKIP, "同行太少，排不了名"
+        else:
+            r["bucket"], r["bucket_reason"] = CAND, ""
+            ranked.append(r)
+    ranked.sort(key=lambda r: (-r["score"], r["ticker"]))
+    for i, r in enumerate(ranked, 1):
+        r["rank"] = i
+        if i > TOP_N:
+            r["bucket"], r["bucket_reason"] = BACKUP, f"过了全部条件，综合分排第{i}，不在前{TOP_N}名"
+    return results
+
+
+def pick(results: list[dict], bucket: str) -> list[dict]:
+    out = [r for r in results if r.get("bucket") == bucket]
+    if bucket == WATCH:
+        return sorted(out, key=lambda r: (r["drop_needed"] is None, r["drop_needed"] or 0, r["ticker"]))
+    if bucket in (CAND, BACKUP):
+        return sorted(out, key=lambda r: r["rank"])
+    if bucket == TRAP:
+        return sorted(out, key=lambda r: (-(r["score"] or 0), r["ticker"]))
+    return sorted(out, key=lambda r: r["ticker"])
+
+
+# ---------- 跟上一期比 ----------
+
+def previous(archive: Path, as_of: dt.date) -> tuple[str, dict[str, dict]] | None:
+    """存档里最近一期（早于今天）的候选名单：(日期, {代码: 那一行})。"""
+    days = sorted(p.parent.name for p in archive.glob("*/candidates.csv") if p.parent.name < as_of.isoformat())
+    if not days:
+        return None
+    with (archive / days[-1] / "candidates.csv").open(encoding="utf-8") as fh:
+        return days[-1], {row["ticker"]: row for row in csv.DictReader(fh)}
+
+
+def changes(results: list[dict], prev: tuple[str, dict] | None, members: set[str]) -> list[dict]:
+    if prev is None:
+        return []
+    old = prev[1]
+    now = {r["ticker"]: r for r in results}
+    cur = pick(results, CAND)
+    out = [{"ticker": r["ticker"], "name": r["name"], "change": "新进", "reason": f"综合分第{r['rank']}"} for r in cur if r["ticker"] not in old]
+    keep = {r["ticker"] for r in cur}
+    for t, row in old.items():
+        if t in keep:
+            continue
+        if t not in members or t not in now:
+            why = "被调出标普500"
+        else:
+            r = now[t]
+            why = {WATCH: "不再过门槛" + r["stuck_at"], BACKUP: f"综合分掉到第{r['rank']}", TRAP: r["bucket_reason"],
+                   SKIP: r["bucket_reason"]}.get(r["bucket"], r["bucket_reason"])
+        out.append({"ticker": t, "name": row.get("name", ""), "change": "退出", "reason": why})
+    return out
+
+
+# ---------- 写文件 ----------
+
+HEAD = [("rule_version", "规则版本"), ("run_date", "日期")]
+CAND_COLS = ["rank", "ticker", "name", "sector", "sub_industry", "method", "score", "s1", "rate_ok", "s2", "peer_level", "implied_growth",
+             "implied_return", "p3", "flags", "flags_unknown", "marks", "new_results", "norm_method", "period_end", "market_cap", "notes"]
+WATCH_COLS = ["ticker", "name", "sector", "ai_related", "drop_needed", "price_needed", "stuck_at", "s1", "s2", "p3", "implied_growth",
+              "implied_return", "flags", "norm_method", "period_end", "market_cap", "notes"]
+SKIP_COLS = ["ticker", "name", "sector", "method", "bucket_reason", "flags", "period_end", "market_cap"]
+
+
+def _cell(r: dict, c: str):
+    if c == "flags":
+        return rf.describe(r.get("_flags") or {})
+    if c == "rate_ok":
+        return "是" if r.get("pass_both_adj") else "否"
+    if c == "ai_related":
+        return "是" if r.get(c) else ""
+    v = r.get(c)
+    if v is None:
+        return ""
+    if isinstance(v, (list, tuple)):
+        return "；".join(str(x) for x in v)
+    if isinstance(v, float):
+        return f"{v:.0f}" if abs(v) >= 1e6 else f"{v:.4g}"
+    return v
+
+
+def write_lists(folders: list[Path], results: list[dict], chg: list[dict], as_of: dt.date) -> None:
+    for folder in folders:
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, rows, cols in (("candidates.csv", pick(results, CAND) + pick(results, BACKUP), ["bucket"] + CAND_COLS),
+                                 ("traps.csv", pick(results, TRAP), CAND_COLS[1:]),
+                                 ("watchlist.csv", pick(results, WATCH), WATCH_COLS),
+                                 ("not_applicable.csv", pick(results, SKIP), SKIP_COLS)):
+            if name == "candidates.csv":
+                rows = [r for r in rows if r["bucket"] == CAND]
+                cols = CAND_COLS
+            with (folder / name).open("w", newline="", encoding="utf-8") as fh:
+                w = csv.writer(fh)
+                w.writerow([k for k, _ in HEAD] + cols)
+                for r in rows:
+                    w.writerow([RULE_VERSION, as_of.isoformat()] + [_cell(r, c) for c in cols])
+        with (folder / "changes.csv").open("w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["rule_version", "run_date", "ticker", "name", "change", "reason"])
+            for c in chg:
+                w.writerow([RULE_VERSION, as_of.isoformat(), c["ticker"], c["name"], c["change"], c["reason"]])
+
+
+def _p(x, d=0) -> str:
+    return "—" if x is None else f"{x:.{d}f}"
+
+
+def _pc(x, d=1) -> str:
+    return "—" if x is None else f"{100 * x:.{d}f}%"
+
+
+def _growth(r: dict) -> str:
+    if r.get("implied_return") is not None:
+        return f"长期回报率{_pc(r['implied_return'])}"
+    return f"每年{_pc(r.get('implied_growth'))}"
+
+
+def summary(results: list[dict], chg: list[dict], prev: tuple[str, dict] | None, as_of: dt.date, universe_notes: list[str]) -> str:
+    cand, back, trap, watch, skip = (pick(results, b) for b in (CAND, BACKUP, TRAP, WATCH, SKIP))
+    L = [f"# 候选名单 {as_of.isoformat()}（规则版本 {RULE_VERSION}）", "",
+         "**规则未经回测，只当参考，不是买卖建议。**", "",
+         f"候选 {len(cand)} 家，候补 {len(back)} 家，疑似价值陷阱 {len(trap)} 家，观察 {len(watch)} 家，暂不适用 {len(skip)} 家。", "",
+         "## 候选", "", "| 排名 | 公司 | 行业 | 综合分 | 比自己历史便宜 | 算上利率也便宜 | 比同行便宜 | 市场默认的增长 | 做到过的比例 | 红旗 | 数据标记 |",
+         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r in cand:
+        s1 = f"{r['s1']:.0f}%" if r["s1"] is not None else "无历史比较"
+        marks = "；".join(r["marks"] + ([f"新业绩未入账（{r['new_results']}）"] if r["new_results"] else [])
+                         + ([f"无法判断：{'、'.join(r['flags_unknown'])}"] if r["flags_unknown"] else [])) or "无"
+        L.append(f"| {r['rank']} | {r['ticker']} {r['name']} | {r['sub_industry']} | {_p(r['score'])} | {s1} | {'是' if r['pass_both_adj'] else '否'} | "
+                 f"{_p(r['s2'])}% | {_growth(r)} | {_pc(r['p3'], 0)} | {rf.describe(r['_flags']) or '无'} | {marks} |")
+    if back:
+        L += ["", "候补（过了全部条件，排在20名以后）：" + "、".join(f"{r['ticker']}（{_p(r['score'])}）" for r in back)]
+    L += ["", "## 跟上一期比", ""]
+    if prev is None:
+        L.append("第一期，没有上一期。")
+    elif not chg:
+        L.append(f"跟 {prev[0]} 那期相同。")
+    else:
+        L += [f"上一期 {prev[0]}。", "", "| 公司 | 变化 | 原因 |", "| --- | --- | --- |"]
+        L += [f"| {c['ticker']} {c['name']} | {c['change']} | {c['reason']} |" for c in chg]
+    L += ["", "## 疑似价值陷阱（便宜，但有2面及以上红旗）", "", "| 公司 | 综合分 | 红旗 |", "| --- | --- | --- |"]
+    L += [f"| {r['ticker']} {r['name']} | {_p(r['score'])} | {rf.describe(r['_flags'])} |" for r in trap]
+    L += ["", "## 观察表：离门槛最近的20家", "", "价位是按现在的财务数字算出来的门槛，不是行情；出了新财报会变。过了价位还要再看红旗。", ""]
+    row = lambda r: (f"| {r['ticker']} {r['name']} | {_pc(r['drop_needed'])} | {_p(r['price_needed'], 1)} | {r['stuck_at']} | "  # noqa: E731
+                     f"{_growth(r)} | {rf.describe(r['_flags']) or '无'} |")
+    head = ["| 公司 | 还要跌 | 跌到（美元） | 卡在 | 市场默认的增长 | 红旗 |", "| --- | --- | --- | --- | --- | --- |"]
+    L += head + [row(r) for r in [x for x in watch if not x["ai_related"] and x["drop_needed"] is not None][:20]]
+    ai = [r for r in watch if r["ai_related"]]
+    L += ["", f"### AI 相关（{len(ai)} 家）", ""] + head
+    L += [row(r) if r["drop_needed"] is not None else f"| {r['ticker']} {r['name']} | 跌90%也不过 | — | {r['stuck_at']} | {_growth(r)} | {rf.describe(r['_flags']) or '无'} |"
+          for r in ai]
+    L += ["", "## 暂不适用", ""] + [f"- {r['ticker']} {r['name']}：{r['bucket_reason']}" for r in skip]
+    if universe_notes:
+        L += ["", "## 成分股名单", ""] + [f"- {n}" for n in universe_notes]
+    return "\n".join(L) + "\n"

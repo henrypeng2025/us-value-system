@@ -18,6 +18,8 @@ CAPTIVE_FINANCE = {"F", "GM", "CAT", "DE", "PCAR", "TXT"}
 # AI 相关周期行业（放宽算法只对这几个行业）
 AI_CYCLICAL_SUBS = {"Semiconductors", "Semiconductor Materials & Equipment", "Communications Equipment",
                     "Electronic Components", "Technology Hardware, Storage & Peripherals"}
+# 观察表里"AI 相关"单独一段：上面五个行业，加云和大模型平台、AI 软件、数据中心的机房和设备（人工名单，只影响分段，不影响估值）
+AI_RELATED_EXTRA = {"MSFT", "GOOGL", "AMZN", "META", "ORCL", "PLTR", "VRT", "GEV", "ETN", "EQIX", "DLR", "JBL", "FLEX"}
 CYCLICAL_SECTORS = {"Energy", "Materials"}
 CYCLICAL_SUBS = AI_CYCLICAL_SUBS | {
     "Automobile Manufacturers", "Automotive Parts & Equipment", "Passenger Airlines", "Homebuilding",
@@ -191,6 +193,10 @@ def method_of(ticker: str, sector: str, sub: str) -> str:
 
 def listed_cyclical(sector: str, sub: str) -> bool:
     return sector in CYCLICAL_SECTORS or sub in CYCLICAL_SUBS
+
+
+def ai_related(ticker: str, sub: str) -> bool:
+    return sub in AI_CYCLICAL_SUBS or ticker in AI_RELATED_EXTRA
 
 
 def damodaran_name(sub: str) -> str:
