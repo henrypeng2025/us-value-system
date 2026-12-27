@@ -122,7 +122,7 @@ def _debt(rec, rows, end, method) -> tuple[str, str]:
         return UNKNOWN, "经营利润缺失"
     base = op
     cover = base / interest if base is not None and interest and interest > 0 else None
-    cover_txt = f"利息覆盖{cover:.1f}倍" + ("（按实付利息）" if paid else "") if cover is not None else ""
+    cover_txt = f"利息覆盖{cover:.{2 if abs(cover - floor) < 0.1 else 1}f}倍" + ("（按实付利息）" if paid else "") if cover is not None else ""
     if cover is not None and cover < floor:
         return LIT, f"{cover_txt}，低于{floor:g}倍"
     if cover is not None and cover >= SAFE_COVER:
