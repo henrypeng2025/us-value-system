@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-21",
+  "run_date": "2026-12-26",
   "companies": 500,
   "complete": 494,
   "completeness": 0.988,
@@ -22,7 +22,7 @@
       "source": "Yahoo 股价",
       "ok": true,
       "detail": "500/500 成功",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-24"
     },
     {
       "source": "Yahoo 备用股数",
@@ -33,13 +33,13 @@
     {
       "source": "10年期美债利率（美国财政部）",
       "ok": true,
-      "detail": "2992 天",
-      "last_date": "2026-12-18"
+      "detail": "2996 天",
+      "last_date": "2026-12-24"
     }
   ],
   "rate": {
-    "value": 4.98,
-    "date": "2026-12-18",
+    "value": 5.04,
+    "date": "2026-12-24",
     "source": "美国财政部",
     "start": "2015-01-02"
   },
@@ -53,7 +53,7 @@
     },
     {
       "field": "经营利润（12个月）",
-      "nonfin": 413,
+      "nonfin": 414,
       "nonfin_total": 423,
       "fin": 72,
       "fin_total": 77
@@ -74,7 +74,7 @@
     },
     {
       "field": "资本开支（12个月）",
-      "nonfin": 405,
+      "nonfin": 406,
       "nonfin_total": 423,
       "fin": 50,
       "fin_total": 77
@@ -88,7 +88,7 @@
     },
     {
       "field": "自由现金流（12个月）",
-      "nonfin": 405,
+      "nonfin": 406,
       "nonfin_total": 423,
       "fin": 50,
       "fin_total": 77
@@ -144,8 +144,8 @@
     }
   ],
   "history_depth": {
-    "10年以上": 451,
-    "5到10年": 30,
+    "10年以上": 450,
+    "5到10年": 31,
     "不足5年": 19
   },
   "incomplete": [
@@ -922,6 +922,12 @@
       ]
     },
     {
+      "ticker": "ROIV",
+      "notes": [
+        "有息负债未取到（按0）"
+      ]
+    },
+    {
       "ticker": "ROP",
       "notes": [
         "资本开支按逐家核对的标签取（PaymentsToAcquireOtherProductiveAssets + PaymentsToDevelopSoftware）"
@@ -1141,10 +1147,10 @@
     "HONA",
     "VYLR"
   ],
-  "phase1_consecutive_passes": 2,
+  "phase1_consecutive_passes": 3,
   "valuation_ready": {
-    "companies": 393,
-    "ready": 386,
+    "companies": 394,
+    "ready": 387,
     "ratio": 0.9822,
     "missing_by_field": {
       "收入": [

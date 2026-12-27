@@ -1,4 +1,4 @@
-# 标签缺口 2026-12-21
+# 标签缺口 2026-12-26
 
 下面这些公司缺某个字段。右边是它们近一年在用、名字相近的 SEC 标签，用来判断要不要加进候选标签。
 
@@ -17,9 +17,6 @@
 ## APA APA Corporation
 - 收入：没有相近标签
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-05；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-05；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-05-07；NetIncomeLoss 2025-01-01~2025-12-31 10-K 2026-02-26
-
-## ARE Alexandria Real Estate Equities
-- 资本开支：没有相近标签
 
 ## BAX Baxter International
 - 有息负债：DebtInstrumentCarryingAmount、LongTermDebt、LongTermDebtAndCapitalLeaseObligations、LongTermDebtAndCapitalLeaseObligationsCurrent、ShortTermBorrowings
@@ -225,6 +222,9 @@
 
 ## RF Regions Financial Corporation
 - 最近的原始记录：NetIncomeLoss 2026-01-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-07-01~2026-09-30 10-Q 2026-11-09；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-11-09；NetIncomeLoss 2026-01-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-04-01~2026-06-30 10-Q 2026-08-06；NetIncomeLoss 2026-01-01~2026-03-31 10-Q 2026-11-09
+
+## ROIV Roivant Sciences
+- 有息负债：没有相近标签
 
 ## SKYD Skydance
 - 收入：ContractWithCustomerLiabilityRevenueRecognized、RevenueFromContractWithCustomerExcludingAssessedTax、RevenueRemainingPerformanceObligation

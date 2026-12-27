@@ -39,7 +39,6 @@ APH,APH,Amphenol,Information Technology,Electronic Components,820313,2008-09-30,
 APO,APO,Apollo Global Management,Financials,Asset Management & Custody Banks,1858681,2024-12-23,APO
 APP,APP,AppLovin,Communication Services,Advertising,1751008,2025-09-22,APP
 APTV,APTV,Aptiv,Consumer Discretionary,Automotive Parts & Equipment,1521332,2012-12-24,APTV
-ARE,ARE,Alexandria Real Estate Equities,Real Estate,Office REITs,1035443,2017-03-20,ARE
 ARES,ARES,Ares Management,Financials,Asset Management & Custody Banks,1176948,2025-12-11,ARES
 ATO,ATO,Atmos Energy,Utilities,Gas Utilities,731802,2019-02-15,ATO
 AVGO,AVGO,Broadcom,Information Technology,Semiconductors,1730168,2014-05-08,AVGO
@@ -279,6 +278,7 @@ LIN,LIN,Linde plc,Materials,Industrial Gases,1707925,1992-07-01,LIN
 LITE,LITE,Lumentum,Information Technology,Communications Equipment,1633978,2026-03-23,LITE
 LLY,LLY,Lilly (Eli),Health Care,Pharmaceuticals,59478,1970-12-31,LLY
 LMT,LMT,Lockheed Martin,Industrials,Aerospace & Defense,936468,1957-03-04,LMT
+LNG,LNG,Cheniere Energy,Energy,Oil & Gas Storage & Transportation,3570,2026-12-21,LNG
 LNT,LNT,Alliant Energy,Utilities,Electric Utilities,352541,2016-07-01,LNT
 LOW,LOW,Lowe's,Consumer Discretionary,Home Improvement Retail,60667,1984-02-29,LOW
 LRCX,LRCX,Lam Research,Information Technology,Semiconductor Materials & Equipment,707549,2012-06-29,LRCX
@@ -305,7 +305,6 @@ MLM,MLM,Martin Marietta Materials,Materials,Construction Materials,916076,2014-0
 MMM,MMM,3M,Industrials,Industrial Conglomerates,66740,1957-03-04,MMM
 MNST,MNST,Monster Beverage,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,865752,2012-06-28,MNST
 MO,MO,Altria,Consumer Staples,Tobacco,764180,1957-03-04,MO
-MOS,MOS,Mosaic Company (The),Materials,Fertilizers & Agricultural Chemicals,1285785,2011-09-26,MOS
 MPC,MPC,Marathon Petroleum,Energy,Oil & Gas Refining & Marketing,1510295,2011-07-01,MPC
 MPWR,MPWR,Monolithic Power Systems,Information Technology,Semiconductors,1280452,2021-02-12,MPWR
 MRK,MRK,Merck & Co.,Health Care,Pharmaceuticals,310158,1957-03-04,MRK
@@ -388,6 +387,7 @@ RJF,RJF,Raymond James Financial,Financials,Investment Banking & Brokerage,720005
 RKT,RKT,Rocket Companies,Financials,Commercial & Residential Mortgage Finance,1805284,2026-12-04,RKT
 RL,RL,Ralph Lauren Corporation,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",1037038,2007-02-02,RL
 RMD,RMD,ResMed,Health Care,Health Care Equipment,943819,2017-07-26,RMD
+ROIV,ROIV,Roivant Sciences,Health Care,Biotechnology,1635088,2026-12-21,ROIV
 ROK,ROK,Rockwell Automation,Industrials,Electrical Components & Equipment,1024478,2000-03-12,ROK
 ROL,ROL,"Rollins, Inc.",Industrials,Environmental & Facilities Services,84839,2018-10-01,ROL
 ROP,ROP,Roper Technologies,Information Technology,Electronic Equipment & Instruments,882835,2009-12-23,ROP
