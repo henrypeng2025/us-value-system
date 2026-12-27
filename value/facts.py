@@ -93,7 +93,7 @@ DEBT_PARTS = ("ltd_total", "ltd_noncurrent", "ltd_current", "debt_current", "st_
 SBC_OLD_MAX_DAYS = 400   # 股权激励只有旧期间的数时，最多往回用多久的
 ALIGNED_FLOWS = ["revenue", "op_income", "pretax_income", "net_income", "cfo", "capex", "sbc", "da", "interest"]
 RESTATED_NOTE = 0.03     # 去年同期被改动超过12个月合计的3%就标出来（超过10%不估值，见 valuation.py）
-RESTATED_CN = {"revenue": "收入", "op_income": "经营利润", "pretax_income": "税前利润", "cfo": "经营现金流"}
+RESTATED_CN = {"revenue": "收入", "op_income": "经营利润", "pretax_income": "税前利润", "cfo": "经营现金流", "net_income": "净利润"}
 FIELD_CN = {"revenue": "收入", "op_income": "经营利润", "net_income": "净利润", "cfo": "经营现金流", "capex": "资本开支"}
 
 
@@ -236,8 +236,8 @@ def ttm_at(periods: dict[tuple, Fact], end: dt.date) -> TTM | None:
     return None
 
 
-def restated_share(gaap: dict, t: TTM | None) -> float | None:
-    """上年同期的数后来被改了多少，占最近12个月合计的比例（负数 = 改小了）。
+def restated_share(gaap: dict, t: TTM | None, floor: float = 0.0) -> float | None:
+    """上年同期的数后来被改了多少，占最近12个月合计的比例（负数 = 改小了）。floor：合计很小时，至少用这个数当分母。
 
     分拆或终止经营以后，新季报会把去年同期改成不含分出去业务的数，但上年全年还是原来的口径：
     "年初至今 + 上年全年 − 上年同期"就混了两种口径（安波福2026年分拆，12个月收入算成206亿，实际约127亿）。
@@ -249,7 +249,7 @@ def restated_share(gaap: dict, t: TTM | None) -> float | None:
     if not old:
         return None
     first = min(old, key=lambda f: (f.filed, f.accn))
-    return (prev.val - first.val) / abs(t.value)
+    return (prev.val - first.val) / max(abs(t.value), floor)
 
 
 def ttm_series(periods: dict[tuple, Fact], since: dt.date | None = None) -> list[TTM]:
@@ -533,14 +533,17 @@ def extract_company(cf: dict, as_of: dt.date, mode: str = "latest",
                             "filed": t.available.isoformat(), "accn": t.parts[0].accn}
 
     # 分拆、终止经营：去年同期被改过，12个月合计就混了两种口径
-    changed = {k: restated_share(gaap, ttms.get(k)) for k in ("revenue", "op_income", "pretax_income", "cfo")}
+    small = 0.05 * (rec.get("revenue_ttm") or 0.0)       # 利润接近0时，改一点点就是几倍，用收入的5%垫底
+    changed = {k: restated_share(gaap, ttms.get(k), small) for k in RESTATED_CN}
     if rec.get("op_income_ttm") is not None:
         changed.pop("pretax_income")
     changed = {k: x for k, x in changed.items() if x is not None}
-    rec["restated_share"] = max(changed.values(), key=abs) if changed else None
-    if rec["restated_share"] is not None and abs(rec["restated_share"]) >= RESTATED_NOTE:
-        flags.append("去年同期的数被改过（" + "，".join(f"{RESTATED_CN[k]}影响{100 * x:+.0f}%" for k, x in changed.items() if abs(x) >= RESTATED_NOTE)
-                     + "），多半是分拆或终止经营，12个月合计混了两种口径")
+    rec["_restated"] = changed
+    rec["restated_share"] = changed.get("revenue")
+    big = {k: x for k, x in changed.items() if abs(x) >= RESTATED_NOTE}
+    if big:
+        flags.append("去年同期的数被改过（" + "，".join(f"{RESTATED_CN[k]}影响{100 * x:+.0f}%" for k, x in big.items())
+                     + "），多半是分拆、出售或重新归类，12个月合计混了两种口径")
 
     # 经营利润：没有报告值时，用税前利润+利息支出推算，并标出来
     rec["op_income_method"] = "报告值" if rec.get("op_income_ttm") is not None else None

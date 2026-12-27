@@ -358,9 +358,14 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
     interest = max((x for x in (_num(rec.get("interest_ttm")), _num(cur.get("interest_paid_ttm"))) if x is not None), default=None)
     # 负债跟利息对不上：一年前的负债对得上的话，是今年还了债，不算没取全
     known_debt = max(_num(rec.get("debt")) or 0.0, _num((before or {}).get("debt")) or 0.0)
-    restated = _num(rec.get("restated_share"))
-    if restated is not None and abs(restated) > RESTATED_MAX:
-        out["status"], out["reason"] = "暂不适用", f"刚分拆或终止了一块业务，12个月数字混了两种口径（影响约{100 * abs(restated):.0f}%），等下一份年报"
+    # 只看这个行业估值真正用到的数字
+    used_fields = {ind.BANK: ("net_income",), ind.INSURANCE: ("net_income",), ind.BROKER: ("revenue", "net_income"),
+                   ind.REIT: ("revenue", "cfo"), ind.UTILITY: ("revenue", "op_income", "pretax_income")
+                   }.get(method, ("revenue", "op_income", "pretax_income", "cfo"))
+    restated = max((abs(x) for k, x in (rec.get("_restated") or {}).items() if k in used_fields), default=0.0)
+    if restated > RESTATED_MAX:
+        out["status"], out["reason"] = "暂不适用", (f"去年同期的数被改过（影响约{100 * restated:.0f}%），多半是分拆、出售或重新归类，"
+                                                f"12个月数字混了两种口径，等下一份年报")
     elif method in (ind.GENERAL, ind.UTILITY) and debt_gap(known_debt, interest, mcap) > DEBT_GAP_MAX:
         out["status"], out["reason"] = "暂不适用", "有息负债没取全，企业价值算不准"
     elif missing:

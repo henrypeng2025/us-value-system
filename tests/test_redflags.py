@@ -196,8 +196,10 @@ def test_spin_off_mixes_two_bases():
     gaap["Revenues"]["units"]["USD"][3]["val"] = 150.0
     assert restated_share(gaap, best_ttm(gaap, ["Revenues"], "latest", None)) == 0
     rows = make()
-    rec = dict(rec_from(rows), restated_share=-0.25)
-    assert value_company(rec, rows, PARAMS, AS_OF)["reason"].startswith("刚分拆")
+    rec = dict(rec_from(rows), _restated={"revenue": -0.25})
+    assert value_company(rec, rows, PARAMS, AS_OF)["reason"].startswith("去年同期的数被改过")
+    rec["_restated"] = {"revenue": -0.05}
+    assert value_company(rec, rows, PARAMS, AS_OF)["status"] == "可估"
 
 
 def test_debt_total_tag_that_covers_only_a_slice():
