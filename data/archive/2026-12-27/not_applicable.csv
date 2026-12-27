@@ -1,15 +1,14 @@
 rule_version,run_date,ticker,name,sector,method,bucket_reason,flags,period_end,market_cap
 2.1-试算,2026-12-27,APA,APA Corporation,Energy,通用,缺：收入、正常化利润,,2026-09-30,14071534118
 2.1-试算,2026-12-27,APO,Apollo Global Management,Financials,券商资管,亏损，算不了,,2026-09-30,68909386338
-2.1-试算,2026-12-27,APTV,Aptiv,Consumer Discretionary,通用,刚分拆或终止了一块业务，12个月数字混了两种口径（影响约29%），等下一份年报,,2026-09-30,7607322552
+2.1-试算,2026-12-27,APTV,Aptiv,Consumer Discretionary,通用,去年同期的数被改过（影响约29%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,7607322552
 2.1-试算,2026-12-27,BAX,Baxter International,Health Care,通用,有息负债没取全，企业价值算不准,,2026-09-30,13673512767
 2.1-试算,2026-12-27,CARR,Carrier Global,Industrials,通用,亏损，算不了,,2026-09-30,41709806927
 2.1-试算,2026-12-27,CASY,Casey's,Consumer Staples,通用,缺：经营利润,,2026-10-31,28911054436
-2.1-试算,2026-12-27,COIN,Coinbase,Financials,通用,刚分拆或终止了一块业务，12个月数字混了两种口径（影响约173%），等下一份年报,,2026-09-30,26930980643
+2.1-试算,2026-12-27,COIN,Coinbase,Financials,通用,去年同期的数被改过（影响约173%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,26930980643
 2.1-试算,2026-12-27,CRH,CRH plc,Materials,通用,缺：正常化利润,,2026-09-30,58872921464
-2.1-试算,2026-12-27,CRWD,CrowdStrike,Information Technology,通用,刚分拆或终止了一块业务，12个月数字混了两种口径（影响约29%），等下一份年报,,2026-10-31,267584095809
-2.1-试算,2026-12-27,DD,DuPont,Industrials,通用,刚分拆或终止了一块业务，12个月数字混了两种口径（影响约102%），等下一份年报,,2026-09-30,20127685525
-2.1-试算,2026-12-27,DLR,Digital Realty,Real Estate,REITs,刚分拆或终止了一块业务，12个月数字混了两种口径（影响约483%），等下一份年报,,2026-09-30,66074601106
+2.1-试算,2026-12-27,CRWD,CrowdStrike,Information Technology,通用,亏损，算不了,,2026-10-31,267584095809
+2.1-试算,2026-12-27,DD,DuPont,Industrials,通用,去年同期的数被改过（影响约102%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,20127685525
 2.1-试算,2026-12-27,ED,Consolidated Edison,Utilities,公用事业,有息负债没取全，企业价值算不准,,2026-09-30,43827184359
 2.1-试算,2026-12-27,EQT,EQT Corporation,Energy,通用,亏损，算不了,,2026-09-30,30495513750
 2.1-试算,2026-12-27,FERG,Ferguson Enterprises,Industrials,通用,缺：自由现金流,,2025-12-31,46841660220
@@ -17,14 +16,14 @@ rule_version,run_date,ticker,name,sector,method,bucket_reason,flags,period_end,m
 2.1-试算,2026-12-27,GILD,Gilead Sciences,Health Care,通用,亏损，算不了,,2026-09-30,202584508096
 2.1-试算,2026-12-27,GIS,General Mills,Consumer Staples,通用,亏损，算不了,,2026-11-29,16544151235
 2.1-试算,2026-12-27,GPC,Genuine Parts Company,Consumer Discretionary,通用,亏损，算不了,,2026-09-30,16476208440
-2.1-试算,2026-12-27,HON,Honeywell Technologies,Industrials,通用,刚分拆或终止了一块业务，12个月数字混了两种口径（影响约52%），等下一份年报,,2026-09-30,74414223945
+2.1-试算,2026-12-27,HON,Honeywell Technologies,Industrials,通用,去年同期的数被改过（影响约52%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,74414223945
 2.1-试算,2026-12-27,HONA,Honeywell Aerospace,Industrials,通用,缺：收入、经营利润、自由现金流,,,55163539464
-2.1-试算,2026-12-27,IFF,International Flavors & Fragrances,Materials,通用,刚分拆或终止了一块业务，12个月数字混了两种口径（影响约307%），等下一份年报,,2026-09-30,19733337190
+2.1-试算,2026-12-27,IFF,International Flavors & Fragrances,Materials,通用,去年同期的数被改过（影响约182%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,19733337190
 2.1-试算,2026-12-27,IVZ,Invesco,Financials,券商资管,亏损，算不了,,2026-09-30,12438668610
 2.1-试算,2026-12-27,KHC,Kraft Heinz,Consumer Staples,通用,亏损，算不了,,2026-09-26,29086676842
 2.1-试算,2026-12-27,MRNA,Moderna,Health Care,通用,亏损，算不了,,2026-09-30,101503218035
 2.1-试算,2026-12-27,MRVL,Marvell Technology,Information Technology,通用,亏损，算不了,,2026-10-31,141047702536
-2.1-试算,2026-12-27,OXY,Occidental Petroleum,Energy,通用,刚分拆或终止了一块业务，12个月数字混了两种口径（影响约13%），等下一份年报,,2026-09-30,52534470818
+2.1-试算,2026-12-27,OXY,Occidental Petroleum,Energy,通用,去年同期的数被改过（影响约13%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,52534470818
 2.1-试算,2026-12-27,PSX,Phillips 66,Energy,通用,缺：经营利润、正常化利润,,2026-09-30,98614192885
 2.1-试算,2026-12-27,Q,Qnity Electronics,Information Technology,通用,缺：正常化利润,,2026-09-30,22507697650
 2.1-试算,2026-12-27,ROIV,Roivant Sciences,Health Care,通用,亏损，算不了,,2026-09-30,31605370111

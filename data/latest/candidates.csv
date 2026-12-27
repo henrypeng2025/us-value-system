@@ -6,7 +6,7 @@ rule_version,run_date,rank,ticker,name,sector,sub_industry,method,score,s1,rate_
 2.1-试算,2026-12-27,5,EXPE,Expedia Group,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",通用,96.33,90.91,是,100,细分行业,-0.0493,,0.9808,,,,,,2026-09-30,26683217912,利润率历史波动大（一次性项目、疫情或长期上升）
 2.1-试算,2026-12-27,6,ADBE,Adobe Inc.,Information Technology,Application Software,通用,96.22,100,是,100,细分行业,-0.0031,,0.8865,,,,2026-12-09,,2026-08-28,81459561188,
 2.1-试算,2026-12-27,7,LYB,LyondellBasell,Materials,Specialty Chemicals,通用,95.96,88.75,是,100,细分行业,-0.08209,,0.9912,,,,,保守,2026-09-30,15234419182,
-2.1-试算,2026-12-27,8,VICI,Vici Properties,Real Estate,Hotel & Resort REITs,REITs,95.78,96.88,是,91.67,行业,-0.04796,,0.9881,持续稀释（股数3年平均每年+2.8%）,,,,,2026-09-30,26525151887,
+2.1-试算,2026-12-27,8,VICI,Vici Properties,Real Estate,Hotel & Resort REITs,REITs,95.89,96.88,是,92,行业,-0.04796,,0.9881,持续稀释（股数3年平均每年+2.8%）,,,,,2026-09-30,26525151887,
 2.1-试算,2026-12-27,9,BXP,"BXP, Inc.",Real Estate,Office REITs,REITs,95.7,87.5,是,100,行业,-0.08326,,0.9961,,,负债可能不全,,,2026-09-30,10197691663,
 2.1-试算,2026-12-27,10,CMCSA,Comcast,Communication Services,Cable & Satellite,通用,95.62,88.75,是,100,行业,-0.06768,,0.9812,利润下行（连续2个季度经营利润低于去年同期；最近12个月经营利润同比-18.4%）,,,,,2026-09-30,97456322174,
 2.1-试算,2026-12-27,11,PYPL,PayPal,Financials,Transaction & Payment Processing Services,通用,94.65,92.5,是,92.86,细分行业,-0.06232,,0.9858,利润下行（连续2个季度经营利润低于去年同期；最近12个月经营利润同比-2.8%）,,,,,2026-09-30,47488733376,

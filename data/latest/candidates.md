@@ -2,7 +2,7 @@
 
 **规则未经回测，只当参考，不是买卖建议。**
 
-候选 20 家，候补 52 家，疑似价值陷阱 7 家，观察 384 家，暂不适用 37 家。
+候选 20 家，候补 52 家，疑似价值陷阱 7 家，观察 385 家，暂不适用 36 家。
 
 ## 候选
 
@@ -29,7 +29,7 @@
 | 19 | AMP Ameriprise Financial | Asset Management & Custody Banks | 92 | 84% | 否 | 94% | 每年-3.6% | 96% | 无 | 负债没披露，按0 |
 | 20 | BKNG Booking Holdings | Hotels, Resorts & Cruise Lines | 91 | 97% | 是 | 86% | 每年-1.1% | 91% | 无 | 无 |
 
-候补（过了全部条件，排在20名以后）：STZ（90）、DECK（90）、GEN（90）、FDS（90）、INVH（90）、DOC（89）、SYF（89）、HRL（88）、CTSH（88）、DOW（87）、UHS（87）、CF（86）、O（86）、NVR（86）、UBER（86）、BRO（86）、KMB（85）、INTU（85）、CPT（84）、BBY（84）、GDDY（83）、EOG（83）、BF-B（82）、MAA（82）、UDR（82）、CVS（81）、JKHY（81）、DLTR（81）、TMUS（80）、BR（79）、SBAC（79）、AOS（77）、ZTS（77）、DVA（77）、RJF（76）、WYNN（76）、TFC（75）、MTB（75）、GL（75）、USB（75）、ZBH（74）、FRT（73）、HAS（73）、DUK（72）、CCL（71）、AMT（70）、EG（70）、HBAN（69）、EXR（64）、COP（61）、NKE（61）、AEP（59）
+候补（过了全部条件，排在20名以后）：STZ（90）、DECK（90）、INVH（90）、GEN（90）、FDS（90）、DOC（89）、SYF（89）、HRL（88）、CTSH（88）、DOW（87）、UHS（87）、CF（86）、O（86）、NVR（86）、UBER（86）、BRO（86）、KMB（85）、INTU（85）、CPT（85）、BBY（84）、MAA（83）、GDDY（83）、EOG（83）、BF-B（82）、UDR（82）、CVS（81）、JKHY（81）、DLTR（81）、TMUS（80）、BR（79）、SBAC（79）、AOS（77）、ZTS（77）、DVA（77）、RJF（76）、WYNN（76）、TFC（75）、MTB（75）、GL（75）、USB（75）、ZBH（74）、FRT（73）、HAS（73）、DUK（72）、AMT（71）、CCL（71）、EG（70）、HBAN（69）、EXR（65）、COP（61）、NKE（61）、AEP（59）
 
 ## 跟上一期比
 
@@ -74,11 +74,12 @@
 | PAYX Paychex | 6.0% | 106.1 | ③ | 每年5.9% | 无 |
 | TXT Textron | 6.0% | 77.5 | ①③ | 每年5.4% | 无 |
 
-### AI 相关（47 家）
+### AI 相关（48 家）
 
 | 公司 | 还要跌 | 跌到（美元） | 卡在 | 市场默认的增长 | 红旗 |
 | --- | --- | --- | --- | --- | --- |
 | HPQ HP Inc. | 2.0% | 32.3 | ① | 每年-1.0% | 无 |
+| DLR Digital Realty | 15.0% | 148.5 | ①③ | 每年6.5% | 持续稀释（股数3年平均每年+6.8%） |
 | EQIX Equinix | 20.5% | 853.0 | ①③ | 每年7.5% | 无 |
 | MCHP Microchip Technology | 34.0% | 44.4 | ①③ | 每年10.2% | 无 |
 | QCOM Qualcomm | 38.0% | 102.2 | ①③ | 每年9.7% | 周期下行（连续2个季度经营利润低于去年同期；最近12个月经营利润同比-29.9%）；AI周期可能见顶（收入连续下滑，或存货上升同时收入不再增长；已切回保守算法） |
@@ -130,15 +131,14 @@
 
 - APA APA Corporation：缺：收入、正常化利润
 - APO Apollo Global Management：亏损，算不了
-- APTV Aptiv：刚分拆或终止了一块业务，12个月数字混了两种口径（影响约29%），等下一份年报
+- APTV Aptiv：去年同期的数被改过（影响约29%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报
 - BAX Baxter International：有息负债没取全，企业价值算不准
 - CARR Carrier Global：亏损，算不了
 - CASY Casey's：缺：经营利润
-- COIN Coinbase：刚分拆或终止了一块业务，12个月数字混了两种口径（影响约173%），等下一份年报
+- COIN Coinbase：去年同期的数被改过（影响约173%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报
 - CRH CRH plc：缺：正常化利润
-- CRWD CrowdStrike：刚分拆或终止了一块业务，12个月数字混了两种口径（影响约29%），等下一份年报
-- DD DuPont：刚分拆或终止了一块业务，12个月数字混了两种口径（影响约102%），等下一份年报
-- DLR Digital Realty：刚分拆或终止了一块业务，12个月数字混了两种口径（影响约483%），等下一份年报
+- CRWD CrowdStrike：亏损，算不了
+- DD DuPont：去年同期的数被改过（影响约102%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报
 - ED Consolidated Edison：有息负债没取全，企业价值算不准
 - EQT EQT Corporation：亏损，算不了
 - FERG Ferguson Enterprises：缺：自由现金流
@@ -146,14 +146,14 @@
 - GILD Gilead Sciences：亏损，算不了
 - GIS General Mills：亏损，算不了
 - GPC Genuine Parts Company：亏损，算不了
-- HON Honeywell Technologies：刚分拆或终止了一块业务，12个月数字混了两种口径（影响约52%），等下一份年报
+- HON Honeywell Technologies：去年同期的数被改过（影响约52%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报
 - HONA Honeywell Aerospace：缺：收入、经营利润、自由现金流
-- IFF International Flavors & Fragrances：刚分拆或终止了一块业务，12个月数字混了两种口径（影响约307%），等下一份年报
+- IFF International Flavors & Fragrances：去年同期的数被改过（影响约182%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报
 - IVZ Invesco：亏损，算不了
 - KHC Kraft Heinz：亏损，算不了
 - MRNA Moderna：亏损，算不了
 - MRVL Marvell Technology：亏损，算不了
-- OXY Occidental Petroleum：刚分拆或终止了一块业务，12个月数字混了两种口径（影响约13%），等下一份年报
+- OXY Occidental Petroleum：去年同期的数被改过（影响约13%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报
 - PSX Phillips 66：缺：经营利润、正常化利润
 - Q Qnity Electronics：缺：正常化利润
 - ROIV Roivant Sciences：亏损，算不了
