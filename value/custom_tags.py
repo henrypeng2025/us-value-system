@@ -110,3 +110,20 @@ def needs_filings(cf: dict, spec: dict[str, list[list[str]]]) -> bool:
 
 def describe(spec: dict[str, list[list[str]]], field: str) -> str:
     return " + ".join(alts[0] for alts in spec.get(field, []))
+
+
+def alias_instants(cf: dict, sources: list[dict], spec: dict[str, list[str]]) -> list[str]:
+    """时点数字（负债）：把公司实际用的名字下的数，放到标准标签名下（标准标签已经有的日期不动）。返回说明。"""
+    gaap = cf.setdefault("facts", {}).setdefault("us-gaap", {})
+    done = []
+    for target, names in spec.items():
+        node = gaap.setdefault(target, {"units": {}})["units"].setdefault("USD", [])
+        have = {it["end"] for it in node}
+        for name in names:
+            for src in [cf] + sources:
+                for taxo in ("us-gaap", "custom", "dims"):
+                    for it in ((src.get("facts", {}).get(taxo) or {}).get(name) or {}).get("units", {}).get("USD", []):
+                        if not it.get("start") and it["end"] not in have:
+                            node.append(dict(it))
+                            done.append(it["end"])
+    return sorted(set(done))

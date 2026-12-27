@@ -1,6 +1,7 @@
-"""第一期：每周的数据底座运行。
+"""每周运行：数据底座（第一期）、估值和排雷（第二期）。
 
-顺序：成分股名单 → SEC 财报和申报历史 → 股价 → 10年期利率 → 市值和企业价值 → 数据健康报告。
+顺序：成分股名单 → SEC 财报和申报历史 → 股价 → 10年期利率 → 市值和企业价值 → 数据健康报告
+→ 五项估值 → 红旗 → 候选名单、观察表等 → 跟踪表。
 结果写进 data/latest/，并按日期存一份到 data/archive/。原始行情和 SEC 原始数据都不写进仓库。
 
 用法：python -m value.run
@@ -19,17 +20,21 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+from . import ai_growth, lists, tracking
 from .common import FetchLog, scrub
-from .custom_tags import apply_custom, describe, fetch_instances, needs_filings, recent_filings
-from .config import CUSTOM_FLOW_TAGS, DEBT_RATE_MAX, EXTRA_TAGS, NOT_DISCLOSED, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
+from .custom_tags import alias_instants, apply_custom, describe, fetch_instances, needs_filings, recent_filings
+from .config import CUSTOM_DEBT_TAGS, CUSTOM_FLOW_TAGS, DEBT_RATE_MAX, EXTRA_TAGS, NOT_DISCLOSED, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
 from .facts import FLOW_TAGS, extract_company, merge_companyfacts, recent_facts_text, tag_gaps
 from .filings import extract_filings
-from .health import build_health, consecutive_passes, gaps_markdown, health_markdown, history_markdown, spot_check_markdown
+from .health import anomalies, build_health, consecutive_passes, gaps_markdown, health_markdown, history_markdown, spot_check_markdown
 from .history import add_market_data, history_rows
 from .prices import fetch_prices, summarize, yahoo_market_cap
 from .rates import fetch_10y
+from .reference import load_reference
 from .sec import MissingContact, SecClient
-from .universe import fetch_universe
+from .universe import fetch_universe, member_changes
+from .valuation import RULE_VERSION, run_valuation
+from .valuation_report import summary_md, write_csv as write_valuation, write_ratio_history
 from .xbrl import fetch_missing
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +48,7 @@ COLUMNS = [
     "intangibles", "total_assets", "operating_lease", "shares", "shares_source", "shares_date", "diluted_shares", "eps_check",
     "price_ticker", "price_date", "price_years", "splits", "split_adjust", "market_cap", "ev",
     "history_years", "history_points", "revenue_tag",
-    "nt_filing_12m", "restatement_12m", "auditor_change_12m", "sic", "sic_description",
+    "nt_filing_12m", "restatement_12m", "auditor_change_12m", "filing_events", "new_results_8k", "restated_share", "sic", "sic_description",
     "last_periodic_report_date", "stale_numbers", "implied_shares", "xbrl_added", "flags", "error",
 ]
 
@@ -81,8 +86,16 @@ def process_company(client: SecClient, company: dict, as_of: dt.date) -> tuple[d
                     sources, custom_notes = fetch_instances(client, recent_filings(subs))
                 for field, tags in apply_custom(cf, sources, spec).items():
                     extra_tags[field] = tags + extra_tags.get(field, [])
+            debt_spec = CUSTOM_DEBT_TAGS.get(ticker)
+            if debt_spec:
+                gaap_tags = cf.get("facts", {}).get("us-gaap", {})
+                srcs = [] if all(n in gaap_tags for names in debt_spec.values() for n in names) else \
+                    fetch_instances(client, recent_filings([(int(company["cik"]), sub)]))[0]
+                alias_instants(cf, srcs, debt_spec)
             facts_rec, detail = extract_company(cf, as_of, mode="latest", extra_tags=extra_tags)
             rec.update(facts_rec)
+            if debt_spec:
+                rec["flags"].append("有息负债按逐家核对的标签取")
             for field in (spec or {}):
                 cn = {"capex": "资本开支", "sbc": "股权激励"}.get(field, field)
                 if rec.get(f"{field}_ttm") is not None:
@@ -232,6 +245,57 @@ def write_meta(status: str, reason: str, run_utc: dt.datetime, extra: dict | Non
     (DATA / "latest" / "run_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def do_valuation(records: list[dict], health: dict, rate_info: dict, log: FetchLog, as_of: dt.date,
+                 prices: dict, universe_notes: list[str]) -> None:
+    """第二期：五项估值、红旗、各份名单。出错只记下来，不影响数据底座的结果。"""
+    if rate_info.get("value") is None:
+        log.add("估值", False, "没有美债利率，没算")
+        return
+    ref = load_reference(log)
+    params = {"rf": rate_info["value"] / 100, "erp": ref["erp"]["value"] / 100, "erp_pct": ref["erp"]["value"],
+              "erp_date": ref["erp"]["date"], "betas": ref["betas"], "cpi_factor": ref["cpi_factor"]["value"],
+              "used_saved": ref["used_saved"]}
+    blocked = {x["ticker"]: "数据不完整" for x in health.get("incomplete", [])}
+    for r in records:
+        a = anomalies(r)
+        if a:
+            blocked[r["ticker"]] = "数据异常：" + "；".join(a)
+    results = lists.build(run_valuation(records, params, as_of, blocked), records)
+    prev = lists.previous(DATA / "archive", as_of)
+    members = {r["ticker"] for r in records}
+    chg = lists.changes(results, prev, members)
+    ai_chg = lists.ai_changes(results, lists.previous(DATA / "archive", as_of, "ai_growth.csv"), members)
+    folders = [DATA / "latest", DATA / "archive" / as_of.isoformat()]
+    lists.write_lists(folders, results, chg, as_of, ai_chg)
+    text = lists.summary(results, chg, prev, as_of, universe_notes, ai_chg)
+    for folder in folders:
+        (folder / "candidates.md").write_text(text, encoding="utf-8")
+    write_valuation(DATA / "latest" / "valuation.csv", results)
+    write_valuation(DATA / "archive" / as_of.isoformat() / "valuation.csv", results)
+    (DATA / "latest" / "valuation.md").write_text(summary_md(results, params, as_of), encoding="utf-8")
+    if os.environ.get("RUN_CONTEXT") == "dev":
+        write_ratio_history(DATA / "logs" / "ratio_history.csv", results)
+    n = sum(1 for r in results if r["status"] == "可估")
+    log.add("估值", True, f"{n} 家可估，{sum(1 for r in results if r['status'] == '出错')} 家出错；"
+            + "，".join(f"{b} {len(lists.pick(results, b))}" for b in (lists.CAND, lists.BACKUP, lists.TRAP, lists.WATCH, lists.SKIP))
+            + f"，AI成长 {len(ai_growth.picked(results))}")
+    do_tracking(results, records, prices, log, as_of)
+
+
+def do_tracking(results: list[dict], records: list[dict], prices: dict, log: FetchLog, as_of: dt.date) -> None:
+    """跟踪表：只有正式的每周运行（和测试分支）才记候选；收益只写百分比。"""
+    if os.environ.get("RUN_CONTEXT") not in ("schedule", "dev"):
+        return
+    sig = tracking.add_signals(DATA / "tracking" / "signals.csv", lists.pick(results, lists.CAND), RULE_VERSION, as_of,
+                               ai_growth.picked(results))
+    by_ticker = {r["ticker"]: prices.get(r["price_ticker"]) for r in records}
+    extra = sorted({s["ticker"] for s in sig} - {t for t, p in by_ticker.items() if p is not None} | {tracking.BENCH})
+    by_ticker.update(fetch_prices(extra, FetchLog()))        # 标普500基准，加上已经调出指数的老候选
+    if by_ticker.get(tracking.BENCH) is None:
+        log.add("跟踪表", False, "标普500基准没取到")
+    tracking.write(DATA / "latest" / "tracking.csv", tracking.compute(sig, by_ticker))
+
+
 def main() -> int:
     run_utc = dt.datetime.now(dt.timezone.utc)
     as_of = run_utc.date()
@@ -244,6 +308,8 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         write_meta("fail", f"成分股名单下载失败：{scrub(repr(e))}", run_utc)
         return 2
+    old_list = pd.read_csv(latest / "companies.csv") if (latest / "companies.csv").exists() else None
+    universe_notes = member_changes(old_list, companies) + companies.attrs.get("fix_notes", [])
     companies.to_csv(latest / "companies.csv", index=False)
     dual = [f"{r.ticker}：{r.tickers}" for r in companies.itertuples() if " " in r.tickers]
 
@@ -327,9 +393,17 @@ def main() -> int:
     write_csv(archive / "fundamentals.csv", records)
     (archive / "health.json").write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    status = "ok" if health["pass"] else "partial"
+    try:
+        do_valuation(records, health, rate_info, log, as_of, prices, universe_notes)
+    except Exception as e:  # noqa: BLE001
+        log.add("估值", False, scrub(repr(e))[:300])
+
+    # 名单没出来也算没跑完：周日上午的补跑会再试一次
+    listed = any(e.get("source") == "估值" and e.get("ok") for e in log.entries)
+    status = "ok" if health["pass"] and listed else "partial"
     write_meta(status, f"完整率 {health['completeness']:.1%}", run_utc,
-               {"companies": health["companies"], "complete": health["complete"]})
+               {"companies": health["companies"], "complete": health["complete"],
+                "valuation": [{k: e.get(k) for k in ("ok", "detail")} for e in log.entries if e.get("source") == "估值"]})
     print(f"[done] {status}：完整率 {health['completeness']:.1%}", flush=True)
     return 0
 

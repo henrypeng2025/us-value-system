@@ -1,0 +1,400 @@
+{
+ "source": "Aswath Damodaran, NYU Stern（公开数据）",
+ "erp": {
+  "value": 4.62,
+  "date": "2026-12-01",
+  "variant": "过去12个月现金流，按调整后派息率"
+ },
+ "betas_date": "2026-01",
+ "betas": {
+  "Advertising": {
+   "levered": 1.21,
+   "unlevered_cash": 1.01
+  },
+  "Aerospace/Defense": {
+   "levered": 0.95,
+   "unlevered_cash": 0.87
+  },
+  "Air Transport": {
+   "levered": 1.19,
+   "unlevered_cash": 0.76
+  },
+  "Apparel": {
+   "levered": 0.94,
+   "unlevered_cash": 0.79
+  },
+  "Auto & Truck": {
+   "levered": 1.46,
+   "unlevered_cash": 1.31
+  },
+  "Auto Parts": {
+   "levered": 1.34,
+   "unlevered_cash": 1.13
+  },
+  "Bank (Money Center)": {
+   "levered": 0.76,
+   "unlevered_cash": 0.44
+  },
+  "Banks (Regional)": {
+   "levered": 0.4,
+   "unlevered_cash": 0.37
+  },
+  "Beverage (Alcoholic)": {
+   "levered": 0.81,
+   "unlevered_cash": 0.63
+  },
+  "Beverage (Soft)": {
+   "levered": 0.64,
+   "unlevered_cash": 0.58
+  },
+  "Broadcasting": {
+   "levered": 0.47,
+   "unlevered_cash": 0.32
+  },
+  "Brokerage & Investment Banking": {
+   "levered": 1.17,
+   "unlevered_cash": 0.68
+  },
+  "Building Materials": {
+   "levered": 1.11,
+   "unlevered_cash": 0.96
+  },
+  "Business & Consumer Services": {
+   "levered": 0.89,
+   "unlevered_cash": 0.81
+  },
+  "Cable TV": {
+   "levered": 0.74,
+   "unlevered_cash": 0.36
+  },
+  "Chemical (Basic)": {
+   "levered": 1.01,
+   "unlevered_cash": 0.64
+  },
+  "Chemical (Diversified)": {
+   "levered": 0.85,
+   "unlevered_cash": 0.41
+  },
+  "Chemical (Specialty)": {
+   "levered": 0.97,
+   "unlevered_cash": 0.82
+  },
+  "Coal & Related Energy": {
+   "levered": 1.07,
+   "unlevered_cash": 1.18
+  },
+  "Computer Services": {
+   "levered": 1.09,
+   "unlevered_cash": 0.96
+  },
+  "Computers/Peripherals": {
+   "levered": 1.35,
+   "unlevered_cash": 1.32
+  },
+  "Construction Supplies": {
+   "levered": 1.15,
+   "unlevered_cash": 1.05
+  },
+  "Diversified": {
+   "levered": 0.88,
+   "unlevered_cash": 0.84
+  },
+  "Drugs (Biotechnology)": {
+   "levered": 1.14,
+   "unlevered_cash": 1.08
+  },
+  "Drugs (Pharmaceutical)": {
+   "levered": 0.98,
+   "unlevered_cash": 0.92
+  },
+  "Education": {
+   "levered": 0.78,
+   "unlevered_cash": 0.72
+  },
+  "Electrical Equipment": {
+   "levered": 1.25,
+   "unlevered_cash": 1.19
+  },
+  "Electronics (Consumer & Office)": {
+   "levered": 0.87,
+   "unlevered_cash": 0.93
+  },
+  "Electronics (General)": {
+   "levered": 0.97,
+   "unlevered_cash": 0.94
+  },
+  "Engineering/Construction": {
+   "levered": 1.21,
+   "unlevered_cash": 1.14
+  },
+  "Entertainment": {
+   "levered": 0.83,
+   "unlevered_cash": 0.76
+  },
+  "Environmental & Waste Services": {
+   "levered": 0.95,
+   "unlevered_cash": 0.82
+  },
+  "Farming/Agriculture": {
+   "levered": 1.13,
+   "unlevered_cash": 0.85
+  },
+  "Financial Svcs. (Non-bank & Insur": {
+   "levered": 0.97,
+   "unlevered_cash": 0.33
+  },
+  "Food Processing": {
+   "levered": 0.61,
+   "unlevered_cash": 0.47
+  },
+  "Food Wholesalers": {
+   "levered": 0.87,
+   "unlevered_cash": 0.65
+  },
+  "Furn/Home Furnishings": {
+   "levered": 0.82,
+   "unlevered_cash": 0.65
+  },
+  "Green & Renewable Energy": {
+   "levered": 0.86,
+   "unlevered_cash": 0.47
+  },
+  "Healthcare Products": {
+   "levered": 0.91,
+   "unlevered_cash": 0.86
+  },
+  "Healthcare Support Services": {
+   "levered": 0.87,
+   "unlevered_cash": 0.74
+  },
+  "Heathcare Information and Techno": {
+   "levered": 1.11,
+   "unlevered_cash": 1.02
+  },
+  "Homebuilding": {
+   "levered": 0.91,
+   "unlevered_cash": 0.85
+  },
+  "Hospitals/Healthcare Facilities": {
+   "levered": 0.8,
+   "unlevered_cash": 0.56
+  },
+  "Hotel/Gaming": {
+   "levered": 1.08,
+   "unlevered_cash": 0.88
+  },
+  "Household Products": {
+   "levered": 0.82,
+   "unlevered_cash": 0.74
+  },
+  "Information Services": {
+   "levered": 0.92,
+   "unlevered_cash": 0.76
+  },
+  "Insurance (General)": {
+   "levered": 0.67,
+   "unlevered_cash": 0.58
+  },
+  "Insurance (Life)": {
+   "levered": 0.64,
+   "unlevered_cash": 0.53
+  },
+  "Insurance (Prop/Cas.)": {
+   "levered": 0.48,
+   "unlevered_cash": 0.46
+  },
+  "Investments & Asset Management": {
+   "levered": 0.66,
+   "unlevered_cash": 0.59
+  },
+  "Machinery": {
+   "levered": 0.96,
+   "unlevered_cash": 0.89
+  },
+  "Metals & Mining": {
+   "levered": 1.04,
+   "unlevered_cash": 1.01
+  },
+  "Office Equipment & Services": {
+   "levered": 1.33,
+   "unlevered_cash": 1.04
+  },
+  "Oil/Gas (Integrated)": {
+   "levered": 0.3,
+   "unlevered_cash": 0.28
+  },
+  "Oil/Gas (Production and Exploratio": {
+   "levered": 0.72,
+   "unlevered_cash": 0.58
+  },
+  "Oil/Gas Distribution": {
+   "levered": 0.67,
+   "unlevered_cash": 0.47
+  },
+  "Oilfield Svcs/Equip.": {
+   "levered": 0.95,
+   "unlevered_cash": 0.79
+  },
+  "Packaging & Container": {
+   "levered": 1.02,
+   "unlevered_cash": 0.75
+  },
+  "Paper/Forest Products": {
+   "levered": 0.96,
+   "unlevered_cash": 0.77
+  },
+  "Power": {
+   "levered": 0.48,
+   "unlevered_cash": 0.31
+  },
+  "Precious Metals": {
+   "levered": 0.84,
+   "unlevered_cash": 0.83
+  },
+  "Publishing & Newspapers": {
+   "levered": 0.56,
+   "unlevered_cash": 0.51
+  },
+  "R.E.I.T.": {
+   "levered": 0.64,
+   "unlevered_cash": 0.4
+  },
+  "Real Estate (Development)": {
+   "levered": 0.84,
+   "unlevered_cash": 0.56
+  },
+  "Real Estate (General/Diversified)": {
+   "levered": 0.81,
+   "unlevered_cash": 0.63
+  },
+  "Real Estate (Operations & Service": {
+   "levered": 0.97,
+   "unlevered_cash": 0.86
+  },
+  "Recreation": {
+   "levered": 1.02,
+   "unlevered_cash": 0.74
+  },
+  "Reinsurance": {
+   "levered": 0.58,
+   "unlevered_cash": 0.58
+  },
+  "Restaurant/Dining": {
+   "levered": 0.92,
+   "unlevered_cash": 0.78
+  },
+  "Retail (Automotive)": {
+   "levered": 0.94,
+   "unlevered_cash": 0.71
+  },
+  "Retail (Building Supply)": {
+   "levered": 1.54,
+   "unlevered_cash": 1.32
+  },
+  "Retail (Distributors)": {
+   "levered": 0.95,
+   "unlevered_cash": 0.8
+  },
+  "Retail (General)": {
+   "levered": 0.81,
+   "unlevered_cash": 0.78
+  },
+  "Retail (Grocery and Food)": {
+   "levered": 1.12,
+   "unlevered_cash": 0.85
+  },
+  "Retail (REITs)": {
+   "levered": 0.62,
+   "unlevered_cash": 0.44
+  },
+  "Retail (Special Lines)": {
+   "levered": 1.09,
+   "unlevered_cash": 1.0
+  },
+  "Rubber& Tires": {
+   "levered": 0.53,
+   "unlevered_cash": 0.15
+  },
+  "Semiconductor": {
+   "levered": 1.52,
+   "unlevered_cash": 1.5
+  },
+  "Semiconductor Equip": {
+   "levered": 1.4,
+   "unlevered_cash": 1.39
+  },
+  "Shipbuilding & Marine": {
+   "levered": 0.75,
+   "unlevered_cash": 0.66
+  },
+  "Shoe": {
+   "levered": 1.02,
+   "unlevered_cash": 1.0
+  },
+  "Software (Entertainment)": {
+   "levered": 1.03,
+   "unlevered_cash": 1.02
+  },
+  "Software (Internet)": {
+   "levered": 1.69,
+   "unlevered_cash": 1.59
+  },
+  "Software (System & Application)": {
+   "levered": 1.28,
+   "unlevered_cash": 1.25
+  },
+  "Steel": {
+   "levered": 1.06,
+   "unlevered_cash": 0.94
+  },
+  "Telecom (Wireless)": {
+   "levered": 0.54,
+   "unlevered_cash": 0.39
+  },
+  "Telecom. Equipment": {
+   "levered": 0.92,
+   "unlevered_cash": 0.89
+  },
+  "Telecom. Services": {
+   "levered": 0.63,
+   "unlevered_cash": 0.38
+  },
+  "Tobacco": {
+   "levered": 0.79,
+   "unlevered_cash": 0.69
+  },
+  "Transportation": {
+   "levered": 0.86,
+   "unlevered_cash": 0.71
+  },
+  "Transportation (Railroads)": {
+   "levered": 0.98,
+   "unlevered_cash": 0.81
+  },
+  "Trucking": {
+   "levered": 1.01,
+   "unlevered_cash": 0.87
+  },
+  "Utility (General)": {
+   "levered": 0.24,
+   "unlevered_cash": 0.15
+  },
+  "Utility (Water)": {
+   "levered": 0.41,
+   "unlevered_cash": 0.28
+  },
+  "Total Market": {
+   "levered": 0.91,
+   "unlevered_cash": 0.76
+  },
+  "Total Market (without financial": {
+   "levered": 0.99,
+   "unlevered_cash": 0.9
+  }
+ },
+ "cpi_factor": {
+  "value": 1.4178,
+  "date": "2026-11",
+  "note": "2015年平均到最新一个月的美国 CPI-U 倍数（劳工统计局）"
+ }
+}

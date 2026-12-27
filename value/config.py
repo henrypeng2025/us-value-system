@@ -20,6 +20,8 @@ PRICE_PERIOD = "11y"
 # 公司层面算市值时用哪只股票的价格。
 # 伯克希尔的股数按 A 股当量报告，所以市值要用 A 股价格；B 股照样在名单里。
 PRICE_TICKER_OVERRIDE = {"BRK-B": "BRK-A"}
+# 观察表里的价位要换回名单上那只股票：1股 BRK-A = 1500股 BRK-B
+PRICE_UNIT = {"BRK-B": 1500.0}
 
 # 换了申报主体的公司：新主体（成分股表里的 CIK）→ 前身主体。历史财报从前身接上。
 # ExxonMobil：2026-07-01 迁册到得州，ExxonMobil Holdings Corporation 成为 Exxon Mobil Corporation 的继任申报主体（见其 2026-07-01 的 8-K）。
@@ -91,6 +93,14 @@ CUSTOM_FLOW_TAGS: dict[str, dict[str, list[list[str]]]] = {
                     ["CompensationExpenseForStockAppreciationRightsRestrictedStockPerformanceUnitsAndRestrictedStockUnits"]]},
     "EME": {"sbc": [["Noncashsharebasedcompensationexpense", "Noncashsharebasedcompensation"]]},   # 季报和年报名字不一样
     "XOM": {"sbc": [["AmortizationOfStockBasedAwards"]]},
+}
+
+# 有息负债不用标准标签、或只在带维度的数字里报的公司（2026-12-27 逐家看过最近一份季报原文）：
+# 左边是标准标签，右边是这家公司实际用的名字；把后者的数放到前者名下，其余计算不变。
+CUSTOM_DEBT_TAGS: dict[str, dict[str, list[str]]] = {
+    "ORCL": {"LongTermDebtNoncurrent": ["LongTermNotesAndLoans"], "LongTermDebtCurrent": ["NotesPayableCurrent"]},
+    "TMUS": {"LongTermDebtNoncurrent": ["LongTermDebtNoncurrent[RelatedPartyTransactionsByRelatedPartyAxis=NonrelatedPartyMember]"]},
+    "NVR": {"SeniorNotes": ["SeniorNotes[StatementBusinessSegmentsAxis=HomeBuildingSegmentMember]"]},
 }
 
 # 逐家查过、财报里确实没有单独列出的（2026-12-22）：按0算，并标出来；估值字段齐全率里不算缺。
