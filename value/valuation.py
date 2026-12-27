@@ -18,7 +18,7 @@ from . import industry as ind
 from .baserates import prob_achieved
 from .history import DEBT_GAP_MAX, debt_gap
 
-RULE_VERSION = "2.1-试算"
+RULE_VERSION = "2.2-未回测"
 
 HISTORY_YEARS = 10
 MIN_HISTORY_YEARS = 5.0
@@ -323,7 +323,7 @@ def value_company(rec: dict, rows: list[dict], params: dict, as_of: dt.date) -> 
     listed = can_cycle and ind.listed_cyclical(sector, sub)
     if can_cycle and not listed and swings_widely(win):
         out["notes"].append("利润率历史波动大（一次性项目、疫情或长期上升）")
-    ai = can_cycle and sub in ind.AI_CYCLICAL_SUBS
+    ai = can_cycle and ind.ai_cyclical(rec["ticker"], sub)
     out["cyclical"] = "是" if listed else ""
     cyc = listed
     peaks = peak_signals(rows) if ai else [False] * len(rows)

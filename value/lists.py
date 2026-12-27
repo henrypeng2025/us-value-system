@@ -2,6 +2,7 @@
 
 归类顺序：算不了的 → 暂不适用；没过门槛的 → 观察表；过了门槛的再看红旗：
 2面及以上红旗 → 疑似价值陷阱；2面及以上无法判断 → 暂不适用（数据不够）；其余按综合分排，前20名进候选，后面的是候补。
+AI 相关公司另有一套标准（ai_growth.py），单独出一张名单，跟上面的归类互不影响。
 """
 from __future__ import annotations
 
@@ -9,6 +10,7 @@ import csv
 import datetime as dt
 from pathlib import Path
 
+from . import ai_growth
 from . import industry as ind
 from . import redflags as rf
 from .config import PRICE_UNIT
@@ -101,6 +103,8 @@ def build(results: list[dict], records: list[dict]) -> list[dict]:
         else:
             r["bucket"], r["bucket_reason"] = CAND, ""
             ranked.append(r)
+        if r["ai_related"]:
+            r.update(ai_growth.assess(r))
     ranked.sort(key=lambda r: (-r["score"], r["ticker"]))
     for i, r in enumerate(ranked, 1):
         r["rank"] = i
@@ -122,12 +126,12 @@ def pick(results: list[dict], bucket: str) -> list[dict]:
 
 # ---------- 跟上一期比 ----------
 
-def previous(archive: Path, as_of: dt.date) -> tuple[str, dict[str, dict]] | None:
-    """存档里最近一期（早于今天）的候选名单：(日期, {代码: 那一行})。"""
-    days = sorted(p.parent.name for p in archive.glob("*/candidates.csv") if p.parent.name < as_of.isoformat())
+def previous(archive: Path, as_of: dt.date, name: str = "candidates.csv") -> tuple[str, dict[str, dict]] | None:
+    """存档里最近一期（早于今天）的名单：(日期, {代码: 那一行})。"""
+    days = sorted(p.parent.name for p in archive.glob(f"*/{name}") if p.parent.name < as_of.isoformat())
     if not days:
         return None
-    with (archive / days[-1] / "candidates.csv").open(encoding="utf-8") as fh:
+    with (archive / days[-1] / name).open(encoding="utf-8") as fh:
         return days[-1], {row["ticker"]: row for row in csv.DictReader(fh)}
 
 
@@ -152,6 +156,27 @@ def changes(results: list[dict], prev: tuple[str, dict] | None, members: set[str
     return out
 
 
+def ai_changes(results: list[dict], prev: tuple[str, dict] | None, members: set[str]) -> list[dict]:
+    """AI成长名单跟上一期比：新进、退出、换档。"""
+    if prev is None:
+        return []
+    old, now = prev[1], {r["ticker"]: r for r in results}
+    out = []
+    for r in ai_growth.picked(results):
+        was = old.get(r["ticker"])
+        if was is None:
+            out.append({"ticker": r["ticker"], "name": r["name"], "change": "新进", "reason": r["ai_tier"]})
+        elif was.get("ai_tier") != r["ai_tier"]:
+            out.append({"ticker": r["ticker"], "name": r["name"], "change": "换档", "reason": f"{was.get('ai_tier')} → {r['ai_tier']}"})
+    for t, row in old.items():
+        r = now.get(t)
+        if t not in members or r is None:
+            out.append({"ticker": t, "name": row.get("name", ""), "change": "退出", "reason": "被调出标普500"})
+        elif not r.get("ai_tier"):
+            out.append({"ticker": t, "name": r["name"], "change": "退出", "reason": r.get("ai_reason") or "不再算 AI 相关"})
+    return out
+
+
 # ---------- 写文件 ----------
 
 HEAD = [("rule_version", "规则版本"), ("run_date", "日期")]
@@ -159,6 +184,8 @@ CAND_COLS = ["rank", "ticker", "name", "sector", "sub_industry", "method", "scor
              "implied_return", "p3", "flags", "flags_unknown", "marks", "new_results", "norm_method", "period_end", "market_cap", "notes"]
 WATCH_COLS = ["ticker", "name", "sector", "ai_related", "drop_needed", "price_needed", "stuck_at", "s1", "s2", "p3", "implied_growth",
               "implied_return", "flags", "norm_method", "period_end", "market_cap", "notes"]
+AI_COLS = ["ticker", "name", "sub_industry", "ai_tier", "ai_reason", "ai_required", "ai_own", "ai_yoy", "ai_cagr", "ai_drop", "s1", "flags",
+           "flags_unknown", "marks", "new_results", "bucket", "period_end", "market_cap"]
 SKIP_COLS = ["ticker", "name", "sector", "method", "bucket_reason", "flags", "period_end", "market_cap"]
 
 
@@ -179,11 +206,14 @@ def _cell(r: dict, c: str):
     return v
 
 
-def write_lists(folders: list[Path], results: list[dict], chg: list[dict], as_of: dt.date) -> None:
+def write_lists(folders: list[Path], results: list[dict], chg: list[dict], as_of: dt.date, ai_chg: list[dict] | None = None) -> None:
+    ai_in = ai_growth.picked(results)
+    ai_out = sorted((r for r in results if r.get("ai_related") and not r.get("ai_tier")), key=lambda r: r["ticker"])
     for folder in folders:
         folder.mkdir(parents=True, exist_ok=True)
         for name, rows, cols in (("candidates.csv", pick(results, CAND) + pick(results, BACKUP), ["bucket"] + CAND_COLS),
                                  ("traps.csv", pick(results, TRAP), CAND_COLS[1:]),
+                                 ("ai_growth.csv", ai_in, AI_COLS), ("ai_others.csv", ai_out, AI_COLS),
                                  ("watchlist.csv", pick(results, WATCH), WATCH_COLS),
                                  ("not_applicable.csv", pick(results, SKIP), SKIP_COLS)):
             if name == "candidates.csv":
@@ -196,9 +226,10 @@ def write_lists(folders: list[Path], results: list[dict], chg: list[dict], as_of
                     w.writerow([RULE_VERSION, as_of.isoformat()] + [_cell(r, c) for c in cols])
         with (folder / "changes.csv").open("w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
-            w.writerow(["rule_version", "run_date", "ticker", "name", "change", "reason"])
-            for c in chg:
-                w.writerow([RULE_VERSION, as_of.isoformat(), c["ticker"], c["name"], c["change"], c["reason"]])
+            w.writerow(["rule_version", "run_date", "list", "ticker", "name", "change", "reason"])
+            for label, items in (("候选", chg), ("AI成长", ai_chg or [])):
+                for c in items:
+                    w.writerow([RULE_VERSION, as_of.isoformat(), label, c["ticker"], c["name"], c["change"], c["reason"]])
 
 
 def _p(x, d=0) -> str:
@@ -215,11 +246,41 @@ def _growth(r: dict) -> str:
     return f"每年{_pc(r.get('implied_growth'))}"
 
 
-def summary(results: list[dict], chg: list[dict], prev: tuple[str, dict] | None, as_of: dt.date, universe_notes: list[str]) -> str:
+def _ai_section(results: list[dict], ai_chg: list[dict]) -> list[str]:
+    L = ["", "## AI成长名单（单独的标准，不跟候选混排）", "",
+         "看的是股价要求的增长，公司做不做得到，不是便不便宜。粗略回放没看出它比一般AI股更好，只用来找值得研究的公司。", "",
+         "| 公司 | 档 | 股价要求每年增长 | 自己的增速 | 最近一年 | 3年平均 | 比自己历史便宜 | 红旗 | 数据标记 |",
+         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r in ai_growth.picked(results):
+        marks = "；".join(r["marks"] + ([f"新业绩未入账（{r['new_results']}）"] if r["new_results"] else [])
+                         + ([f"无法判断：{'、'.join(r['flags_unknown'])}"] if r["flags_unknown"] else [])
+                         + (["也在普通候选里"] if r["bucket"] == CAND else [])) or "无"
+        s1 = f"{r['s1']:.0f}%" if r["s1"] is not None else "无历史比较"
+        L.append(f"| {r['ticker']} {r['name']} | {r['ai_tier']} | {_pc(r['ai_required'])} | {_pc(r['ai_own'], 0)} | {_pc(r['ai_yoy'], 0)} | "
+                 f"{_pc(r['ai_cagr'], 0)} | {s1} | {rf.describe(r['_flags']) or '无'} | {marks} |")
+    if ai_chg:
+        L += ["", "跟上一期比：" + "；".join(f"{c['ticker']} {c['change']}（{c['reason']}）" for c in ai_chg)]
+    rest = [r for r in results if r.get("ai_related") and not r.get("ai_tier")]
+    near = sorted((r for r in rest if r.get("ai_drop") is not None), key=lambda r: (r["ai_drop"], r["ticker"]))
+    L += ["", f"### 其余AI相关（{len(rest)} 家）", "",
+          "增长达标、但没进名单的：", "", "| 公司 | 没进的原因 | 股价要求每年增长 | 自己的增速 | 按AI标准还要跌 | 按普通标准还要跌 | 红旗 |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for r in near:
+        usual = _pc(r["drop_needed"]) if r["drop_needed"] is not None else ("已在候选" if r["bucket"] == CAND else "跌90%也不过" if r["bucket"] == WATCH else r["bucket"])
+        L.append(f"| {r['ticker']} {r['name']} | {r['ai_reason']} | {_pc(r['ai_required'])} | {_pc(r['ai_own'], 0)} | "
+                 f"{_pc(r['ai_drop'])} | {usual} | {rf.describe(r['_flags']) or '无'} |")
+    groups: dict[str, list[str]] = {}
+    for r in sorted((r for r in rest if r.get("ai_drop") is None), key=lambda r: r["ticker"]):
+        groups.setdefault(r["ai_reason"], []).append(r["ticker"])
+    L += ["", "其它："] + [f"- {why}：{'、'.join(ts)}" for why, ts in sorted(groups.items(), key=lambda kv: -len(kv[1]))]
+    return L
+
+
+def summary(results: list[dict], chg: list[dict], prev: tuple[str, dict] | None, as_of: dt.date, universe_notes: list[str],
+            ai_chg: list[dict] | None = None) -> str:
     cand, back, trap, watch, skip = (pick(results, b) for b in (CAND, BACKUP, TRAP, WATCH, SKIP))
     L = [f"# 候选名单 {as_of.isoformat()}（规则版本 {RULE_VERSION}）", "",
          "**规则未经回测，只当参考，不是买卖建议。**", "",
-         f"候选 {len(cand)} 家，候补 {len(back)} 家，疑似价值陷阱 {len(trap)} 家，观察 {len(watch)} 家，暂不适用 {len(skip)} 家。", "",
+         f"候选 {len(cand)} 家，候补 {len(back)} 家，AI成长名单 {len(ai_growth.picked(results))} 家，疑似价值陷阱 {len(trap)} 家，观察 {len(watch)} 家，暂不适用 {len(skip)} 家。", "",
          "## 候选", "", "| 排名 | 公司 | 行业 | 综合分 | 比自己历史便宜 | 算上利率也便宜 | 比同行便宜 | 市场默认的增长 | 做到过的比例 | 红旗 | 数据标记 |",
          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in cand:
@@ -230,7 +291,8 @@ def summary(results: list[dict], chg: list[dict], prev: tuple[str, dict] | None,
                  f"{_p(r['s2'])}% | {_growth(r)} | {_pc(r['p3'], 0)} | {rf.describe(r['_flags']) or '无'} | {marks} |")
     if back:
         L += ["", "候补（过了全部条件，排在20名以后）：" + "、".join(f"{r['ticker']}（{_p(r['score'])}）" for r in back)]
-    L += ["", "## 跟上一期比", ""]
+    L += _ai_section(results, ai_chg or [])
+    L += ["", "## 候选跟上一期比", ""]
     if prev is None:
         L.append("第一期，没有上一期。")
     elif not chg:
@@ -240,15 +302,11 @@ def summary(results: list[dict], chg: list[dict], prev: tuple[str, dict] | None,
         L += [f"| {c['ticker']} {c['name']} | {c['change']} | {c['reason']} |" for c in chg]
     L += ["", "## 疑似价值陷阱（便宜，但有2面及以上红旗）", "", "| 公司 | 综合分 | 红旗 |", "| --- | --- | --- |"]
     L += [f"| {r['ticker']} {r['name']} | {_p(r['score'])} | {rf.describe(r['_flags'])} |" for r in trap]
-    L += ["", "## 观察表：离门槛最近的20家", "", "价位是按现在的财务数字算出来的门槛，不是行情；出了新财报会变。过了价位还要再看红旗。", ""]
+    L += ["", "## 观察表：离普通门槛最近的20家", "", "价位是按现在的财务数字算出来的门槛，不是行情；出了新财报会变。过了价位还要再看红旗。", ""]
     row = lambda r: (f"| {r['ticker']} {r['name']} | {_pc(r['drop_needed'])} | {_p(r['price_needed'], 1)} | {r['stuck_at']} | "  # noqa: E731
                      f"{_growth(r)} | {rf.describe(r['_flags']) or '无'} |")
     head = ["| 公司 | 还要跌 | 跌到（美元） | 卡在 | 市场默认的增长 | 红旗 |", "| --- | --- | --- | --- | --- | --- |"]
-    L += head + [row(r) for r in [x for x in watch if not x["ai_related"] and x["drop_needed"] is not None][:20]]
-    ai = [r for r in watch if r["ai_related"]]
-    L += ["", f"### AI 相关（{len(ai)} 家）", ""] + head
-    L += [row(r) if r["drop_needed"] is not None else f"| {r['ticker']} {r['name']} | 跌90%也不过 | — | {r['stuck_at']} | {_growth(r)} | {rf.describe(r['_flags']) or '无'} |"
-          for r in ai]
+    L += head + [row(r) for r in [x for x in watch if x["drop_needed"] is not None][:20]]
     L += ["", "## 暂不适用", ""] + [f"- {r['ticker']} {r['name']}：{r['bucket_reason']}" for r in skip]
     if universe_notes:
         L += ["", "## 成分股名单", ""] + [f"- {n}" for n in universe_notes]

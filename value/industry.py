@@ -18,6 +18,8 @@ CAPTIVE_FINANCE = {"F", "GM", "CAT", "DE", "PCAR", "TXT"}
 # AI 相关周期行业（放宽算法只对这几个行业）
 AI_CYCLICAL_SUBS = {"Semiconductors", "Semiconductor Materials & Equipment", "Communications Equipment",
                     "Electronic Components", "Technology Hardware, Storage & Peripherals"}
+NOT_AI = {"FSLR"}                       # 第一太阳能归在半导体里，其实是太阳能公司：不算 AI，按普通周期股处理
+MEMORY = {"MU", "SNDK", "WDC", "STX"}   # 存储芯片和硬盘：跟着价格周期走，不用 AI 成长标准
 # 观察表里"AI 相关"单独一段：上面五个行业，加云和大模型平台、AI 软件、数据中心的机房和设备（人工名单，只影响分段，不影响估值）
 AI_RELATED_EXTRA = {"MSFT", "GOOGL", "AMZN", "META", "ORCL", "PLTR", "VRT", "GEV", "ETN", "EQIX", "DLR", "JBL", "FLEX"}
 CYCLICAL_SECTORS = {"Energy", "Materials"}
@@ -196,7 +198,11 @@ def listed_cyclical(sector: str, sub: str) -> bool:
 
 
 def ai_related(ticker: str, sub: str) -> bool:
-    return sub in AI_CYCLICAL_SUBS or ticker in AI_RELATED_EXTRA
+    return ai_cyclical(ticker, sub) or ticker in AI_RELATED_EXTRA
+
+
+def ai_cyclical(ticker: str, sub: str) -> bool:
+    return sub in AI_CYCLICAL_SUBS and ticker not in NOT_AI
 
 
 def damodaran_name(sub: str) -> str:

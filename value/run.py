@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import lists, tracking
+from . import ai_growth, lists, tracking
 from .common import FetchLog, scrub
 from .custom_tags import alias_instants, apply_custom, describe, fetch_instances, needs_filings, recent_filings
 from .config import CUSTOM_DEBT_TAGS, CUSTOM_FLOW_TAGS, DEBT_RATE_MAX, EXTRA_TAGS, NOT_DISCLOSED, PREDECESSOR_CIKS, SEC_WORKERS, SPOT_CHECK, STALE_FILING_DAYS
@@ -262,10 +262,12 @@ def do_valuation(records: list[dict], health: dict, rate_info: dict, log: FetchL
             blocked[r["ticker"]] = "数据异常：" + "；".join(a)
     results = lists.build(run_valuation(records, params, as_of, blocked), records)
     prev = lists.previous(DATA / "archive", as_of)
-    chg = lists.changes(results, prev, {r["ticker"] for r in records})
+    members = {r["ticker"] for r in records}
+    chg = lists.changes(results, prev, members)
+    ai_chg = lists.ai_changes(results, lists.previous(DATA / "archive", as_of, "ai_growth.csv"), members)
     folders = [DATA / "latest", DATA / "archive" / as_of.isoformat()]
-    lists.write_lists(folders, results, chg, as_of)
-    text = lists.summary(results, chg, prev, as_of, universe_notes)
+    lists.write_lists(folders, results, chg, as_of, ai_chg)
+    text = lists.summary(results, chg, prev, as_of, universe_notes, ai_chg)
     for folder in folders:
         (folder / "candidates.md").write_text(text, encoding="utf-8")
     write_valuation(DATA / "latest" / "valuation.csv", results)
@@ -273,14 +275,10 @@ def do_valuation(records: list[dict], health: dict, rate_info: dict, log: FetchL
     (DATA / "latest" / "valuation.md").write_text(summary_md(results, params, as_of), encoding="utf-8")
     if os.environ.get("RUN_CONTEXT") == "dev":
         write_ratio_history(DATA / "logs" / "ratio_history.csv", results)
-        # 试算 AI 单独标准用的原料（只在测试分支写）：AI 相关公司每个季度末的12个月数字，不含股价
-        keep = ["end", "revenue_ttm", "op_income_ttm", "net_income_ttm", "cfo_ttm", "capex_ttm", "sbc_ttm", "da_ttm", "interest_ttm", "fcf",
-                "fcf_u", "equity", "debt", "cash", "st_investments", "market_cap", "ev", "revenue_q", "tsy10y"]
-        pd.DataFrame([{"ticker": r["ticker"], **{k: x.get(k) for k in keep}} for r in results if r.get("ai_related") for x in r.get("_rows") or []]
-                     ).to_csv(DATA / "logs" / "ai_inputs.csv", index=False, float_format="%.6g")
     n = sum(1 for r in results if r["status"] == "可估")
     log.add("估值", True, f"{n} 家可估，{sum(1 for r in results if r['status'] == '出错')} 家出错；"
-            + "，".join(f"{b} {len(lists.pick(results, b))}" for b in (lists.CAND, lists.BACKUP, lists.TRAP, lists.WATCH, lists.SKIP)))
+            + "，".join(f"{b} {len(lists.pick(results, b))}" for b in (lists.CAND, lists.BACKUP, lists.TRAP, lists.WATCH, lists.SKIP))
+            + f"，AI成长 {len(ai_growth.picked(results))}")
     do_tracking(results, records, prices, log, as_of)
 
 
@@ -288,7 +286,8 @@ def do_tracking(results: list[dict], records: list[dict], prices: dict, log: Fet
     """跟踪表：只有正式的每周运行（和测试分支）才记候选；收益只写百分比。"""
     if os.environ.get("RUN_CONTEXT") not in ("schedule", "dev"):
         return
-    sig = tracking.add_signals(DATA / "tracking" / "signals.csv", lists.pick(results, lists.CAND), RULE_VERSION, as_of)
+    sig = tracking.add_signals(DATA / "tracking" / "signals.csv", lists.pick(results, lists.CAND), RULE_VERSION, as_of,
+                               ai_growth.picked(results))
     by_ticker = {r["ticker"]: prices.get(r["price_ticker"]) for r in records}
     extra = sorted({s["ticker"] for s in sig} - {t for t, p in by_ticker.items() if p is not None} | {tracking.BENCH})
     by_ticker.update(fetch_prices(extra, FetchLog()))        # 标普500基准，加上已经调出指数的老候选
@@ -399,7 +398,9 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         log.add("估值", False, scrub(repr(e))[:300])
 
-    status = "ok" if health["pass"] else "partial"
+    # 名单没出来也算没跑完：周日上午的补跑会再试一次
+    listed = any(e.get("source") == "估值" and e.get("ok") for e in log.entries)
+    status = "ok" if health["pass"] and listed else "partial"
     write_meta(status, f"完整率 {health['completeness']:.1%}", run_utc,
                {"companies": health["companies"], "complete": health["complete"],
                 "valuation": [{k: e.get(k) for k in ("ok", "detail")} for e in log.entries if e.get("source") == "估值"]})

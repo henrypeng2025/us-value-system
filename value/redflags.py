@@ -193,7 +193,7 @@ def check(rec: dict, val: dict) -> dict[str, tuple[str, str]]:
         if q is None and _loss_years(rows, end):
             out["现金质量差"] = (NA, "3年合计亏损，算不了比例")
     if cyc:
-        ai = val.get("sub_industry") in ind.AI_CYCLICAL_SUBS
+        ai = ind.ai_cyclical(val["ticker"], val.get("sub_industry") or "")
         if ai:
             pk = val.get("ai_peak")
             out["AI周期可能见顶"] = (UNKNOWN, "历史不够") if pk is None else \
