@@ -139,7 +139,7 @@
    "levered": 1.13,
    "unlevered_cash": 0.85
   },
-  "Financial Svcs. (Non-bank & Insurance)": {
+  "Financial Svcs. (Non-bank & Insur": {
    "levered": 0.97,
    "unlevered_cash": 0.33
   },
@@ -167,7 +167,7 @@
    "levered": 0.87,
    "unlevered_cash": 0.74
   },
-  "Heathcare Information and Technology": {
+  "Heathcare Information and Techno": {
    "levered": 1.11,
    "unlevered_cash": 1.02
   },
@@ -223,7 +223,7 @@
    "levered": 0.3,
    "unlevered_cash": 0.28
   },
-  "Oil/Gas (Production and Exploration)": {
+  "Oil/Gas (Production and Exploratio": {
    "levered": 0.72,
    "unlevered_cash": 0.58
   },
@@ -267,7 +267,7 @@
    "levered": 0.81,
    "unlevered_cash": 0.63
   },
-  "Real Estate (Operations & Services)": {
+  "Real Estate (Operations & Service": {
    "levered": 0.97,
    "unlevered_cash": 0.86
   },
@@ -387,7 +387,7 @@
    "levered": 0.91,
    "unlevered_cash": 0.76
   },
-  "Total Market (without financials)": {
+  "Total Market (without financial": {
    "levered": 0.99,
    "unlevered_cash": 0.9
   }
