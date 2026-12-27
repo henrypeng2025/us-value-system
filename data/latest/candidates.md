@@ -11,7 +11,7 @@
 | 1 | LULU Lululemon Athletica | Apparel, Accessories & Luxury Goods | 100 | 100% | 是 | 100% | 每年-9.5% | 100% | 利润下行（连续2个季度经营利润低于去年同期；最近12个月经营利润同比-25.9%） | 无 |
 | 2 | TROW T. Rowe Price | Asset Management & Custody Banks | 97 | 98% | 是 | 94% | 每年-6.4% | 99% | 无 | 负债没披露，按0 |
 | 3 | EIX Edison International | Electric Utilities | 97 | 92% | 是 | 100% | 每年-6.2% | 99% | 无 | 股权激励是旧数；净利润可能含一次性收益 |
-| 4 | FIS Fidelity National Information Services | Transaction & Payment Processing Services | 96 | 100% | 是 | 93% | 每年-3.1% | 97% | 负债压力（利息覆盖3.0倍，低于3倍） | 无 |
+| 4 | FIS Fidelity National Information Services | Transaction & Payment Processing Services | 96 | 100% | 是 | 93% | 每年-3.1% | 97% | 负债压力（利息覆盖2.99倍，低于3倍） | 无 |
 | 5 | EXPE Expedia Group | Hotels, Resorts & Cruise Lines | 96 | 91% | 是 | 100% | 每年-4.9% | 98% | 无 | 无 |
 | 6 | ADBE Adobe Inc. | Application Software | 96 | 100% | 是 | 100% | 每年-0.3% | 89% | 无 | 新业绩未入账（2026-12-09） |
 | 7 | LYB LyondellBasell | Specialty Chemicals | 96 | 89% | 是 | 100% | 每年-8.2% | 99% | 无 | 无 |

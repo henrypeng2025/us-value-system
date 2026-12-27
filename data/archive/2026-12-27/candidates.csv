@@ -2,7 +2,7 @@ rule_version,run_date,rank,ticker,name,sector,sub_industry,method,score,s1,rate_
 2.1-试算,2026-12-27,1,LULU,Lululemon Athletica,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",通用,99.87,100,是,100,行业,-0.09515,,0.996,利润下行（连续2个季度经营利润低于去年同期；最近12个月经营利润同比-25.9%）,,,,,2026-11-01,9887459362,
 2.1-试算,2026-12-27,2,TROW,T. Rowe Price,Financials,Asset Management & Custody Banks,券商资管,96.75,97.5,是,93.75,细分行业,-0.06404,,0.9899,,,负债没披露，按0,,,2026-09-30,20291562952,
 2.1-试算,2026-12-27,3,EIX,Edison International,Utilities,Electric Utilities,公用事业,96.74,91.67,是,100,细分行业,-0.06189,,0.9855,,,股权激励是旧数；净利润可能含一次性收益,,,2026-09-30,24949602001,净利润比前两年高很多，可能含一次性收益
-2.1-试算,2026-12-27,4,FIS,Fidelity National Information Services,Financials,Transaction & Payment Processing Services,通用,96.48,100,是,92.86,细分行业,-0.03128,,0.9658,负债压力（利息覆盖3.0倍，低于3倍）,,,,,2026-09-30,12891910920,
+2.1-试算,2026-12-27,4,FIS,Fidelity National Information Services,Financials,Transaction & Payment Processing Services,通用,96.48,100,是,92.86,细分行业,-0.03128,,0.9658,负债压力（利息覆盖2.99倍，低于3倍）,,,,,2026-09-30,12891910920,
 2.1-试算,2026-12-27,5,EXPE,Expedia Group,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",通用,96.33,90.91,是,100,细分行业,-0.0493,,0.9808,,,,,,2026-09-30,26683217912,利润率历史波动大（一次性项目、疫情或长期上升）
 2.1-试算,2026-12-27,6,ADBE,Adobe Inc.,Information Technology,Application Software,通用,96.22,100,是,100,细分行业,-0.0031,,0.8865,,,,2026-12-09,,2026-08-28,81459561188,
 2.1-试算,2026-12-27,7,LYB,LyondellBasell,Materials,Specialty Chemicals,通用,95.96,88.75,是,100,细分行业,-0.08209,,0.9912,,,,,保守,2026-09-30,15234419182,
