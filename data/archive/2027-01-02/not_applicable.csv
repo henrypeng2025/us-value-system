@@ -1,0 +1,36 @@
+rule_version,run_date,ticker,name,sector,method,bucket_reason,flags,period_end,market_cap
+2.2-未回测,2027-01-02,APA,APA Corporation,Energy,通用,缺：收入、正常化利润,,2026-09-30,14316635848
+2.2-未回测,2027-01-02,APO,Apollo Global Management,Financials,券商资管,亏损，算不了,,2026-09-30,66571273846
+2.2-未回测,2027-01-02,APTV,Aptiv,Consumer Discretionary,通用,去年同期的数被改过（影响约29%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,7396795089
+2.2-未回测,2027-01-02,BAX,Baxter International,Health Care,通用,有息负债没取全，企业价值算不准,,2026-09-30,13182031593
+2.2-未回测,2027-01-02,CARR,Carrier Global,Industrials,通用,亏损，算不了,,2026-09-30,38788975242
+2.2-未回测,2027-01-02,CASY,Casey's,Consumer Staples,通用,缺：经营利润,,2026-10-31,28279144829
+2.2-未回测,2027-01-02,COIN,Coinbase,Financials,通用,去年同期的数被改过（影响约173%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,25008851518
+2.2-未回测,2027-01-02,CRH,CRH plc,Materials,通用,缺：正常化利润,,2026-09-30,56724223905
+2.2-未回测,2027-01-02,CRWD,CrowdStrike,Information Technology,通用,亏损，算不了,,2026-10-31,277817911714
+2.2-未回测,2027-01-02,DD,DuPont,Industrials,通用,去年同期的数被改过（影响约102%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,19916959593
+2.2-未回测,2027-01-02,ED,Consolidated Edison,Utilities,公用事业,有息负债没取全，企业价值算不准,,2026-09-30,42977290541
+2.2-未回测,2027-01-02,EQT,EQT Corporation,Energy,通用,亏损，算不了,,2026-09-30,29388291734
+2.2-未回测,2027-01-02,FERG,Ferguson Enterprises,Industrials,通用,缺：自由现金流,,2025-12-31,45542276800
+2.2-未回测,2027-01-02,FISV,Fiserv,Financials,通用,亏损，算不了,,2026-09-30,25532970976
+2.2-未回测,2027-01-02,GILD,Gilead Sciences,Health Care,通用,亏损，算不了,,2026-09-30,203217073976
+2.2-未回测,2027-01-02,GIS,General Mills,Consumer Staples,通用,亏损，算不了,,2026-11-29,16121587559
+2.2-未回测,2027-01-02,GPC,Genuine Parts Company,Consumer Discretionary,通用,亏损，算不了,,2026-09-30,16073642770
+2.2-未回测,2027-01-02,HON,Honeywell Technologies,Industrials,通用,去年同期的数被改过（影响约52%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,72126071742
+2.2-未回测,2027-01-02,HONA,Honeywell Aerospace,Industrials,通用,缺：收入、经营利润、自由现金流,,,52880911212
+2.2-未回测,2027-01-02,IFF,International Flavors & Fragrances,Materials,通用,去年同期的数被改过（影响约182%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,19327704518
+2.2-未回测,2027-01-02,IVZ,Invesco,Financials,券商资管,亏损，算不了,,2026-09-30,11946396669
+2.2-未回测,2027-01-02,KHC,Kraft Heinz,Consumer Staples,通用,亏损，算不了,,2026-09-26,28494762369
+2.2-未回测,2027-01-02,MRNA,Moderna,Health Care,通用,亏损，算不了,,2026-09-30,103182392612
+2.2-未回测,2027-01-02,MRVL,Marvell Technology,Information Technology,通用,亏损，算不了,,2026-10-31,136595222104
+2.2-未回测,2027-01-02,OXY,Occidental Petroleum,Energy,通用,去年同期的数被改过（影响约13%），多半是分拆、出售或重新归类，12个月数字混了两种口径，等下一份年报,,2026-09-30,53124408870
+2.2-未回测,2027-01-02,PSX,Phillips 66,Energy,通用,缺：经营利润、正常化利润,,2026-09-30,101528033905
+2.2-未回测,2027-01-02,Q,Qnity Electronics,Information Technology,通用,缺：正常化利润,,2026-09-30,22047802907
+2.2-未回测,2027-01-02,ROIV,Roivant Sciences,Health Care,通用,亏损，算不了,,2026-09-30,30975002415
+2.2-未回测,2027-01-02,SKYD,Skydance,Communication Services,通用,缺：自由现金流,,,9033749700
+2.2-未回测,2027-01-02,SNDK,Sandisk,Information Technology,通用,缺：正常化利润,,2026-10-02,95356637027
+2.2-未回测,2027-01-02,SW,Smurfit Westrock,Materials,通用,缺：正常化利润,,2026-09-30,19633044872
+2.2-未回测,2027-01-02,TTWO,Take-Two Interactive,Communication Services,通用,亏损，算不了,,2026-09-30,38350684159
+2.2-未回测,2027-01-02,VMRK,Vivmark Residential,Real Estate,REITs,数据不完整,,2026-09-30,38685744112
+2.2-未回测,2027-01-02,VTRS,Viatris,Health Care,通用,亏损，算不了,,2026-09-30,21839961713
+2.2-未回测,2027-01-02,VYLR,Vylor,Consumer Staples,通用,缺：收入、经营利润、自由现金流,,,43508155520

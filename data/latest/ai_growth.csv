@@ -1,0 +1,8 @@
+rule_version,run_date,ticker,name,sub_industry,ai_tier,ai_reason,ai_required,ai_own,ai_yoy,ai_cagr,ai_drop,s1,flags,flags_unknown,marks,new_results,bucket,period_end,market_cap
+2.2-未回测,2027-01-02,NVDA,Nvidia,Semiconductors,一档,,0.1041,0.9333,0.9333,1.005,0,100,会计异常（2026-12-04 延迟申报（NT 10-Q））,,历史比较只用了一个比率,,观察,2026-10-25,3236400146484
+2.2-未回测,2027-01-02,APH,Amphenol,Electronic Components,一档,,0.1314,0.384,0.5757,0.384,0,31.25,,,,,观察,2026-09-30,187762622996
+2.2-未回测,2027-01-02,DELL,Dell Technologies,"Technology Hardware, Storage & Peripherals",一档,,0.1171,0.2526,0.7209,0.2526,0,46,,,,,观察,2026-10-30,225645603851
+2.2-未回测,2027-01-02,VRT,Vertiv,Electrical Components & Equipment,二档,,0.1747,0.254,0.3527,0.254,0,86.61,,,,,观察,2026-09-30,67820693831
+2.2-未回测,2027-01-02,TER,Teradyne,Semiconductor Materials & Equipment,二档,,0.1912,0.2224,0.7488,0.2224,0,7.143,,,负债可能不全；历史比较只用了一个比率,,观察,2026-09-27,33605852653
+2.2-未回测,2027-01-02,MSFT,Microsoft,Systems Software,二档,,0.1409,0.1664,0.1791,0.1664,0,41.25,现金质量差（3年自由现金流是净利润的52%）,,,,观察,2026-09-30,3396073012445
+2.2-未回测,2027-01-02,LRCX,Lam Research,Semiconductor Materials & Equipment,二档,,0.1718,0.1816,0.3336,0.1816,0,18.75,,,,,观察,2026-09-27,215219663203
